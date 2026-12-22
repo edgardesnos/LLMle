@@ -1,13 +1,24 @@
 {
-  "start": "2026-12-20",
+  "start": "2026-12-13",
   "en": [
     {"name": "museum-heist", "theme": "The museum heist"},
     {"name": "grandmas-secret-life", "theme": "Grandma's secret life"},
-    {"name": "alien-visitors", "theme": "Alien visitors"}
+    {"name": "alien-visitors", "theme": "Alien visitors"},
+    {"name": "haunted-house", "theme": "The haunted house"},
+    {"name": "worst-restaurant", "theme": "The worst restaurant in town"},
+    {"name": "terrible-roommate", "theme": "My terrible roommate"},
+    {"name": "mad-king", "theme": "The king has gone mad"},
+    {"name": "unlucky-pirates", "theme": "The unluckiest pirates"},
+    {"name": "bad-first-dates", "theme": "Terrible first dates"},
+    {"name": "mad-scientist", "theme": "The mad scientist"}
   ],
   "fr": [
     {"name": "vie-secrete-de-mamie", "theme": "La vie secrète de mamie"},
     {"name": "extraterrestres", "theme": "Les extraterrestres débarquent"},
-    {"name": "camping", "theme": "Vacances au camping"}
+    {"name": "camping", "theme": "Vacances au camping"},
+    {"name": "village-bizarre", "theme": "Un village très bizarre"},
+    {"name": "manoir-hante", "theme": "Le manoir hanté"},
+    {"name": "voisin-louche", "theme": "Mon voisin est louche"},
+    {"name": "reveillon", "theme": "Réveillon en famille"}
   ]
 }
