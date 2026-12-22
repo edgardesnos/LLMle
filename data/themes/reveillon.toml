@@ -1,0 +1,44 @@
+name = "Réveillon en famille"
+language = "fr"
+model = "unsloth/mistral-7b-v0.3-bnb-4bit"
+model_name = "Mistral 7B"
+
+[[sentence]]
+text = "Tonton est arrivé déguisé en"
+jackpot = "crocodile"
+
+[[sentence]]
+text = "Sous le sapin, il y avait un énorme"
+jackpot = "caillou"
+
+[[sentence]]
+text = "Cette année, tata a farci la dinde avec des"
+jackpot = "escargots"
+
+[[sentence]]
+text = "À table, papi parle toujours de ses"
+jackpot = "dents"
+
+[[sentence]]
+text = "Pendant le repas, le chien a mangé les"
+jackpot = "médicaments"
+
+[[sentence]]
+text = "On s'est disputés toute la soirée à cause d'un"
+jackpot = "parking"
+
+[[sentence]]
+text = "Papi a caché son dentier dans une"
+jackpot = "banane"
+
+[[sentence]]
+text = "Dans la crèche, quelqu'un a remplacé Jésus par un"
+jackpot = "camembert"
+
+[[sentence]]
+text = "Le Père Noël a échangé son traîneau contre un"
+jackpot = "tricycle"
+
+[[sentence]]
+text = "Un des rennes est resté coincé dans notre"
+jackpot = "cheminée"

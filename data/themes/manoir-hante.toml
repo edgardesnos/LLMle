@@ -1,0 +1,44 @@
+name = "Le manoir hanté"
+language = "fr"
+model = "unsloth/mistral-7b-v0.3-bnb-4bit"
+model_name = "Mistral 7B"
+
+[[sentence]]
+text = "Le fantôme du manoir était autrefois un"
+jackpot = "peintre"
+
+[[sentence]]
+text = "Il hante le grenier parce qu'on lui a volé son"
+jackpot = "parapluie"
+
+[[sentence]]
+text = "Derrière la porte secrète, on a découvert une"
+jackpot = "piscine"
+
+[[sentence]]
+text = "Dans la baignoire, il y avait un"
+jackpot = "homard"
+
+[[sentence]]
+text = "Le squelette du placard portait encore son"
+jackpot = "béret"
+
+[[sentence]]
+text = "Le tableau du couloir représente un homme avec une"
+jackpot = "baguette"
+
+[[sentence]]
+text = "La sorcière prépare une soupe aux"
+jackpot = "souris"
+
+[[sentence]]
+text = "La momie du salon s'est mariée avec un"
+jackpot = "dentiste"
+
+[[sentence]]
+text = "Le fantôme a une peur bleue des"
+jackpot = "clowns"
+
+[[sentence]]
+text = "On a fini par vendre le manoir à un"
+jackpot = "coiffeur"

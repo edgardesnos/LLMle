@@ -1,0 +1,43 @@
+name = "The haunted house"
+model = "unsloth/mistral-7b-v0.3-bnb-4bit"
+model_name = "Mistral 7B"
+
+[[sentence]]
+text = "Behind the secret door, we found a"
+jackpot = "dragon"
+
+[[sentence]]
+text = "The walls were dripping with"
+jackpot = "cobwebs"
+
+[[sentence]]
+text = "The whole house smells of old"
+jackpot = "socks"
+
+[[sentence]]
+text = "The skeleton in the closet was wearing a"
+jackpot = "bikini"
+
+[[sentence]]
+text = "The haunted painting shows a man holding a"
+jackpot = "cat"
+
+[[sentence]]
+text = "At three in the morning, someone was frying"
+jackpot = "tofu"
+
+[[sentence]]
+text = "The butler sleeps in a"
+jackpot = "bathtub"
+
+[[sentence]]
+text = "The ghost is secretly afraid of"
+jackpot = "Halloween"
+
+[[sentence]]
+text = "The ghost only haunts us because we stole its"
+jackpot = "candy"
+
+[[sentence]]
+text = "The ghost left us a note asking for more"
+jackpot = "cookies"
