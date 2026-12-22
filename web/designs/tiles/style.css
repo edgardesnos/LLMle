@@ -49,8 +49,8 @@ body { font-family: Rubik, "Segoe UI", sans-serif; }
 .blank #mirror { visibility: visible; }
 .blank #word { color: transparent; caret-color: transparent; height: 100%; font-size: 1rem; }
 .blank #word::selection { background: none; }
-#mirror, #your-word { --size: min(var(--big), (100cqw + 4px) / var(--count) - 4px); display: flex; gap: 4px; padding-bottom: 5px; }
-#mirror { --big: 3.1rem; --count: max(var(--letters, 0) + 1, 6); min-height: calc(var(--size) * 1.12 + 5px); overflow: visible; }
+#mirror, #your-word { --size: min(var(--big), (100cqw + 4px) / var(--count) - 4px); display: flex; flex-wrap: wrap; gap: 8px 4px; padding-bottom: 5px; }
+#mirror { --big: 3.1rem; --count: clamp(6, var(--letters, 0) + 1, 11); min-height: calc(var(--size) * 1.12 + 5px); overflow: visible; }
 .letter { flex: none; display: grid; place-items: center; width: var(--size); height: calc(var(--size) * 1.12); font-size: calc(var(--size) * 0.62); font-weight: 600; line-height: 1; text-transform: uppercase; border-radius: calc(var(--size) * 0.16); background: var(--tile); box-shadow: 0 5px var(--under); }
 #mirror::after { content: ""; width: var(--size); height: calc(var(--size) * 1.12); border-radius: calc(var(--size) * 0.16); box-shadow: inset 0 0 0 2px #8494a2; }
 .blank:focus-within #mirror::after { box-shadow: inset 0 0 0 3px var(--ink); }
@@ -62,7 +62,7 @@ body { font-family: Rubik, "Segoe UI", sans-serif; }
 #tier { font-size: clamp(1.8rem, 9cqw, 3.2rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.025em; }
 #points { font-size: 2.6rem; font-weight: 800; line-height: 1; }
 #points small { font-size: 1rem; font-weight: 500; }
-#your-word { --big: 4.2rem; --count: var(--letters); perspective: 700px; }
+#your-word { --big: 4.2rem; --count: min(var(--letters), 11); perspective: 700px; }
 #your-word .letter { background: var(--face); color: var(--text); box-shadow: 0 5px var(--side); }
 #standing { margin-top: 0.8rem; font-size: 1.2rem; font-weight: 600; }
 #standing:empty { display: none; }

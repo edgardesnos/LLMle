@@ -60,6 +60,7 @@ h2 { font-weight: 700; font-size: 1.1rem; }
 #note { line-height: 1.25; font-weight: 600; }
 
 .verdict, .answers { container-type: inline-size; min-width: 0; }
+.verdict { overflow-x: clip; }
 #tier, #points { display: block; }
 #words li { display: flex; align-items: baseline; gap: 0.7rem; }
 #words .rank { flex: none; min-width: 1.6rem; }
@@ -79,7 +80,7 @@ h2 { font-weight: 700; font-size: 1.1rem; }
 #share-text { width: 100%; max-width: 30rem; font: inherit; padding: 0.6rem; }
 #story { margin-top: 1rem; max-width: 46rem; }
 #story li { display: grid; grid-template-columns: 2.8rem 1fr; column-gap: 0.8rem; align-items: baseline; padding: 0.45rem 0; font-size: 1.15rem; line-height: 1.4; }
-#story .yours:empty, .word-in:empty { display: inline-block; min-width: 3em; }
+.word-in:has(.unseen) { display: inline-block; min-width: 3em; height: 1em; border-bottom: 2px solid; } /* no answer given */
 #message { font-size: 1.4rem; margin-bottom: 1rem; }
 
 @media (max-width: 59.99rem) { [data-screen="reveal"] #masthead { display: none; } }
