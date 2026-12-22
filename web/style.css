@@ -67,7 +67,7 @@ h1[tabindex] { outline: 0; } /* focused by the page, for screen readers */
   position: fixed;
   inset: 0;
   background: var(--pale);
-  transform: scaleX(0);
+  transform: scaleX(calc(1 - var(--left, 1)));
   transform-origin: right;
   z-index: -1;
 }
@@ -85,6 +85,8 @@ h1[tabindex] { outline: 0; } /* focused by the page, for screen readers */
 [data-screen="round"] #masthead { display: none; }
 
 section { padding: clamp(1.6rem, 6vh, 4.5rem) var(--edge) 3rem; }
+
+#steps, #your-word, .worth { display: none; }
 
 /* Start */
 #theme, #score { font-weight: 900; letter-spacing: -0.03em; line-height: 0.98; text-wrap: balance; }

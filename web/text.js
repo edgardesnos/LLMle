@@ -1,6 +1,11 @@
 // Every word on the page, in both languages.
 // In French, "\u202f" is the narrow space that goes before ! ? : and %.
 
+function ordinal(n) {
+  const ending = { one: "st", two: "nd", few: "rd", other: "th" };
+  return n + ending[new Intl.PluralRules("en", { type: "ordinal" }).select(n)];
+}
+
 export const TEXT = {
   en: {
     title: "LLMle: finish the machine’s sentence",
@@ -38,6 +43,8 @@ export const TEXT = {
       miss: "Miss",
     },
     points: (n) => (n === 1 ? "point" : "points"),
+    standing: (rank, total) =>
+      rank === 1 ? "The AI’s first choice" : `The AI’s ${ordinal(rank)} choice out of ${total}`,
     readAs: (typed, word) => `“${typed}” was read as “${word}”.`,
     notThought: (word) => `The AI didn’t think of “${word}”.`,
     notAWord: (word) => `“${word}” isn’t a word I know.`,
@@ -98,6 +105,8 @@ export const TEXT = {
       miss: "Raté",
     },
     points: (n) => (n < 2 ? "point" : "points"),
+    standing: (rank, total) =>
+      rank === 1 ? "Le premier choix de l’IA" : `${rank}e choix de l’IA sur ${total}`,
     readAs: (typed, word) => `«\u00a0${typed}\u00a0» a été compris comme «\u00a0${word}\u00a0».`,
     notThought: (word) => `L’IA n’a pas pensé à «\u00a0${word}\u00a0».`,
     notAWord: (word) => `Je ne connais pas le mot «\u00a0${word}\u00a0».`,

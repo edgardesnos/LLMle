@@ -66,6 +66,28 @@ function show(screen) {
   scrollTo(0, 0);
 }
 
+/** One span per letter, so a design can lay letters out as tiles. */
+function letters(word) {
+  return [...curly(word)].map((letter, i) => {
+    const node = element("span", letter, "letter");
+    node.style.setProperty("--i", i);
+    return node;
+  });
+}
+
+/** One mark per sentence of the puzzle, showing how the earlier ones went. */
+function drawSteps() {
+  const played = results();
+  $("steps").replaceChildren(
+    ...puzzle.rounds.map((_, i) => {
+      const step = element("li");
+      if (played[i]) step.dataset.tier = played[i].tier;
+      else if (i === played.length) step.classList.add("now");
+      return step;
+    }),
+  );
+}
+
 const curly = (words) => words.replaceAll("'", "’");
 
 function percent(prob) {
@@ -120,7 +142,7 @@ async function open(n) {
   puzzle = null;
   document.documentElement.dataset.colour = (n - 1) % COLOURS;
   const ground = getComputedStyle(document.documentElement).getPropertyValue("--ground");
-  document.querySelector("meta[name=theme-color]").content = ground.trim();
+  if (ground) document.querySelector("meta[name=theme-color]").content = ground.trim();
   $("message").textContent = text.loading;
   $("retry").hidden = true;
   show("problem");
@@ -166,6 +188,7 @@ function archiveRow(n) {
 function showStart() {
   const done = results().length;
   const total = puzzle.rounds.length;
+  drawSteps();
   $("theme").textContent = curly(puzzle.theme);
   $("opponent").textContent =
     number === today() ? text.today(model()) : text.earlier(model());
@@ -201,8 +224,9 @@ function playNext() {
   $("sentence").textContent = curly(sentence);
   $("word").setAttribute("aria-label", `${text.blank}: ${sentence}`);
   $("word").value = "";
-  $("mirror").textContent = "";
+  drawTyped();
   $("note").textContent = "";
+  drawSteps();
   $("announce").textContent = "";
   show("round");
   $("word").focus({ preventScroll: true });
@@ -220,7 +244,9 @@ function tick() {
   $("clock").textContent =
     left > 5 || calm ? whole : left.toFixed(1).replace(".", text.decimal);
   $("clock").setAttribute("aria-label", text.timeLeft(whole));
-  $("drain").style.transform = `scaleX(${1 - (calm ? whole : left) / seconds()})`;
+  const root = document.documentElement;
+  root.style.setProperty("--left", (calm ? whole : left) / seconds());
+  root.toggleAttribute("data-hurry", whole <= 5);
   if (whole > 5) warned = false;
   else if (!warned) {
     warned = true;
@@ -231,7 +257,8 @@ function tick() {
 
 function stopClock() {
   cancelAnimationFrame(frame);
-  $("drain").style.transform = "";
+  document.documentElement.style.removeProperty("--left");
+  document.documentElement.removeAttribute("data-hurry");
 }
 
 function finish(timeUp) {
@@ -285,7 +312,17 @@ function showReveal(round, result, timeUp) {
   const { index, points, tier } = result;
   const done = results().length;
   const total = puzzle.rounds.length;
+  const screen = $("reveal");
 
+  screen.dataset.tier = tier;
+  screen.style.setProperty("--score", points / 100);
+  drawSteps();
+  const shown = curly(result.word || "?");
+  $("your-word").replaceChildren(...letters(shown));
+  $("your-word").dataset.word = shown;
+  $("your-word").style.setProperty("--letters", shown.length);
+  $("standing").textContent =
+    index === null ? "" : text.standing(index + 1, answers.length);
   $("tier").textContent = text.tiers[tier];
   $("points").replaceChildren(`${points}`, element("small", ` ${text.points(points)}`));
   $("finished").replaceChildren(...sentenceWith(round, result));
@@ -299,11 +336,15 @@ function showReveal(round, result, timeUp) {
       const label = element("span", curly(word), "word");
       label.style.setProperty("--share", Math.sqrt(prob / answers[0][2]));
       label.style.setProperty("--letters", word.length);
+      const worth = score({ index: rank }, round);
       const row = element("li", [
         element("span", `${rank + 1}`, "rank"),
         label,
         element("span", percent(prob), "chance"),
+        element("span", `${worth.points}`, "worth"),
       ]);
+      row.dataset.tier = worth.tier;
+      row.style.setProperty("--score", worth.points / 100);
       row.style.setProperty("--i", i);
       if (rank === index) {
         row.classList.add("yours");
@@ -318,11 +359,11 @@ function showReveal(round, result, timeUp) {
   $("next").textContent = done < total ? text.next : text.finish;
 
   show("reveal");
-  const screen = $("reveal");
   screen.classList.remove("arrive");
   void screen.offsetWidth; // restarts the animations
   screen.classList.add("arrive");
   $("result").focus({ preventScroll: true }); // screen readers start reading here
+  document.dispatchEvent(new CustomEvent("reveal", { detail: { tier, points, index } }));
 }
 
 // ---- The end --------------------------------------------------------------
@@ -342,9 +383,13 @@ function showEnd() {
     ...list.map((result, i) => {
       const line = element("span", sentenceWith(puzzle.rounds[i], result));
       const got = element("span", `${result.points}`, `got ${result.tier}`);
-      return element("li", [got, line]);
+      const row = element("li", [got, line]);
+      row.dataset.tier = result.tier;
+      row.style.setProperty("--score", result.points / 100);
+      return row;
     }),
   );
+  drawSteps();
   show("end");
   $("outcome").focus({ preventScroll: true });
 }
@@ -401,6 +446,16 @@ $("guess").addEventListener("submit", (event) => {
   event.preventDefault();
   finish(false);
 });
+/** Copy the typed word into the visible letters, with the cursor marked. */
+function drawTyped() {
+  const input = $("word");
+  const typed = letters(input.value);
+  typed[input.selectionStart]?.classList.add("at");
+  $("mirror").replaceChildren(...typed);
+  $("mirror").style.setProperty("--letters", input.value.length);
+}
+document.addEventListener("selectionchange", drawTyped);
+
 /** Keep only what a word can contain, with the cursor where it was. */
 function tidyWord() {
   const input = $("word");
@@ -410,11 +465,11 @@ function tidyWord() {
     input.value = clean(input.value);
     input.setSelectionRange(cursor, cursor);
   }
-  $("mirror").textContent = input.value;
+  drawTyped();
 }
 $("word").addEventListener("input", (event) => {
   // Phone keyboards build a word in steps. Changing it halfway confuses them.
-  if (event.isComposing) $("mirror").textContent = $("word").value;
+  if (event.isComposing) drawTyped();
   else tidyWord();
   $("note").textContent = "";
 });
