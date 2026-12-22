@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LLMle: compare the designs</title>
+    <style>
+      body { font: 1.125rem/1.5 system-ui, sans-serif; max-width: 46rem; margin: 3rem auto; padding: 0 1.2rem; }
+      h1 { font-size: 1.8rem; }
+      h2 { margin: 2rem 0 0; font-size: 1.3rem; }
+      p { margin: 0.2rem 0 0.4rem; }
+      a { margin-right: 1.2rem; }
+    </style>
+  </head>
+  <body>
+    <h1>LLMle: compare the designs</h1>
+    <p>Same game, different looks. “Every result” is a short made-up puzzle that tells you what to type for a miss, a bullseye, the jackpot and the rest.</p>
+    <script>
+      const designs = [
+        ["scale", "Scale", "Your word lands on a ruler from 0 to 100. The jackpot runs off the end."],
+        ["tiles", "Tiles", "You spell with letter tiles, and they flip to a colour."],
+        ["fill", "Fill", "Your word fills up like a gauge. Dark background."],
+        ["gemini", "Gemini’s design", "Made by Gemini on its own, from the same brief."],
+        ["../", "Current", "The one you have now, for reference."],
+      ];
+      for (const [path, name, idea] of designs) {
+        const url = path === "../" ? path : `${path}/`;
+        document.body.insertAdjacentHTML("beforeend", `<h2>${name}</h2><p>${idea}</p>
+          <a href="${url}?demo&lang=en">Every result</a><a href="${url}?lang=en">Play in English</a><a href="${url}?lang=fr">Jouer en français</a>`);
+      }
+    </script>
+  </body>
+</html>

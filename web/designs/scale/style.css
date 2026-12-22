@@ -1,0 +1,132 @@
+/* Scale: every answer lands somewhere on one ruler from 0 to 100. The verdict's
+   letters widen with the score, and a jackpot runs off the end of the ruler. */
+
+@font-face { font-family: Archivo; src: url("archivo.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+@property --at { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --max { syntax: "<number>"; inherits: true; initial-value: 1; }
+
+:root { --page: #fff; --ink: #14181b; --soft: #59636a; --line: #dfe4e6; --gold: #ffc21a; }
+body { font-family: Archivo, "Helvetica Neue", Arial, sans-serif; }
+
+[data-tier] { --tone: #59636a; --wide: 62%; }
+[data-tier="longshot"] { --tone: #b8321f; --wide: 72%; }
+[data-tier="close"] { --tone: #b84a00; --wide: 82%; }
+[data-tier="good"] { --tone: #876400; --wide: 95%; }
+[data-tier="great"] { --tone: #43780f; --wide: 108%; }
+[data-tier="bullseye"] { --tone: #00784a; --wide: 118%; }
+[data-tier="jackpot"] { --tone: #14181b; --wide: 125%; }
+
+#home, #theme, #end-theme { font-stretch: 112%; letter-spacing: -0.02em; }
+.main-action, #guess button { background: var(--ink); color: #fff; border-radius: 6px; font-weight: 700; }
+.main-action:hover, #guess button:hover { background: #38424a; }
+
+#theme { font-size: clamp(2.1rem, 9.4vw, 4.6rem); font-weight: 800; line-height: 1.04; }
+#opponent, #timer legend, #rules .made, #archive span { color: var(--soft); }
+#timer span { border-radius: 6px; box-shadow: inset 0 0 0 1.5px var(--line); }
+#timer :checked + span { box-shadow: inset 0 0 0 2.5px var(--ink); font-weight: 700; }
+
+/* Ten short strokes, each as tall as that sentence's score. */
+#steps { display: flex; align-items: flex-end; gap: 4px; height: 2.6rem; padding-top: 0.9rem; }
+#steps li { flex: 1; max-width: 3rem; height: 3px; background: var(--line); }
+#steps li.now:not([data-tier]) { background: var(--ink); }
+#steps li[data-tier] { background: var(--tone); }
+#steps [data-tier="longshot"] { height: 6px; }
+#steps [data-tier="close"] { height: 10px; }
+#steps [data-tier="good"] { height: 15px; }
+#steps [data-tier="great"] { height: 20px; }
+#steps [data-tier="bullseye"] { height: 26px; }
+#steps li[data-tier="jackpot"] { height: 26px; background: var(--gold); box-shadow: 0 0 0 1.5px var(--ink); }
+
+#progress { color: var(--soft); font-weight: 600; }
+#clock { font-size: 1.9rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+#bar { height: 5px; background: var(--line); margin-top: 0.2rem; }
+#bar i { background: var(--ink); }
+[data-hurry] #bar i { background: #c8371f; }
+[data-hurry] #clock { color: #b8321f; }
+.sentence { font-weight: 650; letter-spacing: -0.015em; line-height: 1.3; }
+#guess { margin-top: 1.1rem; }
+#guess .sentence { font-size: clamp(1.5rem, 6.8vw, 3.4rem); max-width: 19em; }
+.blank { box-shadow: inset 0 -3px var(--ink); font-weight: 800; padding-bottom: 0.14em; }
+.blank:focus-within { box-shadow: inset 0 -5px var(--ink); }
+
+/* Verdict */
+#result { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: 1rem; color: var(--tone); }
+#tier { font-size: clamp(2.3rem, 11.5cqw, 4.6rem); font-weight: 850; font-stretch: var(--wide); line-height: 1; letter-spacing: -0.025em; }
+#points { font-size: 1.9rem; font-weight: 800; line-height: 1; }
+#points small { font-size: 1rem; font-weight: 600; }
+
+.scale { --at: var(--score); --max: 1; --place: calc(var(--at) / var(--max)); margin: 1.4rem 0 1.1rem; }
+.flag { width: max-content; max-width: 100%; margin-left: calc(var(--place) * 100%); transform: translateX(calc(var(--place) * -100%)); }
+#your-word { background: var(--tone); color: #fff; font-weight: 750; font-size: min(1.7rem, 100cqw / (var(--letters) * 0.72 + 1)); line-height: 1.2; padding: 0.22em 0.5em 0.28em; white-space: nowrap; }
+.track { position: relative; height: 1.5rem; background: var(--line); overflow: hidden; }
+.track i { position: absolute; inset-block: 0; }
+.lit { left: 0; width: calc(var(--place) * 100%); min-width: 4px; background: var(--tone); }
+.notch { width: 2px; background: #fff; left: calc(var(--n) / var(--max) * 100%); }
+.notch:nth-of-type(3) { --n: 0.14; } .notch:nth-of-type(4) { --n: 0.32; } .notch:nth-of-type(5) { --n: 0.55; } .notch:nth-of-type(6) { --n: 0.995; }
+.ends { position: relative; height: 1.4rem; font-size: 0.875rem; color: var(--soft); margin-top: 0.25rem; }
+.ends span { position: absolute; }
+.ends span:nth-child(2) { left: calc(100% / var(--max)); transform: translateX(-100%); }
+.ends span:nth-child(3) { right: 0; display: none; }
+#standing { font-size: 1.2rem; font-weight: 700; }
+#standing:empty { display: none; }
+#finished { font-size: 1.2rem; font-weight: 500; margin-top: 0.3rem; }
+.word-in, #story .yours { font-weight: 800; box-shadow: inset 0 -0.12em var(--tone); }
+#remark { color: var(--soft); margin-top: 0.3rem; }
+
+/* The jackpot takes the verdict over: black panel, ruler torn past 100. */
+[data-tier="jackpot"] .verdict { background: var(--ink); color: #fff; margin-inline: calc(-1 * var(--gutter)); padding: 1.6rem var(--gutter) 1.5rem; }
+[data-tier="jackpot"] #result { color: var(--gold); }
+[data-tier="jackpot"] #tier { width: 100%; text-transform: uppercase; font-weight: 900; font-size: min(16cqw, 7rem); }
+[data-tier="jackpot"] #points { font-size: 3rem; margin-top: 0.5rem; }
+[data-tier="jackpot"] .scale { --max: 1.5; }
+[data-tier="jackpot"] .track { background: #38424a; }
+[data-tier="jackpot"] .lit { background: linear-gradient(90deg, #fff 66.4%, var(--gold) 66.4%); }
+[data-tier="jackpot"] #your-word { background: var(--gold); color: var(--ink); }
+[data-tier="jackpot"] .notch { background: var(--ink); }
+[data-tier="jackpot"] :is(.ends, #remark) { color: #c4cdd2; }
+[data-tier="jackpot"] .ends span:nth-child(3) { display: block; }
+[data-tier="jackpot"] .word-in { box-shadow: inset 0 -0.12em var(--gold); }
+
+/* The AI's words, as bars on the same ruler. */
+.answers { margin-top: 1.4rem; }
+.answers h2 { margin-bottom: 0.3rem; }
+#words li { position: relative; padding: 0.3rem 0 0.62rem; }
+#words li::before, #words li::after { content: ""; position: absolute; left: 0; bottom: 0.2rem; height: 5px; width: 100%; background: var(--line); }
+#words li::after { width: calc(min(var(--score), 1) * 100%); background: #98a3a9; }
+#words .yours::after { background: var(--tone); }
+#words .rank, #words .chance { color: var(--soft); }
+#words .rank { min-width: 1.4rem; }
+#words .word { font-size: 1.2rem; font-weight: 600; line-height: 1.25; }
+#words .yours .word { font-weight: 850; }
+#words .chance { margin-left: auto; font-size: 0.9375rem; }
+#words .worth { min-width: 2.2rem; text-align: right; font-weight: 750; }
+#jackpot { margin-top: 1rem; display: flex; align-items: baseline; gap: 0.7rem; background: var(--ink); color: #fff; padding: 0.55rem 0.9rem; border-left: 10px solid var(--gold); }
+#jackpot b { font-size: 1.3rem; font-weight: 800; color: var(--gold); }
+[data-tier="jackpot"] #jackpot { display: none; }
+.onward { box-shadow: 0 -1.5px var(--line); }
+#total b { font-size: 1.4rem; font-weight: 800; }
+
+/* End */
+#end-theme { font-size: 1.3rem; font-weight: 750; }
+#score { font-size: clamp(6rem, 32vw, 12rem); font-weight: 850; font-stretch: 105%; line-height: 0.95; letter-spacing: -0.05em; margin-left: -0.04em; }
+#versus { font-size: 1.2rem; color: var(--soft); }
+#story .got { font-weight: 800; text-align: right; color: var(--tone); }
+#story .jackpot { background: var(--gold); color: var(--ink); text-align: center; }
+
+@media (min-width: 60rem) {
+  .answers { margin-top: 0; }
+  .onward { box-shadow: none; }
+  [data-tier="jackpot"] .verdict { margin: 0; padding: 2rem; }
+  #clock { font-size: 3rem; } #progress { font-size: 1.2rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .arrive .scale { animation: slide 0.75s cubic-bezier(0.2, 0.9, 0.25, 1) backwards; }
+  .arrive #tier { animation: widen 0.75s cubic-bezier(0.2, 0.9, 0.25, 1) backwards; }
+  .arrive[data-tier="jackpot"] .scale { animation: slide 0.45s ease-in backwards, burst 0.9s 0.45s cubic-bezier(0.2, 0.9, 0.25, 1) backwards; }
+  .arrive[data-tier="jackpot"] #tier { animation: widen 1s 0.35s cubic-bezier(0.2, 0.9, 0.25, 1) backwards; }
+  .shake { animation: shake 0.22s linear; }
+  @keyframes slide { from { --at: 0; --max: 1; } }
+  @keyframes burst { from { --at: 1; --max: 1; } }
+  @keyframes widen { from { font-stretch: 62%; } }
+  @keyframes shake { 25% { translate: -5px; } 60% { translate: 5px; } }
+}

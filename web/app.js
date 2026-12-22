@@ -75,14 +75,14 @@ function letters(word) {
   });
 }
 
-/** One mark per sentence of the puzzle, showing how the earlier ones went. */
-function drawSteps() {
+/** One mark per sentence, showing how each went. `current` counts from 0. */
+function drawSteps(current = -1) {
   const played = results();
   $("steps").replaceChildren(
     ...puzzle.rounds.map((_, i) => {
       const step = element("li");
       if (played[i]) step.dataset.tier = played[i].tier;
-      else if (i === played.length) step.classList.add("now");
+      if (i === current) step.classList.add("now");
       return step;
     }),
   );
@@ -226,7 +226,7 @@ function playNext() {
   $("word").value = "";
   drawTyped();
   $("note").textContent = "";
-  drawSteps();
+  drawSteps(done);
   $("announce").textContent = "";
   show("round");
   $("word").focus({ preventScroll: true });
@@ -316,7 +316,7 @@ function showReveal(round, result, timeUp) {
 
   screen.dataset.tier = tier;
   screen.style.setProperty("--score", points / 100);
-  drawSteps();
+  drawSteps(done - 1);
   const shown = curly(result.word || "?");
   $("your-word").replaceChildren(...letters(shown));
   $("your-word").dataset.word = shown;
@@ -508,6 +508,15 @@ async function start() {
   } catch (error) {
     showProblem(error, start);
     return;
+  }
+  if (asked.has("demo")) {
+    // A made-up puzzle that shows every kind of result, to compare designs.
+    const demo = [{ name: "../../designs/demo", theme: "Demo" }];
+    schedule = { start: schedule.start, en: demo, fr: demo };
+    for (const code of LANGUAGES) {
+      delete saved.results[`${code}/${demo[0].name}`];
+      delete saved.finished[`${code}/${demo[0].name}`];
+    }
   }
   const n = Number(asked.get("n"));
   open(Number.isInteger(n) && n >= 1 && n <= today() ? n : today());
