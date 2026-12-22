@@ -1,0 +1,44 @@
+name = "Mon voisin est louche"
+language = "fr"
+model = "unsloth/Qwen3-8B-Base-bnb-4bit"
+model_name = "Qwen3 8B"
+
+[[sentence]]
+text = "Mon voisin élève en secret des"
+jackpot = "dragons"
+
+[[sentence]]
+text = "Il prétend être un ancien"
+jackpot = "sorcier"
+
+[[sentence]]
+text = "Il tond sa pelouse en"
+jackpot = "costume"
+
+[[sentence]]
+text = "Il collectionne les vieilles"
+jackpot = "chaussettes"
+
+[[sentence]]
+text = "Son chien ressemble à un"
+jackpot = "koala"
+
+[[sentence]]
+text = "Hier, il est venu m'emprunter une"
+jackpot = "tronçonneuse"
+
+[[sentence]]
+text = "Sur le toit de sa voiture, il a attaché un"
+jackpot = "hamac"
+
+[[sentence]]
+text = "Dans son jardin, il a enterré une"
+jackpot = "marmotte"
+
+[[sentence]]
+text = "Il passe ses nuits à fabriquer des"
+jackpot = "cercueils"
+
+[[sentence]]
+text = "En déménageant, il m'a laissé son"
+jackpot = "cheval"

@@ -1,0 +1,43 @@
+name = "The worst restaurant in town"
+model = "unsloth/Meta-Llama-3.1-8B-bnb-4bit"
+model_name = "Llama 3.1 8B"
+
+[[sentence]]
+text = "Before it was a restaurant, the building was a"
+jackpot = "mortuary"
+
+[[sentence]]
+text = "The waiter was dressed as a"
+jackpot = "leprechaun"
+
+[[sentence]]
+text = "The chef learned to cook in"
+jackpot = "prison"
+
+[[sentence]]
+text = "The special of the day was deep-fried"
+jackpot = "Twinkies"
+
+[[sentence]]
+text = "The soup tasted like"
+jackpot = "glue"
+
+[[sentence]]
+text = "There was something moving in my"
+jackpot = "throat"
+
+[[sentence]]
+text = "Instead of music, they played recordings of"
+jackpot = "snoring"
+
+[[sentence]]
+text = "I found a tooth in my"
+jackpot = "pillow"
+
+[[sentence]]
+text = "The chef came out of the kitchen holding a"
+jackpot = "microphone"
+
+[[sentence]]
+text = "For dessert, they brought us a single"
+jackpot = "candle"
