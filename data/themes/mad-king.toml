@@ -4,7 +4,7 @@ model_name = "Mistral 7B"
 
 [[sentence]]
 text = "He replaced his crown with a"
-jackpot = "potato"
+jackpot = "hairnet"
 
 [[sentence]]
 text = "The king only bathes in"
@@ -32,7 +32,7 @@ jackpot = "carrots"
 
 [[sentence]]
 text = "The queen ran away with a"
-jackpot = "squirrel"
+jackpot = "baker"
 
 [[sentence]]
 text = "The princess would rather marry a"
