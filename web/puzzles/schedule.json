@@ -19,6 +19,9 @@
     {"name": "village-bizarre", "theme": "Un village très bizarre"},
     {"name": "manoir-hante", "theme": "Le manoir hanté"},
     {"name": "voisin-louche", "theme": "Mon voisin est louche"},
+    {"name": "roi-fou", "theme": "Le roi est devenu fou"},
+    {"name": "mariage", "theme": "Le mariage de l'année"},
+    {"name": "cambriolage", "theme": "Le cambriolage raté"},
     {"name": "reveillon", "theme": "Réveillon en famille"}
   ]
 }

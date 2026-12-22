@@ -1,0 +1,44 @@
+name = "Le cambriolage raté"
+language = "fr"
+model = "unsloth/Meta-Llama-3.1-8B-bnb-4bit"
+model_name = "Llama 3.1 8B"
+
+[[sentence]]
+text = "Le cerveau de la bande est un ancien"
+jackpot = "footballeur"
+
+[[sentence]]
+text = "Notre complice travaille comme"
+jackpot = "nourrice"
+
+[[sentence]]
+text = "Pour passer inaperçus, on s'est déguisés en"
+jackpot = "mouettes"
+
+[[sentence]]
+text = "On a creusé un tunnel avec des"
+jackpot = "fourmis"
+
+[[sentence]]
+text = "Le chien de garde était en fait un"
+jackpot = "cochon"
+
+[[sentence]]
+text = "On a assommé le gardien avec une"
+jackpot = "bûche"
+
+[[sentence]]
+text = "À la place du tableau, on a volé un"
+jackpot = "trône"
+
+[[sentence]]
+text = "On s'est enfuis dans une vieille"
+jackpot = "brouette"
+
+[[sentence]]
+text = "Sur les lieux du crime, j'ai oublié mon"
+jackpot = "pantalon"
+
+[[sentence]]
+text = "La police nous a retrouvés grâce à nos"
+jackpot = "écouteurs"
