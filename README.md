@@ -12,7 +12,7 @@ uv run serve.py
 
 There is also a terminal version for Windows: `uv run main.py`.
 
-Several looks for the web version are being compared. With the server running, open `http://localhost:8000/designs/`.
+To see every kind of result, jackpot included, open `http://localhost:8000/?demo`. It tells you what to type and saves nothing.
 
 - The AI's favourite word scores 100. Other words score `100 × √(chance / favourite's chance)`.
 - Each sentence hides an unlikely jackpot word worth 150.
@@ -38,7 +38,7 @@ For a French puzzle, add `language = "fr"` to the theme file. Write sentences th
 
 | File | What it does |
 |---|---|
-| `web/` | The web game. `app.js` runs it, `rules.js` holds the rules, `text.js` all wording |
+| `web/` | The web game. `app.js` runs it, `rules.js` holds the rules, `text.js` all wording, `effects.js` the celebrations |
 | `serve.py` | Runs the web game on your own computer |
 | `main.py` | The terminal game |
 | `game.py` | Rules: matching, typos and points |
@@ -54,4 +54,4 @@ Run the tests with `uv run pytest`. The ones for the web rules need Node.js.
 
 - French word list: made from the [Grammalecte/Dicollecte](https://grammalecte.net/) spelling dictionary, MPL 2.0. The source is in `data/dictionaries/fr/`.
 - English word list: made from the en_US dictionary that comes with [spylls](https://github.com/zverok/spylls), plus the en_GB dictionary from [SCOWL](http://wordlist.sourceforge.net). The en_GB source and its licence are in `data/dictionaries/en_GB/`.
-- Font: [Besley](https://github.com/indestructible-type/Besley), SIL Open Font License.
+- Fonts: [Fraunces](https://github.com/undercasetype/Fraunces) and [DM Sans](https://github.com/googlefonts/dm-fonts), SIL Open Font License. The licences are in `web/fonts/`.

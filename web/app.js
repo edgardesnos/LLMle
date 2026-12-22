@@ -3,7 +3,6 @@ import { todaysNumber } from "./schedule.js";
 import { TEXT } from "./text.js";
 
 const $ = (id) => document.getElementById(id);
-const COLOURS = 5;
 const LANGUAGES = ["en", "fr"];
 const SHARE_MARKS = {
   jackpot: "💎", bullseye: "🎯", great: "🟩", good: "🟨", close: "🟧", longshot: "🟥", miss: "⬛",
@@ -70,7 +69,7 @@ function show(screen) {
   scrollTo(0, 0);
 }
 
-/** One span per letter, so a design can lay letters out as tiles. */
+/** One span per letter, which the page shows as tiles. */
 function letters(word) {
   return [...curly(word)].map((letter, i) => {
     const node = element("span", letter, "letter");
@@ -144,9 +143,6 @@ async function open(n) {
   stopClock();
   number = n;
   puzzle = null;
-  document.documentElement.dataset.colour = (n - 1) % COLOURS;
-  const ground = getComputedStyle(document.documentElement).getPropertyValue("--ground");
-  if (ground) document.querySelector("meta[name=theme-color]").content = ground.trim();
   $("message").textContent = text.loading;
   $("retry").hidden = true;
   show("problem");
@@ -228,7 +224,7 @@ function playNext() {
   $("sentence").textContent = curly(sentence);
   $("word").setAttribute("aria-label", `${text.blank}: ${sentence}`);
   $("word").value = "";
-  drawTyped();
+  $("mirror").textContent = "";
   $("note").textContent = "";
   drawSteps(done);
   $("announce").textContent = "";
@@ -323,7 +319,6 @@ function showReveal(round, result, timeUp) {
   drawSteps(done - 1);
   const shown = curly(result.word || "?");
   $("your-word").replaceChildren(...letters(shown));
-  $("your-word").dataset.word = shown;
   $("your-word").style.setProperty("--letters", shown.length);
   $("standing").textContent =
     index === null ? "" : text.standing(index + 1, answers.length);
@@ -338,8 +333,6 @@ function showReveal(round, result, timeUp) {
     ...ranks.map((rank, i) => {
       const [word, , prob] = answers[rank];
       const label = element("span", curly(word), "word");
-      label.style.setProperty("--share", Math.sqrt(prob / answers[0][2]));
-      label.style.setProperty("--letters", word.length);
       const worth = score({ index: rank }, round);
       const row = element("li", [
         element("span", `${rank + 1}`, "rank"),
@@ -450,21 +443,6 @@ $("guess").addEventListener("submit", (event) => {
   event.preventDefault();
   finish(false);
 });
-/** Copy the typed word into the visible letters, with the cursor marked. */
-function drawTyped() {
-  const input = $("word");
-  const state = `${input.selectionStart} ${input.value}`;
-  if ($("mirror").dataset.state === state) return;
-  const before = $("mirror").childElementCount;
-  $("mirror").dataset.state = state;
-  const typed = letters(input.value);
-  typed[input.selectionStart]?.classList.add("at");
-  if (typed.length > before) typed.at(-1).classList.add("fresh");
-  $("mirror").replaceChildren(...typed);
-  $("mirror").style.setProperty("--letters", input.value.length);
-}
-document.addEventListener("selectionchange", drawTyped);
-
 /** Keep only what a word can contain, with the cursor where it was. */
 function tidyWord() {
   const input = $("word");
@@ -475,11 +453,11 @@ function tidyWord() {
     input.value = clean(input.value);
     input.setSelectionRange(cursor, cursor);
   }
-  drawTyped();
+  $("mirror").textContent = input.value;
 }
 $("word").addEventListener("input", (event) => {
   // Phone keyboards build a word in steps. Changing it halfway confuses them.
-  if (event.isComposing) drawTyped();
+  if (event.isComposing) $("mirror").textContent = $("word").value;
   else tidyWord();
   $("note").textContent = "";
 });
@@ -518,8 +496,8 @@ async function start() {
     return;
   }
   if (isDemo) {
-    // A made-up puzzle that shows every kind of result, to compare designs.
-    const demo = [{ name: "../../designs/demo", theme: "Demo" }];
+    // Every kind of result in one short puzzle, to check the design.
+    const demo = [{ name: "../../demo", theme: "Demo" }];
     schedule = { start: schedule.start, en: demo, fr: demo };
   }
   const n = Number(asked.get("n"));
