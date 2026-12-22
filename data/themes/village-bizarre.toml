@@ -1,0 +1,44 @@
+name = "Un village très bizarre"
+language = "fr"
+model = "unsloth/Qwen3-8B-Base-bnb-4bit"
+model_name = "Qwen3 8B"
+
+[[sentence]]
+text = "Le maire du village est un"
+jackpot = "voleur"
+
+[[sentence]]
+text = "Sur la place du village, il y a une statue d'un"
+jackpot = "canard"
+
+[[sentence]]
+text = "Le boulanger met dans son pain des"
+jackpot = "clous"
+
+[[sentence]]
+text = "À l'église, on vénère un"
+jackpot = "singe"
+
+[[sentence]]
+text = "La nuit, on entend chanter les"
+jackpot = "crapauds"
+
+[[sentence]]
+text = "Le docteur soigne tout avec du"
+jackpot = "miel"
+
+[[sentence]]
+text = "La spécialité du village, c'est le fromage aux"
+jackpot = "orties"
+
+[[sentence]]
+text = "Au fond du puits, on a retrouvé une"
+jackpot = "momie"
+
+[[sentence]]
+text = "Le curé a été remplacé par un"
+jackpot = "psychologue"
+
+[[sentence]]
+text = "L'ancienne école a été transformée en"
+jackpot = "supermarché"

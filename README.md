@@ -12,6 +12,8 @@ uv run serve.py
 
 There is also a terminal version for Windows: `uv run main.py`.
 
+Several looks for the web version are being compared. With the server running, open `http://localhost:8000/designs/`.
+
 - The AI's favourite word scores 100. Other words score `100 × √(chance / favourite's chance)`.
 - Each sentence hides an unlikely jackpot word worth 150.
 - Singular and plural count as the same word.
@@ -51,5 +53,5 @@ Run the tests with `uv run pytest`. The ones for the web rules need Node.js.
 ## Credits
 
 - French word list: made from the [Grammalecte/Dicollecte](https://grammalecte.net/) spelling dictionary, MPL 2.0. The source is in `data/dictionaries/fr/`.
-- English word list: made from the en_US dictionary that comes with [spylls](https://github.com/zverok/spylls).
+- English word list: made from the en_US dictionary that comes with [spylls](https://github.com/zverok/spylls), plus the en_GB dictionary from [SCOWL](http://wordlist.sourceforge.net). The en_GB source and its licence are in `data/dictionaries/en_GB/`.
 - Font: [Besley](https://github.com/indestructible-type/Besley), SIL Open Font License.
