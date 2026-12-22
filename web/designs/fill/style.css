@@ -80,7 +80,7 @@ body { font-family: Sofia, "Segoe UI", sans-serif; font-size: 1.125rem; }
 #words li { border-bottom: 1px solid var(--rule); padding: 0.12rem 0; }
 #words .rank, #words .chance { color: var(--soft); }
 #words .rank { min-width: 1.2rem; }
-#words .word { font-family: var(--display); font-size: 2.1rem; font-weight: 800; line-height: 1.15; background: linear-gradient(to right, var(--ink) calc(var(--score) * 100%), #82938b calc(var(--score) * 100%)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#words .word { font-family: var(--display); font-size: min(2.1rem, 46cqw / (var(--letters) * 0.42)); font-weight: 800; line-height: 1.15; background: linear-gradient(to right, var(--ink) calc(var(--score) * 100%), #82938b calc(var(--score) * 100%)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 #words .yours .word { background-image: linear-gradient(to right, var(--tone) calc(var(--score) * 100%), #82938b calc(var(--score) * 100%)); }
 #words .yours { border-bottom: 3px solid var(--tone); }
 #words .chance { margin-left: auto; font-size: 1rem; }
@@ -93,7 +93,7 @@ body { font-family: Sofia, "Segoe UI", sans-serif; font-size: 1.125rem; }
 
 /* End */
 #end-theme { font-size: 2rem; font-weight: 800; line-height: 1.05; }
-#score { font-size: clamp(9rem, 48vw, 18rem); font-weight: 950; line-height: 0.82; margin-top: 0.06em; }
+#score { font-size: min(18rem, 50cqw); font-weight: 950; line-height: 0.82; margin-top: 0.06em; }
 #versus { font-size: 1.2rem; color: var(--soft); margin-top: 0.6rem; }
 #story .got { text-align: right; font-weight: 800; color: var(--tone); }
 #story .jackpot { background: var(--gold); color: #17211f; text-align: center; }

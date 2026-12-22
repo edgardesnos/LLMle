@@ -80,7 +80,7 @@ body { font-family: Archivo, "Helvetica Neue", Arial, sans-serif; }
 [data-tier="jackpot"] #points { font-size: 3rem; margin-top: 0.5rem; }
 [data-tier="jackpot"] .scale { --max: 1.5; }
 [data-tier="jackpot"] .track { background: #38424a; }
-[data-tier="jackpot"] .lit { background: linear-gradient(90deg, #fff 66.4%, var(--gold) 66.4%); }
+[data-tier="jackpot"] .lit { background: linear-gradient(90deg, #fff calc(99.6% / var(--at)), var(--gold) calc(99.6% / var(--at))); }
 [data-tier="jackpot"] #your-word { background: var(--gold); color: var(--ink); }
 [data-tier="jackpot"] .notch { background: var(--ink); }
 [data-tier="jackpot"] :is(.ends, #remark) { color: #c4cdd2; }
@@ -108,7 +108,7 @@ body { font-family: Archivo, "Helvetica Neue", Arial, sans-serif; }
 
 /* End */
 #end-theme { font-size: 1.3rem; font-weight: 750; }
-#score { font-size: clamp(6rem, 32vw, 12rem); font-weight: 850; font-stretch: 105%; line-height: 0.95; letter-spacing: -0.05em; margin-left: -0.04em; }
+#score { font-size: min(12rem, 34cqw); font-weight: 850; font-stretch: 105%; line-height: 0.95; letter-spacing: -0.05em; margin-left: -0.04em; }
 #versus { font-size: 1.2rem; color: var(--soft); }
 #story .got { font-weight: 800; text-align: right; color: var(--tone); }
 #story .jackpot { background: var(--gold); color: var(--ink); text-align: center; }
@@ -122,11 +122,11 @@ body { font-family: Archivo, "Helvetica Neue", Arial, sans-serif; }
 @media (prefers-reduced-motion: no-preference) {
   .arrive .scale { animation: slide 0.75s cubic-bezier(0.2, 0.9, 0.25, 1) backwards; }
   .arrive #tier { animation: widen 0.75s cubic-bezier(0.2, 0.9, 0.25, 1) backwards; }
-  .arrive[data-tier="jackpot"] .scale { animation: slide 0.45s ease-in backwards, burst 0.9s 0.45s cubic-bezier(0.2, 0.9, 0.25, 1) backwards; }
+  .arrive[data-tier="jackpot"] .scale { animation: burst 1.35s ease-out backwards; }
   .arrive[data-tier="jackpot"] #tier { animation: widen 1s 0.35s cubic-bezier(0.2, 0.9, 0.25, 1) backwards; }
   .shake { animation: shake 0.22s linear; }
   @keyframes slide { from { --at: 0; --max: 1; } }
-  @keyframes burst { from { --at: 1; --max: 1; } }
+  @keyframes burst { from { --at: 0.01; --max: 1; } 33%, 40% { --at: 1; --max: 1; } }
   @keyframes widen { from { font-stretch: 62%; } }
   @keyframes shake { 25% { translate: -5px; } 60% { translate: 5px; } }
 }

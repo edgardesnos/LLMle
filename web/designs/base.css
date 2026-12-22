@@ -5,7 +5,7 @@
 [hidden] { display: none !important; }
 :root { --edge: clamp(1.1rem, 5vw, 4rem); --gutter: max(var(--edge), (100vw - 72rem) / 2); }
 html { -webkit-text-size-adjust: 100%; background: var(--page); color: var(--ink); }
-body { min-height: 100dvh; font-size: 1.0625rem; line-height: 1.5; }
+body { overflow-wrap: break-word; min-height: 100dvh; font-size: 1.0625rem; line-height: 1.5; }
 h1, h2 { font: inherit; }
 ol { list-style: none; padding: 0; }
 .unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -63,6 +63,7 @@ h2 { font-weight: 700; font-size: 1.1rem; }
 .verdict { overflow-x: clip; }
 #tier, #points { display: block; }
 #words li { display: flex; align-items: baseline; gap: 0.7rem; }
+#words .word { min-width: 0; }
 #words .rank { flex: none; min-width: 1.6rem; }
 #words .gap { margin-top: 0.8rem; }
 #jackpot b { display: block; }
@@ -75,11 +76,13 @@ h2 { font-weight: 700; font-size: 1.1rem; }
 #reveal { padding-block: 0.8rem 0; }
 
 #end-theme, #score, #versus { display: block; }
+#end .lead { container-type: inline-size; min-width: 0; }
+#end .keep { white-space: normal; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1.4rem; margin-top: 1.2rem; }
 #shared { min-height: 1.6em; margin-top: 0.3rem; font-weight: 600; }
 #share-text { width: 100%; max-width: 30rem; font: inherit; padding: 0.6rem; }
 #story { margin-top: 1rem; max-width: 46rem; }
-#story li { display: grid; grid-template-columns: 2.8rem 1fr; column-gap: 0.8rem; align-items: baseline; padding: 0.45rem 0; font-size: 1.15rem; line-height: 1.4; }
+#story li { display: grid; grid-template-columns: 2.8rem minmax(0, 1fr); column-gap: 0.8rem; align-items: baseline; padding: 0.45rem 0; font-size: 1.15rem; line-height: 1.4; }
 .word-in:has(.unseen) { display: inline-block; min-width: 3em; height: 1em; border-bottom: 2px solid; } /* no answer given */
 #message { font-size: 1.4rem; margin-bottom: 1rem; }
 

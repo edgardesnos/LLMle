@@ -12,10 +12,13 @@ const stillness = matchMedia("(prefers-reduced-motion: reduce)");
 
 // ---- What the page remembers between visits -------------------------------
 
+const asked = new URLSearchParams(location.search);
+const isDemo = asked.has("demo"); // a made-up puzzle, so nothing is remembered
 const saved = load();
 
 function load() {
   const empty = { results: {}, finished: {} };
+  if (isDemo) return empty;
   try {
     return { ...empty, ...JSON.parse(localStorage.getItem("llmle")) };
   } catch {
@@ -24,6 +27,7 @@ function load() {
 }
 
 function save() {
+  if (isDemo) return;
   try {
     localStorage.setItem("llmle", JSON.stringify(saved));
   } catch {
@@ -449,8 +453,13 @@ $("guess").addEventListener("submit", (event) => {
 /** Copy the typed word into the visible letters, with the cursor marked. */
 function drawTyped() {
   const input = $("word");
+  const state = `${input.selectionStart} ${input.value}`;
+  if ($("mirror").dataset.state === state) return;
+  const before = $("mirror").childElementCount;
+  $("mirror").dataset.state = state;
   const typed = letters(input.value);
   typed[input.selectionStart]?.classList.add("at");
+  if (typed.length > before) typed.at(-1).classList.add("fresh");
   $("mirror").replaceChildren(...typed);
   $("mirror").style.setProperty("--letters", input.value.length);
 }
@@ -459,7 +468,8 @@ document.addEventListener("selectionchange", drawTyped);
 /** Keep only what a word can contain, with the cursor where it was. */
 function tidyWord() {
   const input = $("word");
-  const clean = (part) => part.replace(/[^\p{L}\p{M}'’-]/gu, "");
+  // One character per accented letter, whichever way the keyboard sends it.
+  const clean = (part) => part.normalize("NFC").replace(/[^\p{L}\p{M}'’-]/gu, "");
   if (clean(input.value) !== input.value) {
     const cursor = clean(input.value.slice(0, input.selectionStart)).length;
     input.value = clean(input.value);
@@ -500,8 +510,6 @@ $("again").addEventListener("click", () => {
 $("share").addEventListener("click", share);
 $("retry").addEventListener("click", () => retry());
 
-const asked = new URLSearchParams(location.search);
-
 async function start() {
   try {
     schedule = await fetchOnce("puzzles/schedule.json", "json");
@@ -509,14 +517,10 @@ async function start() {
     showProblem(error, start);
     return;
   }
-  if (asked.has("demo")) {
+  if (isDemo) {
     // A made-up puzzle that shows every kind of result, to compare designs.
     const demo = [{ name: "../../designs/demo", theme: "Demo" }];
     schedule = { start: schedule.start, en: demo, fr: demo };
-    for (const code of LANGUAGES) {
-      delete saved.results[`${code}/${demo[0].name}`];
-      delete saved.finished[`${code}/${demo[0].name}`];
-    }
   }
   const n = Number(asked.get("n"));
   open(Number.isInteger(n) && n >= 1 && n <= today() ? n : today());
