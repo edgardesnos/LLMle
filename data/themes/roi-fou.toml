@@ -1,0 +1,44 @@
+name = "Le roi est devenu fou"
+language = "fr"
+model = "unsloth/Meta-Llama-3.1-8B-bnb-4bit"
+model_name = "Llama 3.1 8B"
+
+[[sentence]]
+text = "Il prend son bain dans du"
+jackpot = "chocolat"
+
+[[sentence]]
+text = "Il a fait construire un château en"
+jackpot = "ruines"
+
+[[sentence]]
+text = "Sur son portrait officiel, le roi tient une"
+jackpot = "cuillère"
+
+[[sentence]]
+text = "La reine s'est enfuie avec un"
+jackpot = "cuisinier"
+
+[[sentence]]
+text = "Dans les douves du château, il y a des"
+jackpot = "dauphins"
+
+[[sentence]]
+text = "Le bouffon a été jeté en prison pour avoir volé une"
+jackpot = "chouette"
+
+[[sentence]]
+text = "Le dragon ne mange que des"
+jackpot = "légumes"
+
+[[sentence]]
+text = "Les paysans doivent payer leurs impôts en"
+jackpot = "bananes"
+
+[[sentence]]
+text = "La princesse préfère épouser un"
+jackpot = "mendiant"
+
+[[sentence]]
+text = "Le roi a été vaincu par un"
+jackpot = "champignon"
