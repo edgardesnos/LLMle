@@ -1,0 +1,43 @@
+name = "Alien visitors"
+model = "unsloth/Qwen3-8B-Base-bnb-4bit"
+model_name = "Qwen3 8B"
+
+[[sentence]]
+text = "The spaceship was shaped like a giant"
+jackpot = "hamburger"
+
+[[sentence]]
+text = "The aliens landed in the middle of a"
+jackpot = "picnic"
+
+[[sentence]]
+text = "They looked just like us, except for their"
+jackpot = "antlers"
+
+[[sentence]]
+text = "The aliens smelled faintly of"
+jackpot = "popcorn"
+
+[[sentence]]
+text = "They thought our leader was a"
+jackpot = "wizard"
+
+[[sentence]]
+text = "One of them fell in love with a"
+jackpot = "frog"
+
+[[sentence]]
+text = "They traded their technology for a lifetime supply of"
+jackpot = "cheese"
+
+[[sentence]]
+text = "They had crossed the galaxy just to steal our"
+jackpot = "socks"
+
+[[sentence]]
+text = "The aliens abducted my"
+jackpot = "hamster"
+
+[[sentence]]
+text = "Scientists now believe the aliens were actually"
+jackpot = "penguins"

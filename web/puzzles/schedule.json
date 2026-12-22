@@ -1,0 +1,13 @@
+{
+  "start": "2026-12-20",
+  "en": [
+    {"name": "museum-heist", "theme": "The museum heist"},
+    {"name": "grandmas-secret-life", "theme": "Grandma's secret life"},
+    {"name": "alien-visitors", "theme": "Alien visitors"}
+  ],
+  "fr": [
+    {"name": "vie-secrete-de-mamie", "theme": "La vie secrète de mamie"},
+    {"name": "extraterrestres", "theme": "Les extraterrestres débarquent"},
+    {"name": "camping", "theme": "Vacances au camping"}
+  ]
+}

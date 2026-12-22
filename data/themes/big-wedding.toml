@@ -1,0 +1,43 @@
+name = "The big wedding"
+model = "unsloth/Meta-Llama-3.1-8B-bnb-4bit"
+model_name = "Llama 3.1 8B"
+
+[[sentence]]
+text = "The groom had forgotten the"
+jackpot = "tuxedo"
+
+[[sentence]]
+text = "It started to rain during the"
+jackpot = "parade"
+
+[[sentence]]
+text = "The flower girl burst into"
+jackpot = "hiccups"
+
+[[sentence]]
+text = "Her ex showed up wearing a"
+jackpot = "kilt"
+
+[[sentence]]
+text = "The band only knew one"
+jackpot = "melody"
+
+[[sentence]]
+text = "The wedding cake fell on the"
+jackpot = "cat"
+
+[[sentence]]
+text = "The bouquet was caught by the"
+jackpot = "drone"
+
+[[sentence]]
+text = "Uncle Bob got into a fight with the"
+jackpot = "bartender"
+
+[[sentence]]
+text = "For their honeymoon, they went to"
+jackpot = "Venice"
+
+[[sentence]]
+text = "They lived happily ever"
+jackpot = "forever"

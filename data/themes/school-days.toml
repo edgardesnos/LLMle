@@ -1,0 +1,43 @@
+name = "School days"
+model = "unsloth/Qwen3-8B-Base-bnb-4bit"
+model_name = "Qwen3 8B"
+
+[[sentence]]
+text = "The teacher told everyone to be"
+jackpot = "noisy"
+
+[[sentence]]
+text = "My homework was eaten by the"
+jackpot = "alligator"
+
+[[sentence]]
+text = "He got sent to the principal's office for"
+jackpot = "jaywalking"
+
+[[sentence]]
+text = "She passed him a secret"
+jackpot = "handshake"
+
+[[sentence]]
+text = "The science experiment ended with a huge"
+jackpot = "crater"
+
+[[sentence]]
+text = "Our gym teacher was secretly a"
+jackpot = "pirate"
+
+[[sentence]]
+text = "The substitute teacher looked like a"
+jackpot = "scarecrow"
+
+[[sentence]]
+text = "I drew a picture of my teacher as a"
+jackpot = "penguin"
+
+[[sentence]]
+text = "My locker was full of"
+jackpot = "secrets"
+
+[[sentence]]
+text = "On the last day of school, we all felt"
+jackpot = "empty"

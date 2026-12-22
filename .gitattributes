@@ -1,0 +1,2 @@
+# The game reads these line by line, so keep Unix line endings on Windows too.
+web/words/*.txt text eol=lf

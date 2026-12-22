@@ -1,0 +1,16 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Model rankings that make_puzzle.py can rebuild
+data/cache/
+
+# Which code state Gemini Neon last reviewed
+.claude/.last-review

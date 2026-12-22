@@ -1,0 +1,44 @@
+name = "Les extraterrestres débarquent"
+language = "fr"
+model = "unsloth/Qwen3-8B-Base-bnb-4bit"
+model_name = "Qwen3 8B"
+
+[[sentence]]
+text = "Leur vaisseau avait la forme d'un"
+jackpot = "ananas"
+
+[[sentence]]
+text = "Ils nous ressemblaient beaucoup, à part leurs"
+jackpot = "sourcils"
+
+[[sentence]]
+text = "Pour nous saluer, ils ont agité leurs"
+jackpot = "antennes"
+
+[[sentence]]
+text = "Ils sentaient légèrement le"
+jackpot = "shampoing"
+
+[[sentence]]
+text = "Ils ont pris notre président pour un"
+jackpot = "magicien"
+
+[[sentence]]
+text = "Leur chef parlait comme un"
+jackpot = "bûcheron"
+
+[[sentence]]
+text = "L'un d'eux est tombé amoureux d'une"
+jackpot = "chèvre"
+
+[[sentence]]
+text = "Leur plat préféré, c'est le"
+jackpot = "guacamole"
+
+[[sentence]]
+text = "Ils ont traversé la galaxie pour voler nos"
+jackpot = "rêves"
+
+[[sentence]]
+text = "En cadeau d'adieu, ils nous ont laissé un"
+jackpot = "sapin"

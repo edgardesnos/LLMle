@@ -1,0 +1,43 @@
+name = "The museum heist"
+model = "unsloth/Meta-Llama-3.1-8B-bnb-4bit"
+model_name = "Llama 3.1 8B"
+
+[[sentence]]
+text = "The plan was simple: dress up as a"
+jackpot = "duck"
+
+[[sentence]]
+text = "The gang was made up of three thieves and a"
+jackpot = "magician"
+
+[[sentence]]
+text = "Nobody told me the getaway vehicle was a"
+jackpot = "donkey"
+
+[[sentence]]
+text = "The guard dog turned out to be a"
+jackpot = "poodle"
+
+[[sentence]]
+text = "The vault was protected by lasers and a very angry"
+jackpot = "squirrel"
+
+[[sentence]]
+text = "We replaced the priceless statue with a"
+jackpot = "potato"
+
+[[sentence]]
+text = "The alarm sounded exactly like a"
+jackpot = "cow"
+
+[[sentence]]
+text = "The only thing I left behind was my"
+jackpot = "dignity"
+
+[[sentence]]
+text = "I hid the diamond inside a"
+jackpot = "watermelon"
+
+[[sentence]]
+text = "In the end, we spent all the money on"
+jackpot = "fireworks"

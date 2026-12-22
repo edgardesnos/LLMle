@@ -1,0 +1,44 @@
+name = "Vacances au camping"
+language = "fr"
+model = "unsloth/Meta-Llama-3.1-8B-bnb-4bit"
+model_name = "Llama 3.1 8B"
+
+[[sentence]]
+text = "Cette année, on a planté la tente à côté d'un"
+jackpot = "supermarché"
+
+[[sentence]]
+text = "Dans la tente, ça sentait le"
+jackpot = "fromage"
+
+[[sentence]]
+text = "Le voisin de camping se promène toujours en"
+jackpot = "smoking"
+
+[[sentence]]
+text = "La nuit, tonton ronfle comme un"
+jackpot = "phoque"
+
+[[sentence]]
+text = "Dans les douches du camping, j'ai croisé un"
+jackpot = "nudiste"
+
+[[sentence]]
+text = "Papa a essayé de faire cuire un"
+jackpot = "dinosaure"
+
+[[sentence]]
+text = "Au fond de la piscine, il y avait un"
+jackpot = "hippopotame"
+
+[[sentence]]
+text = "Au karaoké, tonton s'est déguisé en"
+jackpot = "poulpe"
+
+[[sentence]]
+text = "Maman a échangé la voiture contre un"
+jackpot = "poney"
+
+[[sentence]]
+text = "En partant, on a oublié mon"
+jackpot = "slip"

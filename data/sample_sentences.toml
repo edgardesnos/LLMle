@@ -1,0 +1,78 @@
+# Exploration set, not final puzzles. Each sentence is missing its last word and
+# full stop. The set deliberately mixes cliches, open questions and everything
+# between, so we can see what real answer distributions look like.
+
+[[theme]]
+name = "Breakfast"
+sentences = [
+    "I can't start my day without a cup of",
+    "She cracked two eggs into the",
+    "He burned the toast, so he ate it with extra",
+    "The best thing to put on pancakes is",
+    "My grandmother always said breakfast should be eaten in",
+    "The kids refused to eat their cereal because it was too",
+    "Nothing ruins a bowl of oatmeal faster than",
+    "He opened the fridge and found nothing but",
+    "On Sundays, my dad makes his famous",
+    "She was late for work, so for breakfast she just had a",
+]
+
+[[theme]]
+name = "Haunted house"
+sentences = [
+    "The old house at the end of the street was",
+    "Slowly, the door opened with a loud",
+    "Every night at midnight, they heard the sound of",
+    "The painting on the wall had moving",
+    "She lit a candle, and in the mirror she saw a",
+    "The ghost only wanted one thing:",
+    "In the basement, they discovered a room full of",
+    "He tried to scream, but he had no",
+    "The last family who lived there had",
+    "Nobody believed them except the",
+]
+
+[[theme]]
+name = "Office life"
+sentences = [
+    "This meeting could have been an",
+    "My boss asked me to work on",
+    "Someone in the office keeps stealing my",
+    "The worst part of my job is the",
+    "He got fired for sleeping with his",
+    "After ten years at the company, she finally got a",
+    "The printer is out of",
+    "I told my manager I was late because of my",
+    "The new intern accidentally deleted the entire",
+    "At the Christmas party, the CEO got very",
+]
+
+[[theme]]
+name = "Love and dating"
+sentences = [
+    "Love is",
+    "On our first date, he took me to a",
+    "She knew he was the one when he bought her a",
+    "He broke up with her by",
+    "The secret to a happy marriage is",
+    "They kissed under the",
+    "Her dating profile said she loved long walks on the",
+    "He got down on one knee and pulled out a",
+    "I fell in love with my best",
+    "My ex still has my",
+]
+
+[[theme]]
+name = "Animals"
+sentences = [
+    "The cat knocked over the",
+    "A dog is a man's best",
+    "The early bird gets the",
+    "If I could be any animal, I would be a",
+    "The farmer was shocked when his cow started to",
+    "Curiosity killed the",
+    "The strangest pet I have ever seen is a",
+    "At the zoo, the children were scared of the",
+    "The squirrel hid its nuts in the",
+    "My parrot has learned to say",
+]

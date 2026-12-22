@@ -1,0 +1,234 @@
+/* A board-game box: one flat colour per puzzle, big Clarendon type, no frames.
+   White always means "yours": the blank, your word in the results, your story. */
+
+@font-face {
+  font-family: Besley;
+  src: url("fonts/besley.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+:root {
+  --ground: #f3b61f;
+  --ink: #1d1a12;
+  --pale: color-mix(in oklab, var(--ground) 40%, white);
+  --edge: clamp(1.15rem, 5vw, 4.5rem);
+}
+[data-colour="1"] { --ground: #f59bb4; --ink: #35091c; }
+[data-colour="2"] { --ground: #86c96a; --ink: #0d2716; }
+[data-colour="3"] { --ground: #83c4ea; --ink: #0b2236; }
+[data-colour="4"] { --ground: #f7825c; --ink: #2b0c05; }
+
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+
+html { background: var(--ground); -webkit-text-size-adjust: 100%; }
+body {
+  color: var(--ink);
+  font: 500 1.0625rem/1.5 Besley, Rockwell, Georgia, serif;
+  min-height: 100dvh;
+  overflow-wrap: break-word;
+}
+h1, h2 { font: inherit; }
+ol { list-style: none; padding: 0; }
+
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.yours { background: #fff; }
+
+button {
+  font: inherit;
+  font-weight: 700;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0.55em 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+  touch-action: manipulation;
+}
+#guess button { font-size: clamp(1.0625rem, 2.2vw, 1.35rem); }
+.main-action, #guess button {
+  background: var(--ink);
+  color: #fff;
+  padding: 0.6em 1.1em 0.7em;
+  text-decoration: none;
+}
+.main-action { font-size: 1.3rem; }
+button:hover { text-decoration-thickness: 4px; }
+.main-action:hover, #guess button:hover { background: color-mix(in oklab, var(--ink) 82%, white); }
+button:disabled { opacity: 0.6; cursor: default; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+h1[tabindex] { outline: 0; } /* focused by the page, for screen readers */
+
+/* The page is the clock: its colour runs out from right to left. */
+#drain {
+  position: fixed;
+  inset: 0;
+  background: var(--pale);
+  transform: scaleX(0);
+  transform-origin: right;
+  z-index: -1;
+}
+
+#masthead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.9rem var(--edge) 0;
+}
+#home { font-size: 1.6rem; font-weight: 900; color: inherit; text-decoration: none; letter-spacing: -0.02em; }
+#home .yours { padding: 0 0.14em; margin-left: 0.06em; box-shadow: inset 0 -3px var(--ink); }
+#languages { display: flex; gap: 1.1rem; }
+#languages [aria-pressed="true"] { text-decoration: none; }
+[data-screen="round"] #masthead { display: none; }
+
+section { padding: clamp(1.6rem, 6vh, 4.5rem) var(--edge) 3rem; }
+
+/* Start */
+#theme, #score { font-weight: 900; letter-spacing: -0.03em; line-height: 0.98; text-wrap: balance; }
+#theme { font-size: clamp(3rem, 14vw, 7.5rem); }
+#opponent { font-size: clamp(1.25rem, 3.4vw, 1.7rem); margin-top: 0.7em; text-wrap: balance; }
+#timer { border: 0; padding: 0; margin: 1.6rem 0 1.4rem; }
+#timer legend { padding: 0 0 0.35em; }
+#timer label { display: inline-block; margin: 0 0.3em 0 -0.55em; cursor: pointer; }
+#timer label:has(:checked) { margin-left: 0; }
+#timer label + label { margin-left: 0; }
+#timer input { position: absolute; opacity: 0; }
+#timer span { display: inline-block; padding: 0.3em 0.55em; }
+#timer :checked + span { background: #fff; font-weight: 700; box-shadow: inset 0 -3px var(--ink); }
+#timer :focus-visible + span { outline: 3px solid var(--ink); outline-offset: 2px; }
+#play { font-size: 1.6rem; }
+.aside { margin-top: 3rem; max-width: 34rem; }
+#rules p + p { margin-top: 0.7em; }
+#rules .made { font-size: 0.9375rem; }
+#archive { margin-top: 2.2rem; }
+h2 { font-weight: 800; font-size: 1.2rem; margin-bottom: 0.4rem; }
+#archive li { display: flex; align-items: baseline; gap: 1rem; }
+#archive button { text-align: left; }
+#archive span { margin-left: auto; white-space: nowrap; }
+
+/* Round: everything sits at the top, clear of a phone keyboard. */
+#round { padding-top: 0.7rem; padding-bottom: 1rem; }
+.status { display: flex; justify-content: space-between; align-items: center; font-weight: 800; }
+#progress { font-size: 1.2rem; }
+#clock { font-size: 2.7rem; font-weight: 900; line-height: 1.15; }
+.sentence {
+  font-weight: 700;
+  font-size: clamp(1.55rem, 7.6vw, 4.4rem);
+  line-height: 1.24;
+  letter-spacing: -0.015em;
+  max-width: 17em;
+}
+#guess { margin-top: 0.35rem; }
+.keep { white-space: nowrap; }
+.blank {
+  display: inline-grid;
+  min-width: 4.2em;
+  max-width: calc(100% - 0.4em);
+  padding: 0 0.16em 0.12em;
+  box-shadow: inset 0 -0.09em var(--ink);
+}
+.blank > * { grid-area: 1 / 1; font: inherit; letter-spacing: inherit; min-width: 0; }
+#mirror { visibility: hidden; white-space: pre; overflow: hidden; }
+#word { width: 0; min-width: 100%; border: 0; padding: 0; background: none; color: inherit; outline: 0; caret-color: var(--ink); border-radius: 0; }
+.blank:focus-within { box-shadow: inset 0 -0.14em var(--ink); }
+#reveal { padding-bottom: 0; }
+.below { display: flex; align-items: center; gap: 1rem; margin-top: 0.8rem; min-height: 3rem; }
+#note { line-height: 1.25; font-weight: 700; }
+.shake { animation: shake 0.22s linear; }
+@keyframes shake { 25% { translate: -5px; } 60% { translate: 5px; } }
+
+/* Reveal: a word's size is its score. */
+#tier, #end-theme { display: block; font-size: 1.5rem; font-weight: 800; line-height: 1.1; }
+#points { display: block; font-size: clamp(6rem, 30vw, 13rem); font-weight: 900; line-height: 0.95; letter-spacing: -0.05em; }
+#points small { font-size: 1.5rem; font-weight: 800; letter-spacing: 0; margin-left: 0.3em; }
+#finished { font-size: clamp(1.3rem, 2.6vw, 1.9rem); margin-top: 0.9rem; }
+.sentence .word-in, #story .yours {
+  display: inline-block;
+  padding: 0 0.18em;
+  line-height: 1.16;
+  box-shadow: inset 0 -0.09em var(--ink);
+}
+#remark { margin-top: 0.6rem; }
+.answers { margin-top: 2.2rem; container-type: inline-size; }
+#words li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  padding: 0 0.4rem;
+  margin: 0 -0.4rem;
+}
+#words .rank { min-width: 1.9rem; flex: none; font-size: 1rem; }
+#words .word {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.22;
+  font-size: max(1.05rem, min(var(--share) * 3.5rem, (100cqw - 8.5rem) / (var(--letters) * 0.66)));
+}
+#words .chance { margin-left: auto; white-space: nowrap; }
+#words .gap { margin-top: 0.7rem; }
+#jackpot { background: var(--ink); color: #fff; padding: 0.7rem 1rem 0.8rem; margin-top: 1.4rem; }
+#jackpot b { display: block; font-size: 1.7rem; line-height: 1.2; }
+.onward {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  background: var(--ground);
+  box-shadow: inset 0 3px var(--ink);
+  margin: 1.6rem calc(-1 * var(--edge)) 0;
+  padding: 0.8rem var(--edge) max(0.9rem, env(safe-area-inset-bottom));
+}
+#total { font-weight: 800; }
+#total b { font-size: 1.5rem; font-weight: 900; }
+
+/* End */
+#end-theme { margin-bottom: 0.4rem; }
+#score { display: block; font-size: clamp(6.5rem, 34vw, 16rem); letter-spacing: -0.06em; line-height: 0.9; }
+#versus { display: block; font-size: 1.3rem; margin-top: 0.6rem; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1.5rem; margin-top: 1.4rem; }
+#shared { min-height: 1.6em; margin-top: 0.4rem; font-weight: 700; }
+#share-text { width: 100%; max-width: 30rem; font: inherit; border: 0; border-radius: 0; padding: 0.6rem; color: inherit; }
+#story { margin-top: 1.6rem; max-width: 46rem; }
+#story li { display: grid; grid-template-columns: 2.4em 1fr; column-gap: 0.7em; align-items: baseline; padding: 0.42rem 0; font-size: clamp(1.15rem, 2.2vw, 1.5rem); line-height: 1.4; }
+#story .got { font-weight: 900; text-align: right; }
+#story .got.jackpot { background: var(--ink); color: #fff; }
+#story .yours { font-weight: 800; }
+#story .yours:empty, .word-in:empty { min-width: 3em; min-height: 1.16em; vertical-align: bottom; }
+
+#message { font-size: 1.5rem; margin-bottom: 1.2rem; }
+
+/* On a phone, room for the whole result without scrolling matters more than the logo. */
+@media (max-width: 59.99rem) {
+  [data-screen="reveal"] #masthead { display: none; }
+  #reveal { padding-top: 1.1rem; }
+  #points { font-size: clamp(5rem, 24vw, 9rem); }
+  .answers { margin-top: 1.3rem; }
+}
+
+@media (min-width: 60rem) {
+  #start, #reveal, #end { display: grid; grid-template-columns: 1.25fr 1fr; column-gap: 5rem; align-items: start; }
+  .aside, .answers, #story { margin-top: 0.6rem; }
+  .answers { grid-column: 2; grid-row: 1 / 3; }
+  .onward { position: static; margin: 2.2rem 0 0; padding: 0; box-shadow: none; flex-direction: row-reverse; justify-content: flex-end; gap: 2rem; }
+  #reveal { grid-template-rows: auto 1fr; }
+  #round { padding-top: 2rem; }
+  #clock { font-size: 5rem; }
+  #progress { font-size: 1.6rem; }
+  #note { font-size: 1.3rem; }
+  #guess { margin-top: 8vh; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .arrive #points { transform-origin: left bottom; animation: stamp 0.18s ease-out; }
+  .arrive #words li, .arrive #jackpot { animation: settle 0.26s ease-out backwards; animation-delay: calc(var(--i, 6) * 45ms); }
+  @keyframes stamp { from { scale: 1.12; } }
+  @keyframes settle { from { opacity: 0; translate: -0.8rem; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shake { animation: none; }
+}

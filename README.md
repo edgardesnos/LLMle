@@ -1,0 +1,55 @@
+# LLMle
+
+A daily word game. You see a sentence with its last word missing and have a few seconds to type the word an AI would most likely use. The closer your word is to the AI's favourite, the more points you get.
+
+## Play
+
+Needs [uv](https://docs.astral.sh/uv/). This starts the web version, in English and French, and prints an address for your phone too:
+
+```
+uv run serve.py
+```
+
+There is also a terminal version for Windows: `uv run main.py`.
+
+- The AI's favourite word scores 100. Other words score `100 × √(chance / favourite's chance)`.
+- Each sentence hides an unlikely jackpot word worth 150.
+- Singular and plural count as the same word.
+- Small typos are corrected, but a real word is never changed into another one. If the game doesn't know your word, you can fix it while the timer runs.
+
+## Make a puzzle
+
+Needs an NVIDIA GPU with about 8 GB of memory.
+
+1. Write a theme file like the ones in `data/themes/`.
+2. See the AI's answers and the jackpot candidates: `uv run make_puzzle.py data/themes/road-trip.toml --preview`
+3. Add a `jackpot` to each sentence, then run it again without `--preview`.
+4. Add its name and title to `web/puzzles/schedule.json`. Puzzle 1 appears on the `start` date and each day adds one.
+
+For a French puzzle, add `language = "fr"` to the theme file. Write sentences that end just before the noun without le, la, de or que, because French shortens those before a vowel ("l'avion") and the blank would give that away.
+
+## Put it online
+
+`web/` is a complete static site. Any static host can serve it as it is. The answers are in the puzzle files, so a curious player can look them up.
+
+## Files
+
+| File | What it does |
+|---|---|
+| `web/` | The web game. `app.js` runs it, `rules.js` holds the rules, `text.js` all wording |
+| `serve.py` | Runs the web game on your own computer |
+| `main.py` | The terminal game |
+| `game.py` | Rules: matching, typos and points |
+| `languages.py` | Plurals, spelling and filler words in English and French |
+| `make_words.py` | Builds the lists of real words in `web/words/` |
+| `make_puzzle.py` | Turns a theme into a puzzle |
+| `word_ranker.py` | Gets whole-word probabilities from a model |
+| `explore.py`, `analyze.py` | Compare models on sample sentences |
+
+Run the tests with `uv run pytest`. The ones for the web rules need Node.js.
+
+## Credits
+
+- French word list: made from the [Grammalecte/Dicollecte](https://grammalecte.net/) spelling dictionary, MPL 2.0. The source is in `data/dictionaries/fr/`.
+- English word list: made from the en_US dictionary that comes with [spylls](https://github.com/zverok/spylls).
+- Font: [Besley](https://github.com/indestructible-type/Besley), SIL Open Font License.

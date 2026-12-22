@@ -1,0 +1,43 @@
+name = "Road trip"
+model = "unsloth/mistral-7b-v0.3-bnb-4bit"
+model_name = "Mistral 7B"
+
+[[sentence]]
+text = "We packed the car and left before"
+jackpot = "nightfall"
+
+[[sentence]]
+text = "Dad refused to stop and ask for"
+jackpot = "coffee"
+
+[[sentence]]
+text = "The back seat was covered in"
+jackpot = "confetti"
+
+[[sentence]]
+text = "Somewhere in the desert, we ran out of"
+jackpot = "ideas"
+
+[[sentence]]
+text = "The only thing on the radio was"
+jackpot = "Mozart"
+
+[[sentence]]
+text = "At the gas station, I bought a bag of"
+jackpot = "jerky"
+
+[[sentence]]
+text = "The motel room smelled like"
+jackpot = "bacon"
+
+[[sentence]]
+text = "Mom fell asleep with her head on the"
+jackpot = "dashboard"
+
+[[sentence]]
+text = "When we finally arrived, the beach was"
+jackpot = "paradise"
+
+[[sentence]]
+text = "Next year, we are going by"
+jackpot = "helicopter"

@@ -1,0 +1,464 @@
+import { isWord, match, score, unpack } from "./rules.js";
+import { todaysNumber } from "./schedule.js";
+import { TEXT } from "./text.js";
+
+const $ = (id) => document.getElementById(id);
+const COLOURS = 5;
+const LANGUAGES = ["en", "fr"];
+const SHARE_MARKS = {
+  jackpot: "💎", bullseye: "🎯", great: "🟩", good: "🟨", close: "🟧", longshot: "🟥", miss: "⬛",
+}; // prettier-ignore
+const stillness = matchMedia("(prefers-reduced-motion: reduce)");
+
+// ---- What the page remembers between visits -------------------------------
+
+const saved = load();
+
+function load() {
+  const empty = { results: {}, finished: {} };
+  try {
+    return { ...empty, ...JSON.parse(localStorage.getItem("llmle")) };
+  } catch {
+    return empty;
+  }
+}
+
+function save() {
+  try {
+    localStorage.setItem("llmle", JSON.stringify(saved));
+  } catch {
+    // Private windows may refuse. The game still works, it just forgets.
+  }
+}
+
+// ---- State ----------------------------------------------------------------
+
+let schedule;
+let language;
+let text;
+let number; // which puzzle is open, counting from 1
+let puzzle = null;
+let words = null; // every real word in this language
+let opening = 0; // guards against a slow load finishing after a newer one
+let frame = 0;
+let deadline = 0;
+let retry = start; // what "Try again" does
+
+const key = (n = number) => `${language}/${schedule[language][n - 1].name}`;
+const results = (n) => saved.results[key(n)] ?? [];
+const sum = (list) => list.reduce((total, { points }) => total + points, 0);
+const seconds = () => (saved.seconds === 30 ? 30 : 15);
+
+// ---- Small helpers --------------------------------------------------------
+
+function element(tag, content = "", className = "") {
+  const node = document.createElement(tag);
+  node.append(...[content].flat());
+  if (className) node.className = className;
+  return node;
+}
+
+function show(screen) {
+  document.body.dataset.screen = screen;
+  for (const section of document.querySelectorAll("main > section")) {
+    section.hidden = section.id !== screen;
+  }
+  scrollTo(0, 0);
+}
+
+const curly = (words) => words.replaceAll("'", "’");
+
+function percent(prob) {
+  const value = prob * 100;
+  if (value < 0.05) return `<${text.percent("0.1".replace(".", text.decimal))}`;
+  return text.percent(value.toFixed(value >= 9.95 ? 0 : 1).replace(".", text.decimal));
+}
+
+const files = new Map();
+
+/** Fetch a file once. A failed try is forgotten, so it can be repeated. */
+function fetchOnce(path, type) {
+  if (!files.has(path)) {
+    const wanted = fetch(path).then((response) => {
+      if (!response.ok) throw new Error(`${path}: ${response.status}`);
+      return response[type]();
+    });
+    wanted.catch(() => files.delete(path));
+    files.set(path, wanted);
+  }
+  return files.get(path);
+}
+
+const wordLists = new Map();
+
+async function wordList(code) {
+  const packed = await fetchOnce(`words/${code}.txt`, "text");
+  if (!wordLists.has(code)) wordLists.set(code, unpack(packed));
+  return wordLists.get(code);
+}
+
+// ---- Opening a puzzle -----------------------------------------------------
+
+function setLanguage(code) {
+  language = code;
+  text = TEXT[code];
+  document.documentElement.lang = code;
+  document.title = text.title;
+  for (const node of document.querySelectorAll("[data-text]")) {
+    node.textContent = text[node.dataset.text];
+  }
+  $("languages").setAttribute("aria-label", text.language);
+  for (const button of $("languages").children) {
+    button.setAttribute("aria-pressed", button.dataset.language === code);
+  }
+}
+
+async function open(n) {
+  const turn = ++opening;
+  stopClock();
+  number = n;
+  puzzle = null;
+  document.documentElement.dataset.colour = (n - 1) % COLOURS;
+  const ground = getComputedStyle(document.documentElement).getPropertyValue("--ground");
+  document.querySelector("meta[name=theme-color]").content = ground.trim();
+  $("message").textContent = text.loading;
+  $("retry").hidden = true;
+  show("problem");
+  try {
+    const loaded = await Promise.all([
+      fetchOnce(`puzzles/${key()}.json`, "json"),
+      wordList(language),
+    ]);
+    if (turn !== opening) return;
+    [puzzle, words] = loaded;
+  } catch (error) {
+    if (turn === opening) showProblem(error, () => open(n));
+    return;
+  }
+  showStart();
+}
+
+function showProblem(error, again) {
+  console.error(error);
+  retry = again;
+  $("message").textContent = text.failed;
+  $("retry").hidden = false;
+  show("problem");
+}
+
+/** Today's puzzle, or another go at loading the schedule if that failed. */
+const openToday = () => (schedule ? open(today()) : start());
+
+const model = () => puzzle.model.replaceAll(" ", "\u00a0"); // never split "Llama 3.1 8B"
+
+const today = () => todaysNumber(schedule, language);
+
+function archiveRow(n) {
+  const link = element("button", curly(schedule[language][n - 1].theme));
+  link.type = "button";
+  link.addEventListener("click", () => open(n));
+  const played = results(n);
+  let state = text.notPlayed;
+  if (played.length) state = saved.finished[key(n)] ? `${sum(played)}` : text.started;
+  return element("li", [link, element("span", state)]);
+}
+
+function showStart() {
+  const done = results().length;
+  const total = puzzle.rounds.length;
+  $("theme").textContent = curly(puzzle.theme);
+  $("opponent").textContent =
+    number === today() ? text.today(model()) : text.earlier(model());
+  $("rules").replaceChildren(
+    ...text.rules.map((rule) => element("p", rule)),
+    element("p", text.made, "made"),
+  );
+  for (const input of $("timer").querySelectorAll("input")) {
+    input.checked = Number(input.value) === seconds();
+    input.nextElementSibling.textContent = text.seconds(input.value);
+  }
+  $("timer").hidden = done >= total;
+  $("play").textContent =
+    done >= total ? text.seeResult : done ? text.resume(done + 1) : text.play;
+
+  const others = [];
+  for (let n = today(); n >= 1; n--) if (n !== number) others.push(archiveRow(n));
+  $("archive").hidden = !others.length;
+  $("archive").querySelector("ol").replaceChildren(...others);
+  show("start");
+}
+
+// ---- Playing a sentence ---------------------------------------------------
+
+/** Must run straight from a tap: phones only open the keyboard then. */
+function playNext() {
+  const done = results().length;
+  const total = puzzle.rounds.length;
+  if (done >= total) return showEnd();
+  const { sentence } = puzzle.rounds[done];
+  $("progress").textContent = `${done + 1}/${total}`;
+  $("progress").setAttribute("aria-label", text.progress(done + 1, total));
+  $("sentence").textContent = curly(sentence);
+  $("word").setAttribute("aria-label", `${text.blank}: ${sentence}`);
+  $("word").value = "";
+  $("mirror").textContent = "";
+  $("note").textContent = "";
+  $("announce").textContent = "";
+  show("round");
+  $("word").focus({ preventScroll: true });
+  deadline = performance.now() + seconds() * 1000;
+  tick();
+}
+
+let warned = false;
+
+function tick() {
+  const left = (deadline - performance.now()) / 1000;
+  if (left <= 0) return finish(true);
+  const whole = Math.ceil(left);
+  const calm = stillness.matches;
+  $("clock").textContent =
+    left > 5 || calm ? whole : left.toFixed(1).replace(".", text.decimal);
+  $("clock").setAttribute("aria-label", text.timeLeft(whole));
+  $("drain").style.transform = `scaleX(${1 - (calm ? whole : left) / seconds()})`;
+  if (whole > 5) warned = false;
+  else if (!warned) {
+    warned = true;
+    $("announce").textContent = text.timeLeft(5);
+  }
+  frame = requestAnimationFrame(tick);
+}
+
+function stopClock() {
+  cancelAnimationFrame(frame);
+  $("drain").style.transform = "";
+}
+
+function finish(timeUp) {
+  tidyWord();
+  const typed = $("word").value;
+  const round = puzzle.rounds[results().length];
+  const guess = match(typed, round, words, language);
+  if (!guess.understood && !timeUp) {
+    $("note").textContent = typed ? text.unknown : "";
+    if (typed) {
+      const blank = $("word").parentElement;
+      blank.classList.remove("shake");
+      void blank.offsetWidth; // restarts the animation
+      blank.classList.add("shake");
+    }
+    $("word").focus();
+    return;
+  }
+  stopClock();
+  const { index, corrected } = guess;
+  // The word is kept too, so the story survives a later change to the puzzle.
+  const word = index === null ? typed : round.answers[index][0];
+  const result = { typed, word, index, corrected, ...score(guess, round) };
+  saved.results[key()] = [...results(), result];
+  if (results().length >= puzzle.rounds.length) saved.finished[key()] = true;
+  save();
+  showReveal(round, result, timeUp);
+}
+
+// ---- Showing what the AI thought ------------------------------------------
+
+function sentenceWith(round, result) {
+  const word = element("span", curly(result.word), "yours word-in");
+  if (!result.word) word.append(element("span", text.noWord, "unseen"));
+  return [`${curly(round.sentence)} `, element("span", [word, "."], "keep")];
+}
+
+function remark(result, round, timeUp) {
+  const { typed, index, corrected } = result;
+  const parts = timeUp ? [text.timeUp] : [];
+  if (!typed) parts.push(text.nothing);
+  else if (corrected) parts.push(text.readAs(typed, round.answers[index][0]));
+  else if (index === null) {
+    parts.push(isWord(typed, words, language) ? text.notThought(typed) : text.notAWord(typed));
+  }
+  return parts.join(" ");
+}
+
+function showReveal(round, result, timeUp) {
+  const { answers, jackpot } = round;
+  const { index, points, tier } = result;
+  const done = results().length;
+  const total = puzzle.rounds.length;
+
+  $("tier").textContent = text.tiers[tier];
+  $("points").replaceChildren(`${points}`, element("small", ` ${text.points(points)}`));
+  $("finished").replaceChildren(...sentenceWith(round, result));
+  $("remark").textContent = remark(result, round, timeUp);
+
+  const ranks = [...answers.slice(0, 5).keys()];
+  if (index !== null && index >= 5) ranks.push(index);
+  $("words").replaceChildren(
+    ...ranks.map((rank, i) => {
+      const [word, , prob] = answers[rank];
+      const label = element("span", curly(word), "word");
+      label.style.setProperty("--share", Math.sqrt(prob / answers[0][2]));
+      label.style.setProperty("--letters", word.length);
+      const row = element("li", [
+        element("span", `${rank + 1}`, "rank"),
+        label,
+        element("span", percent(prob), "chance"),
+      ]);
+      row.style.setProperty("--i", i);
+      if (rank === index) {
+        row.classList.add("yours");
+        row.append(element("span", ` (${text.you})`, "unseen"));
+      }
+      if (rank >= 5) row.classList.add("gap");
+      return row;
+    }),
+  );
+  $("jackpot").replaceChildren(`${text.jackpotWas} `, element("b", curly(answers[jackpot][0])));
+  $("total").replaceChildren(`${text.total} `, element("b", `${sum(results())}`));
+  $("next").textContent = done < total ? text.next : text.finish;
+
+  show("reveal");
+  const screen = $("reveal");
+  screen.classList.remove("arrive");
+  void screen.offsetWidth; // restarts the animations
+  screen.classList.add("arrive");
+  $("result").focus({ preventScroll: true }); // screen readers start reading here
+}
+
+// ---- The end --------------------------------------------------------------
+
+const best = () => 100 * puzzle.rounds.length;
+
+function showEnd() {
+  const list = results().slice(0, puzzle.rounds.length);
+  $("end-theme").textContent = curly(puzzle.theme);
+  $("score").textContent = sum(list);
+  $("versus").textContent = `${text.outOf(best())} ${text.against(model())}`;
+  $("shared").textContent = "";
+  $("share-text").hidden = true;
+  $("back").hidden = number === today();
+  $("story").setAttribute("aria-label", text.yourWords);
+  $("story").replaceChildren(
+    ...list.map((result, i) => {
+      const line = element("span", sentenceWith(puzzle.rounds[i], result));
+      const got = element("span", `${result.points}`, `got ${result.tier}`);
+      return element("li", [got, line]);
+    }),
+  );
+  show("end");
+  $("outcome").focus({ preventScroll: true });
+}
+
+function shareText() {
+  const list = results();
+  const lines = [
+    `LLMle ${language.toUpperCase()} #${number}: ${puzzle.theme}`,
+    `${sum(list)}/${best()} ${text.against(puzzle.model)}`,
+    list.map(({ tier }) => SHARE_MARKS[tier]).join(""),
+  ];
+  if (location.protocol === "https:") {
+    lines.push(`${location.origin}${location.pathname}?lang=${language}&n=${number}`);
+  }
+  return lines.join("\n");
+}
+
+async function share() {
+  const message = shareText();
+  if (navigator.share && matchMedia("(pointer: coarse)").matches) {
+    try {
+      await navigator.share({ text: message });
+      return;
+    } catch (error) {
+      if (error.name === "AbortError") return; // the player closed the menu
+    }
+  }
+  try {
+    await navigator.clipboard.writeText(message);
+    $("shared").textContent = text.copied;
+  } catch {
+    $("shared").textContent = text.copyFailed;
+    $("share-text").value = message;
+    $("share-text").hidden = false;
+    $("share-text").select();
+  }
+}
+
+// ---- Wiring ---------------------------------------------------------------
+
+$("play").addEventListener("click", playNext);
+$("next").addEventListener("click", playNext);
+document.addEventListener("keydown", (event) => {
+  // Enter goes on to the next sentence. `repeat` is the press that sent the last
+  // word, still held down. A focused button already handles Enter itself.
+  if (event.key !== "Enter" || $("reveal").hidden) return;
+  if (event.repeat) event.preventDefault();
+  else if (event.target.tagName !== "BUTTON") {
+    event.preventDefault(); // or the same press also submits the next word
+    playNext();
+  }
+});
+$("guess").addEventListener("submit", (event) => {
+  event.preventDefault();
+  finish(false);
+});
+/** Keep only what a word can contain, with the cursor where it was. */
+function tidyWord() {
+  const input = $("word");
+  const clean = (part) => part.replace(/[^\p{L}\p{M}'’-]/gu, "");
+  if (clean(input.value) !== input.value) {
+    const cursor = clean(input.value.slice(0, input.selectionStart)).length;
+    input.value = clean(input.value);
+    input.setSelectionRange(cursor, cursor);
+  }
+  $("mirror").textContent = input.value;
+}
+$("word").addEventListener("input", (event) => {
+  // Phone keyboards build a word in steps. Changing it halfway confuses them.
+  if (event.isComposing) $("mirror").textContent = $("word").value;
+  else tidyWord();
+  $("note").textContent = "";
+});
+$("word").addEventListener("compositionend", tidyWord);
+$("timer").addEventListener("change", (event) => {
+  saved.seconds = Number(event.target.value);
+  save();
+});
+$("languages").addEventListener("click", (event) => {
+  const code = event.target.dataset.language;
+  if (!code || code === language) return;
+  saved.language = code;
+  save();
+  setLanguage(code);
+  openToday();
+});
+$("home").addEventListener("click", (event) => {
+  event.preventDefault();
+  openToday();
+});
+$("back").addEventListener("click", openToday);
+$("again").addEventListener("click", () => {
+  delete saved.results[key()];
+  delete saved.finished[key()];
+  save();
+  showStart();
+});
+$("share").addEventListener("click", share);
+$("retry").addEventListener("click", () => retry());
+
+const asked = new URLSearchParams(location.search);
+
+async function start() {
+  try {
+    schedule = await fetchOnce("puzzles/schedule.json", "json");
+  } catch (error) {
+    showProblem(error, start);
+    return;
+  }
+  const n = Number(asked.get("n"));
+  open(Number.isInteger(n) && n >= 1 && n <= today() ? n : today());
+}
+
+const known = (code) => LANGUAGES.includes(code);
+const browser = (navigator.language ?? "").slice(0, 2);
+setLanguage([asked.get("lang"), saved.language, browser, "en"].find(known));
+start();
