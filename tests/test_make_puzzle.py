@@ -1,7 +1,13 @@
+import json
+from pathlib import Path
+
 import pytest
 
 from game import Answer
+from languages import OFFENSIVE
 from make_puzzle import choose_jackpot, clean, problems
+
+ROOT = Path(__file__).parents[1]
 
 
 def test_clean_keeps_accented_words_and_drops_junk():
@@ -14,6 +20,14 @@ def test_clean_drops_words_that_point_at_someone_unnamed():
     assert [a.word for a in english] == ["everything", "himself"]
     french = clean([("eux", 0.5), ("autre", 0.3), ("personne", 0.2)], "fr")
     assert [a.word for a in french] == ["personne"]
+
+
+def test_no_puzzle_accepts_an_offensive_word():
+    for path in (ROOT / "web" / "puzzles").glob("*/*.json"):
+        puzzle = json.loads(path.read_text("utf-8"))
+        for data in puzzle["rounds"]:
+            forms = {form for _, forms, _ in data["answers"] for form in forms}
+            assert not forms & OFFENSIVE[puzzle["language"]], (path.stem, data["sentence"])
 
 
 def test_clean_rescales_what_is_left():
