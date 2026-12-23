@@ -50,18 +50,23 @@
             <p id="date"></p>
             <h1 id="theme"></h1>
             <p id="opponent"></p>
-            <div class="actions">
-              <button type="button" id="play" class="main-action"></button>
-              <button type="button" id="to-today" data-text="back"></button>
-            </div>
+            <p id="pitch" data-text="pitch"></p>
           </div>
-          <div class="aside">
-            <div id="rules"></div>
-            <div id="archive">
-              <h2 data-text="archive"></h2>
-              <ol role="list"></ol>
-              <button type="button" id="show-all"></button>
-            </div>
+          <details id="how">
+            <summary data-text="how"></summary>
+            <p id="example"></p>
+            <ol id="example-words" role="list"></ol>
+            <p id="rule" data-text="rule"></p>
+            <p id="made" data-text="made"></p>
+          </details>
+          <div class="actions">
+            <button type="button" id="play" class="main-action"></button>
+            <button type="button" id="to-today" data-text="back"></button>
+          </div>
+          <div id="archive">
+            <h2 data-text="archive"></h2>
+            <ol role="list"></ol>
+            <button type="button" id="show-all"></button>
           </div>
         </section>
 
@@ -170,6 +175,9 @@
 
           <div class="answers">
             <h2 data-text="topWords"></h2>
+            <p id="columns" aria-hidden="true">
+              <span data-text="chance"></span><span data-text="worth"></span>
+            </p>
             <ol id="words" role="list"></ol>
             <p id="jackpot"></p>
           </div>

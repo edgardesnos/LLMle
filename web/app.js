@@ -217,6 +217,29 @@ function drawArchive(parent) {
   if (archive.parentElement !== parent) parent.append(archive);
 }
 
+/** Newcomers see an example before the Play button. Later it folds away below it. */
+function drawHow() {
+  const isNew = !Object.keys(saved.results).length;
+  const { sentence, words } = text.example;
+  $("example").replaceChildren(`${sentence} `, element("span", "", "gap"), ".");
+  $("example-words").replaceChildren(
+    ...words.map(([word, why, points]) =>
+      element("li", [
+        element("b", word),
+        " ",
+        element("span", why, "why"),
+        " ",
+        element("span", `${points} ${text.points(points)}`, "worth"),
+      ]),
+    ),
+  );
+  $("how").open = isNew;
+  $("start").toggleAttribute("data-new", isNew);
+  const actions = document.querySelector("#start .actions");
+  if (isNew) actions.before($("how"));
+  else actions.after($("how"));
+}
+
 function showStart() {
   const done = results().length;
   const total = puzzle.rounds.length;
@@ -225,14 +248,11 @@ function showStart() {
   $("theme").textContent = curly(puzzle.theme);
   $("opponent").textContent =
     isToday(number) ? text.today(model()) : text.earlier(model());
-  $("rules").replaceChildren(
-    ...text.rules.map((rule) => element("p", rule)),
-    element("p", text.made, "made"),
-  );
+  drawHow();
   $("play").textContent =
     done >= total ? text.seeResult : done ? text.resume(done + 1) : text.play;
   $("to-today").hidden = number === today() || !isToday(today());
-  drawArchive(document.querySelector("#start .aside"));
+  drawArchive($("start"));
   show("start");
 }
 
@@ -375,7 +395,7 @@ function showReveal(round, result, timeUp) {
       row.style.setProperty("--i", i);
       if (rank === index) {
         row.classList.add("yours");
-        row.append(element("span", ` (${text.you})`, "unseen"));
+        label.append(" ", element("span", text.you, "you"));
       }
       if (rank >= 5) row.classList.add("gap");
       return row;

@@ -418,26 +418,79 @@ main > section {
   min-height: 3rem;
 }
 
-.aside {
-  margin-top: 2.5rem;
-  padding-top: 1.75rem;
-  border-top: 1px solid var(--rule);
+#pitch {
+  margin-top: 1.1rem;
+  max-width: 30rem;
+  font-size: clamp(1.05rem, 2.4vw, 1.2rem);
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+#how {
+  margin-top: 1.4rem;
   max-width: 34rem;
 }
 
-#rules p {
-  color: var(--ink);
-  font-size: 0.98rem;
-  line-height: 1.6;
+#how summary {
+  width: fit-content;
+  padding: 0.3rem 0;
+  font-weight: 700;
+  cursor: pointer;
 }
 
-#rules p + p {
-  margin-top: 0.7rem;
+#example {
+  margin-top: 0.5rem;
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  font-weight: 600;
 }
 
-#rules .made {
-  margin-top: 1rem;
+#example .gap {
+  display: inline-block;
+  width: 3.6em;
+  border-bottom: 2.5px solid var(--ink);
+}
+
+#example-words {
+  margin-top: 0.45rem;
+}
+
+#example-words li {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  column-gap: 0.6rem;
+  padding: 0.38rem 0;
+  border-top: 1px solid var(--rule-soft);
+}
+
+#example-words b {
+  font-family: var(--serif);
+  font-size: 1.05rem;
+}
+
+#example-words .why {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+#example-words .worth {
+  margin-left: auto;
+  font-size: 0.92rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+#rule {
+  margin-top: 0.6rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+#made {
+  margin-top: 0.5rem;
   font-size: 0.88rem;
+  line-height: 1.5;
   color: var(--muted);
 }
 
@@ -1044,9 +1097,9 @@ html[data-hurry] #clock {
 #words li {
   position: relative;
   display: grid;
-  grid-template-columns: 1.85rem minmax(0, 1fr) auto auto;
+  grid-template-columns: 1.85rem minmax(0, 1fr) 3.1rem 2.8rem;
   align-items: baseline;
-  column-gap: 0.7rem;
+  column-gap: 0.5rem;
   padding: 0.58rem 0.65rem 0.72rem;
   margin: 0 -0.65rem;
   border-radius: 3px;
@@ -1125,23 +1178,35 @@ html[data-hurry] #clock {
   min-width: 0;
 }
 
-#words li.yours .word::after {
-  content: "";
+#words .you {
   display: inline-block;
-  width: 0.42em;
-  height: 0.42em;
-  margin-left: 0.42em;
-  vertical-align: 0.1em;
-  border-radius: 50%;
-  background: var(--row-accent, var(--ink));
+  padding: 0.12em 0.5em;
+  border-radius: 1em;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  vertical-align: 0.12em;
 }
 
-#words li.yours[data-tier="jackpot"] .word::after {
-  border-radius: 1px;
-  transform: rotate(45deg);
+/* Headings for the two number columns, lined up with the rows below */
+#columns {
+  display: grid;
+  grid-template-columns: 1fr 3.1rem 2.8rem;
+  column-gap: 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-align: right;
+}
+
+#columns > :first-child {
+  grid-column: 2;
 }
 
 #words .chance {
+  text-align: right;
   font-size: 0.88rem;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
@@ -1153,7 +1218,6 @@ html[data-hurry] #clock {
   font-weight: 750;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
-  min-width: 2.3ch;
   text-align: right;
   white-space: nowrap;
 }
@@ -1403,6 +1467,15 @@ html[data-hurry] #clock {
 /* ---- Mobile Refinements (< 60rem) ---------------------------------------- */
 
 @media (max-width: 59.99rem) {
+  /* Keeps the Play button on a newcomer's first screen */
+  [data-new] #made {
+    display: none;
+  }
+
+  [data-new] .actions {
+    margin-top: 1.1rem;
+  }
+
   [data-screen="reveal"] #masthead {
     display: none;
   }
@@ -1434,12 +1507,31 @@ html[data-hurry] #clock {
     align-items: start;
   }
 
-  .aside {
-    margin-top: 0.35rem;
-    padding-top: 0;
+  #start {
+    grid-template-rows: auto auto 1fr auto;
+  }
+
+  #start > * {
+    grid-column: 1;
+  }
+
+  /* The right-hand column. The line beside it runs through both parts. */
+  #start > #how,
+  #start > #archive {
+    grid-column: 2;
+    margin-top: 0;
     padding-left: 2.75rem;
-    border-top: 0;
     border-left: 1px solid var(--rule);
+  }
+
+  #start > #how {
+    grid-row: 1 / 4;
+  }
+
+  #start > #archive {
+    grid-row: 4;
+    border-top: 0;
+    padding-top: 2.25rem;
   }
 
   #round {
