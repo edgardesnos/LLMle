@@ -281,8 +281,7 @@ function showStart() {
   drawSteps();
   $("date").textContent = dateText(schedule.start, number, text.locale, { weekday: true });
   $("theme").textContent = curly(puzzle.theme);
-  $("pitch").textContent = puzzle.intro ? `${text.pitch} ${text.withIntro}` : text.pitch;
-  $("made").textContent = puzzle.intro ? text.made : `${text.onlySentence} ${text.made}`;
+  $("made").textContent = `${puzzle.intro ? text.readsIntro : text.readsSentence} ${text.made}`;
   $("opponent").textContent =
     isToday(number) ? text.today(model()) : text.earlier(model());
   drawHow();
