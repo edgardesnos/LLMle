@@ -1468,12 +1468,8 @@ html[data-hurry] #clock {
   padding: 0.8rem 0.95rem;
 }
 
-#onwards p + p {
+#onwards p:not([hidden]) + p {
   border-top: 1px solid var(--rule);
-}
-
-#onwards p:not(:has(> :not([hidden], :empty))) { /* nothing to say */
-  display: none;
 }
 
 #onwards button {
@@ -1582,10 +1578,11 @@ html[data-hurry] #clock {
 }
 
 #past .state.open::after {
-  content: " →" / "";
+  content: " →";
+  content: " →" / ""; /* not read aloud, where browsers know this */
 }
 
-.word-in:has(.unseen) { /* no answer given */
+.word-in.empty { /* no answer given */
   display: inline-block;
   min-width: 2.8em;
   min-height: 1.15em;

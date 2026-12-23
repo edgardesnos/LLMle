@@ -155,6 +155,7 @@ function setLanguage(code) {
 
 async function open(n) {
   const turn = ++opening;
+  const { edition = "" } = schedule[language][n - 1]; // never an old copy
   stopClock();
   number = n;
   onTime = isToday(n);
@@ -164,7 +165,7 @@ async function open(n) {
   show("problem");
   try {
     const loaded = await Promise.all([
-      fetchOnce(`puzzles/${language}/${name()}.json`, "json"),
+      fetchOnce(`puzzles/${language}/${name()}.json?v=${edition}`, "json"),
       wordList(language),
     ]);
     if (turn !== opening) return;
@@ -173,16 +174,7 @@ async function open(n) {
     if (turn === opening) showProblem(error, () => open(n));
     return;
   }
-  showPage();
-}
-
-/** The page of past puzzles has its own address, so the back button works. */
-function showPage() {
-  if (!puzzle) return; // still loading, and that ends here too
-  stopClock();
-  if (location.hash === "#past") showPast();
-  else if (saved.finished[key()] && leftFrom === "end") showEnd();
-  else showStart();
+  showStart();
 }
 
 let leftFrom = "start"; // the screen before the past puzzles
@@ -197,6 +189,7 @@ function showProblem(error, again) {
 
 /** Today's puzzle, or another go at loading the schedule if that failed. */
 function openToday() {
+  if (schedule && dayNumber(schedule.start) !== openedOn) return loadNewDay();
   // Leave a shared link behind, so reloading doesn't go back to its puzzle.
   if (!isDemo && !trial) history.replaceState(null, "", location.pathname);
   if (schedule) open(today());
@@ -237,7 +230,10 @@ function pastRow(n) {
   return element("li", row);
 }
 
+/** It has its own address, so the browser's back button works. */
 function showPast() {
+  opening++; // a puzzle that is still loading must not cover this page
+  stopClock();
   const screen = document.body.dataset.screen;
   if (screen === "start" || screen === "end") leftFrom = screen;
   const months = new Map();
@@ -252,6 +248,7 @@ function showPast() {
       return [element("h2", month), list];
     }),
   );
+  $("past-today").hidden = !isToday(today());
   show("past");
   $("past-title").focus({ preventScroll: true });
 }
@@ -308,7 +305,7 @@ function playNext() {
   $("progress").setAttribute("aria-label", text.progress(done + 1, total));
   $("intro").textContent = curly(puzzle.intro ?? "");
   $("sentence").textContent = curly(sentence);
-  const heard = puzzle.intro ? `${puzzle.intro}. ${sentence}` : sentence;
+  const heard = puzzle.intro ? `${puzzle.intro} ${sentence}` : sentence;
   $("word").setAttribute("aria-label", `${text.blank}: ${heard}`);
   $("word").value = "";
   $("mirror").textContent = "";
@@ -389,7 +386,7 @@ function finish(timeUp) {
 // ---- Showing what the AI thought ------------------------------------------
 
 function sentenceWith(round, result) {
-  const word = element("span", curly(result.word), "yours word-in");
+  const word = element("span", curly(result.word), `yours word-in ${result.word ? "" : "empty"}`);
   if (!result.word) word.append(element("span", text.noWord, "unseen"));
   return [`${curly(round.sentence)} `, element("span", [word, "."], "keep")];
 }
@@ -482,9 +479,11 @@ function drawStory() {
     let word = element("span", curly(round.answers[0][0]), "told-word");
     if (version === "yours") {
       const { points, tier } = result;
-      const worth = element("sup", [element("span", " ", "unseen"), `${points}\u00a0${text.pts(points)}`]);
+      const seen = element("sup", `${points}\u00a0${text.pts(points)}`);
+      seen.setAttribute("aria-hidden", "true");
+      const heard = element("span", ` (${points} ${text.points(points)})`, "unseen");
       const typed = element("span", curly(result.word || text.noWord), result.word ? "" : "none");
-      word = element("span", [typed, worth], "told-word");
+      word = element("span", [typed, seen, heard], "told-word");
       word.dataset.tier = tier;
     }
     parts.push(`${curly(round.sentence)} `, word, ". ");
@@ -501,8 +500,9 @@ function tickCountdown() {
 
 function showEnd() {
   const total = sum(results());
-  $("end-theme").textContent = curly(puzzle.theme);
-  $("title").textContent = title();
+  const pause = () => element("span", ". ", "unseen"); // for screen readers
+  $("end-theme").replaceChildren(curly(puzzle.theme), pause());
+  $("title").replaceChildren(title(), pause());
   $("title").toggleAttribute("data-long", title().length > 15);
   $("versus").replaceChildren(
     element("b", `${total}`),
@@ -518,9 +518,10 @@ function showEnd() {
   drawStory();
   drawSteps();
 
-  const more = schedule[language].length > dayNumber(schedule.start); // a puzzle tomorrow
+  const more = schedule[language].length > openedOn; // a puzzle tomorrow
   const days = streakDays(saved.streak);
   $("streak").textContent = days ? text.streak(days) : "";
+  $("streak").parentElement.hidden = !more && !days;
   $("more").hidden = !pastNumbers().length;
   $("onwards").hidden = !!trial || isDemo;
   show("end");
@@ -611,9 +612,10 @@ $("languages").addEventListener("click", (event) => {
   saved.language = code;
   save();
   setLanguage(code);
-  const onPast = !$("past").hidden;
-  openToday();
-  if (onPast) history.replaceState(null, "", "#past");
+  if ($("past").hidden) return openToday();
+  puzzle = null; // it was in the other language
+  history.replaceState(null, "", `${location.pathname}#past-puzzles`);
+  showPast();
 });
 $("home").addEventListener("click", (event) => {
   if (trial) return; // the link leads back to the normal game
@@ -623,12 +625,20 @@ $("home").addEventListener("click", (event) => {
 $("back").addEventListener("click", openToday);
 $("to-today").addEventListener("click", openToday);
 $("past-today").addEventListener("click", openToday);
-// The back button, and links to "#past"
+// The back button, and links to "#past-puzzles"
 addEventListener("popstate", () => {
   if (!schedule) return;
+  if (location.hash === "#past-puzzles") return showPast();
+  stopClock();
+  const code = new URLSearchParams(location.search).get("lang");
+  if (known(code) && code !== language) {
+    setLanguage(code);
+    puzzle = null;
+  }
   const n = wantedNumber();
-  if (n !== number && location.hash !== "#past") open(n);
-  else showPage();
+  if (n !== number || !puzzle) open(n);
+  else if (leftFrom === "end" && saved.finished[key()]) showEnd();
+  else showStart();
 });
 $("versions").addEventListener("click", (event) => {
   if (!event.target.dataset.version) return;
@@ -680,7 +690,8 @@ async function start() {
     $("languages").hidden = true;
   }
   openedOn = dayNumber(schedule.start);
-  open(wantedNumber());
+  if (location.hash === "#past-puzzles") showPast();
+  else open(wantedNumber());
 }
 
 /** The puzzle the address asks for, or today's. Never one that isn't out yet. */
