@@ -1,0 +1,43 @@
+name = "The strangest office"
+model = "unsloth/Meta-Llama-3.1-8B-bnb-4bit"
+model_name = "Llama 3.1 8B"
+
+[[sentence]]
+text = "The boss comes to work on a"
+jackpot = "moped"
+
+[[sentence]]
+text = "The boss has a drawer full of"
+jackpot = "marbles"
+
+[[sentence]]
+text = "Somebody in the office stole my"
+jackpot = "yogurt"
+
+[[sentence]]
+text = "Our company secretly sells"
+jackpot = "electricity"
+
+[[sentence]]
+text = "The new intern is afraid of"
+jackpot = "germs"
+
+[[sentence]]
+text = "The printer only prints pictures of"
+jackpot = "mountains"
+
+[[sentence]]
+text = "Our company makes shoes for"
+jackpot = "astronauts"
+
+[[sentence]]
+text = "My colleague keeps a pet"
+jackpot = "cockroach"
+
+[[sentence]]
+text = "For my birthday, my colleagues gave me a"
+jackpot = "calendar"
+
+[[sentence]]
+text = "The basement of the building is full of"
+jackpot = "graffiti"

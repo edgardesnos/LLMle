@@ -1,0 +1,43 @@
+name = "A night at the movies"
+model = "unsloth/Meta-Llama-3.1-8B-bnb-4bit"
+model_name = "Llama 3.1 8B"
+
+[[sentence]]
+text = "The man in front of me was wearing a giant"
+jackpot = "diaper"
+
+[[sentence]]
+text = "Someone in the back row was eating a whole"
+jackpot = "pomegranate"
+
+[[sentence]]
+text = "The popcorn tasted like"
+jackpot = "gunpowder"
+
+[[sentence]]
+text = "The movie was filmed entirely in"
+jackpot = "Hawaii"
+
+[[sentence]]
+text = "My seat was covered in"
+jackpot = "sand"
+
+[[sentence]]
+text = "The villain's secret weapon was a"
+jackpot = "clock"
+
+[[sentence]]
+text = "The hero defeats the villain with a"
+jackpot = "slingshot"
+
+[[sentence]]
+text = "The only survivor at the end is the"
+jackpot = "fox"
+
+[[sentence]]
+text = "Instead of popcorn, they were selling"
+jackpot = "lollipops"
+
+[[sentence]]
+text = "In the sequel, he comes back as a"
+jackpot = "policeman"

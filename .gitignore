@@ -14,3 +14,4 @@ data/cache/
 
 # Which code state Gemini Neon last reviewed
 .claude/.last-review
+.wrangler/

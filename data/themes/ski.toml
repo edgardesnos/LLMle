@@ -1,0 +1,44 @@
+name = "Catastrophe au ski"
+language = "fr"
+model = "unsloth/mistral-7b-v0.3-bnb-4bit"
+model_name = "Mistral 7B"
+
+[[sentence]]
+text = "Le bonhomme de neige portait une"
+jackpot = "couronne"
+
+[[sentence]]
+text = "J'ai percuté une"
+jackpot = "biche"
+
+[[sentence]]
+text = "Mon cousin skie avec des"
+jackpot = "sabots"
+
+[[sentence]]
+text = "J'ai descendu la piste sur une"
+jackpot = "canne"
+
+[[sentence]]
+text = "Notre chalet est infesté de"
+jackpot = "requins"
+
+[[sentence]]
+text = "Dans la fondue, il y avait des"
+jackpot = "anchois"
+
+[[sentence]]
+text = "J'ai perdu sous la neige ma"
+jackpot = "chaussure"
+
+[[sentence]]
+text = "Le vin chaud avait un goût de"
+jackpot = "noix"
+
+[[sentence]]
+text = "Pour se réchauffer, on a brûlé nos"
+jackpot = "bottes"
+
+[[sentence]]
+text = "Le yéti nous a volé nos"
+jackpot = "sandwiches"

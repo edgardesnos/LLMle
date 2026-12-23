@@ -1,0 +1,44 @@
+name = "Le détective à moustache"
+language = "fr"
+model = "unsloth/mistral-7b-v0.3-bnb-4bit"
+model_name = "Mistral 7B"
+
+[[sentence]]
+text = "La victime a été assommée avec une"
+jackpot = "tasse"
+
+[[sentence]]
+text = "L'arme du crime était une"
+jackpot = "bicyclette"
+
+[[sentence]]
+text = "Dans la poche du suspect, on a trouvé une"
+jackpot = "télécommande"
+
+[[sentence]]
+text = "Le majordome cachait sous son lit des"
+jackpot = "miroirs"
+
+[[sentence]]
+text = "La comtesse a été empoisonnée avec du"
+jackpot = "café"
+
+[[sentence]]
+text = "Le détective ne se déplace jamais sans sa"
+jackpot = "guitare"
+
+[[sentence]]
+text = "Dans le jardin, on a déterré une"
+jackpot = "fougère"
+
+[[sentence]]
+text = "Le détective résout ses enquêtes grâce à ses"
+jackpot = "hallucinations"
+
+[[sentence]]
+text = "L'assassin était déguisé en"
+jackpot = "facteur"
+
+[[sentence]]
+text = "Le mobile du crime était une histoire de"
+jackpot = "cuisine"

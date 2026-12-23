@@ -1,0 +1,43 @@
+name = "The dinosaurs are back"
+model = "unsloth/Meta-Llama-3.1-8B-bnb-4bit"
+model_name = "Llama 3.1 8B"
+
+[[sentence]]
+text = "The dinosaur's favourite food is"
+jackpot = "broccoli"
+
+[[sentence]]
+text = "The dinosaur ate my"
+jackpot = "pajamas"
+
+[[sentence]]
+text = "The dinosaur sat on the"
+jackpot = "fence"
+
+[[sentence]]
+text = "My neighbour uses his dinosaur as a"
+jackpot = "wheelbarrow"
+
+[[sentence]]
+text = "The dinosaur is allergic to"
+jackpot = "wool"
+
+[[sentence]]
+text = "The raptor was wearing my"
+jackpot = "earrings"
+
+[[sentence]]
+text = "Scientists tried to stop the dinosaurs with"
+jackpot = "salt"
+
+[[sentence]]
+text = "The T-rex can't reach his"
+jackpot = "hat"
+
+[[sentence]]
+text = "We tried to hide from it in a"
+jackpot = "supermarket"
+
+[[sentence]]
+text = "The dinosaurs died out because of"
+jackpot = "methane"

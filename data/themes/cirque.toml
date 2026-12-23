@@ -1,0 +1,44 @@
+name = "Le cirque est en ville"
+language = "fr"
+model = "unsloth/Meta-Llama-3.1-8B-bnb-4bit"
+model_name = "Llama 3.1 8B"
+
+[[sentence]]
+text = "Le jongleur jongle avec des"
+jackpot = "briques"
+
+[[sentence]]
+text = "Le clown s'est marié avec une"
+jackpot = "nonne"
+
+[[sentence]]
+text = "Le lion ne mange que des"
+jackpot = "gnocchis"
+
+[[sentence]]
+text = "Le singe a volé ma"
+jackpot = "casquette"
+
+[[sentence]]
+text = "Le magicien a transformé sa femme en"
+jackpot = "choucroute"
+
+[[sentence]]
+text = "Les otaries jouent au ballon avec une"
+jackpot = "raquette"
+
+[[sentence]]
+text = "Le trapéziste a raté sa"
+jackpot = "montre"
+
+[[sentence]]
+text = "L'éléphant s'est assis sur une"
+jackpot = "fourmilière"
+
+[[sentence]]
+text = "La femme à barbe est tombée amoureuse d'une"
+jackpot = "moustache"
+
+[[sentence]]
+text = "L'homme-canon a atterri dans une"
+jackpot = "baignoire"

@@ -1,0 +1,44 @@
+name = "La galette des rois"
+language = "fr"
+model = "unsloth/Meta-Llama-3.1-8B-bnb-4bit"
+model_name = "Llama 3.1 8B"
+
+[[sentence]]
+text = "Dans la galette, il y avait une"
+jackpot = "puce"
+
+[[sentence]]
+text = "Je me suis cassé une dent sur une"
+jackpot = "sucette"
+
+[[sentence]]
+text = "Le boulanger a rempli la galette de"
+jackpot = "pruneaux"
+
+[[sentence]]
+text = "Pour tricher, mon frère a caché la fève dans son"
+jackpot = "beignet"
+
+[[sentence]]
+text = "Le roi a choisi pour reine une"
+jackpot = "abeille"
+
+[[sentence]]
+text = "La reine a exigé qu'on lui serve des"
+jackpot = "pigeons"
+
+[[sentence]]
+text = "Sous la table, le petit dernier distribuait des"
+jackpot = "timbres"
+
+[[sentence]]
+text = "Le premier décret du roi interdit les"
+jackpot = "mariages"
+
+[[sentence]]
+text = "La galette avait la forme d'une"
+jackpot = "saucisse"
+
+[[sentence]]
+text = "Le chien s'est enfui avec la"
+jackpot = "dinde"

@@ -1,0 +1,44 @@
+name = "Mes bonnes résolutions"
+language = "fr"
+model = "unsloth/mistral-7b-v0.3-bnb-4bit"
+model_name = "Mistral 7B"
+
+[[sentence]]
+text = "Cette année, j'arrête les"
+jackpot = "podcasts"
+
+[[sentence]]
+text = "Tous les matins, je mangerai des"
+jackpot = "fleurs"
+
+[[sentence]]
+text = "Cette année, je vais enfin apprendre à parler aux"
+jackpot = "robots"
+
+[[sentence]]
+text = "J'ai remplacé mon lit par une"
+jackpot = "pelouse"
+
+[[sentence]]
+text = "Je me suis inscrit à un club de"
+jackpot = "karaté"
+
+[[sentence]]
+text = "Mon nouveau régime est à base de"
+jackpot = "mangue"
+
+[[sentence]]
+text = "Je vais arrêter de mentir à mon"
+jackpot = "psy"
+
+[[sentence]]
+text = "Je vais écrire un livre sur mes"
+jackpot = "cheveux"
+
+[[sentence]]
+text = "Je vais enfin me réconcilier avec mon"
+jackpot = "piano"
+
+[[sentence]]
+text = "Je veux devenir le roi des"
+jackpot = "zombies"

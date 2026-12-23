@@ -1,0 +1,43 @@
+name = "New year, new me"
+model = "unsloth/mistral-7b-v0.3-bnb-4bit"
+model_name = "Mistral 7B"
+
+[[sentence]]
+text = "Every morning, I will run away from my"
+jackpot = "phone"
+
+[[sentence]]
+text = "My new diet consists entirely of"
+jackpot = "tacos"
+
+[[sentence]]
+text = "My personal trainer is a"
+jackpot = "superhero"
+
+[[sentence]]
+text = "This year, I am giving up"
+jackpot = "gluten"
+
+[[sentence]]
+text = "This year, I will finally learn to speak to"
+jackpot = "geese"
+
+[[sentence]]
+text = "I joined a club for people who love"
+jackpot = "knitting"
+
+[[sentence]]
+text = "I promised to stop stealing"
+jackpot = "bread"
+
+[[sentence]]
+text = "I replaced my bed with a"
+jackpot = "bookcase"
+
+[[sentence]]
+text = "By December, I want to own a"
+jackpot = "sailboat"
+
+[[sentence]]
+text = "I want to become the world's greatest"
+jackpot = "juggler"

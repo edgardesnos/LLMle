@@ -1,0 +1,43 @@
+name = "The village talent show"
+model = "unsloth/mistral-7b-v0.3-bnb-4bit"
+model_name = "Mistral 7B"
+
+[[sentence]]
+text = "The first contestant juggled three"
+jackpot = "coconuts"
+
+[[sentence]]
+text = "The winner was a singing"
+jackpot = "dentist"
+
+[[sentence]]
+text = "The mayor played the national anthem on a"
+jackpot = "cowbell"
+
+[[sentence]]
+text = "The magician accidentally sawed through his"
+jackpot = "wallet"
+
+[[sentence]]
+text = "An old lady swallowed a whole"
+jackpot = "battery"
+
+[[sentence]]
+text = "The dancer slipped on a"
+jackpot = "mirror"
+
+[[sentence]]
+text = "A man recited a love poem to his"
+jackpot = "motorcycle"
+
+[[sentence]]
+text = "The judge fell asleep on his"
+jackpot = "gavel"
+
+[[sentence]]
+text = "The audience threw"
+jackpot = "peanuts"
+
+[[sentence]]
+text = "The first prize was a year's supply of"
+jackpot = "avocados"

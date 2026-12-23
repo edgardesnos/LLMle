@@ -1,0 +1,43 @@
+name = "The clumsy time traveller"
+model = "unsloth/Meta-Llama-3.1-8B-bnb-4bit"
+model_name = "Llama 3.1 8B"
+
+[[sentence]]
+text = "The time machine runs on"
+jackpot = "alcohol"
+
+[[sentence]]
+text = "He accidentally brought back a"
+jackpot = "souvenir"
+
+[[sentence]]
+text = "In the year 3000, people eat only"
+jackpot = "noodles"
+
+[[sentence]]
+text = "He came back from the Middle Ages with a"
+jackpot = "moustache"
+
+[[sentence]]
+text = "He got arrested in ancient Rome for stealing a"
+jackpot = "pineapple"
+
+[[sentence]]
+text = "He gave Napoleon a"
+jackpot = "hug"
+
+[[sentence]]
+text = "In the future, everyone travels by"
+jackpot = "hologram"
+
+[[sentence]]
+text = "He met his grandfather, who was a"
+jackpot = "sculptor"
+
+[[sentence]]
+text = "In the future, money has been replaced by"
+jackpot = "love"
+
+[[sentence]]
+text = "Shakespeare turned out to be a"
+jackpot = "workaholic"

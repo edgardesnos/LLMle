@@ -1,0 +1,44 @@
+name = "La cantine de l'horreur"
+language = "fr"
+model = "unsloth/Meta-Llama-3.1-8B-bnb-4bit"
+model_name = "Llama 3.1 8B"
+
+[[sentence]]
+text = "La purée avait un goût de"
+jackpot = "caramel"
+
+[[sentence]]
+text = "Dans ma soupe flottait une"
+jackpot = "bouée"
+
+[[sentence]]
+text = "Le poisson pané était en fait du"
+jackpot = "concombre"
+
+[[sentence]]
+text = "Le vendredi, on mange des"
+jackpot = "brochettes"
+
+[[sentence]]
+text = "Dans les lasagnes, on a trouvé des"
+jackpot = "sardines"
+
+[[sentence]]
+text = "Les épinards ont attaqué une"
+jackpot = "éolienne"
+
+[[sentence]]
+text = "Le directeur mange en cachette des"
+jackpot = "muffins"
+
+[[sentence]]
+text = "La recette secrète du chef contient des"
+jackpot = "algues"
+
+[[sentence]]
+text = "Au dessert, on nous a servi une"
+jackpot = "omelette"
+
+[[sentence]]
+text = "On s'est battus à coups de"
+jackpot = "trombones"

@@ -1,0 +1,43 @@
+name = "The Christmas disaster"
+model = "unsloth/Meta-Llama-3.1-8B-bnb-4bit"
+model_name = "Llama 3.1 8B"
+
+[[sentence]]
+text = "Grandpa unwrapped his present and found a"
+jackpot = "telescope"
+
+[[sentence]]
+text = "Under the tree, there was a giant"
+jackpot = "turtle"
+
+[[sentence]]
+text = "Our uncle showed up to Christmas dinner dressed as a"
+jackpot = "walrus"
+
+[[sentence]]
+text = "Instead of a star, there is a"
+jackpot = "skull"
+
+[[sentence]]
+text = "Dad got stuck in the chimney with a"
+jackpot = "chainsaw"
+
+[[sentence]]
+text = "The snowman in our garden was wearing a"
+jackpot = "tutu"
+
+[[sentence]]
+text = "The Christmas pudding was full of"
+jackpot = "worms"
+
+[[sentence]]
+text = "For Christmas, my sister wanted a pet"
+jackpot = "tarantula"
+
+[[sentence]]
+text = "The cat was hiding inside the"
+jackpot = "freezer"
+
+[[sentence]]
+text = "The neighbours have covered their house in"
+jackpot = "balloons"

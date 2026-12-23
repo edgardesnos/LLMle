@@ -1,0 +1,43 @@
+name = "Waiting for Santa"
+model = "unsloth/mistral-7b-v0.3-bnb-4bit"
+model_name = "Mistral 7B"
+
+[[sentence]]
+text = "I heard a noise downstairs, and it was a"
+jackpot = "skunk"
+
+[[sentence]]
+text = "Instead of cookies, we left Santa a"
+jackpot = "margarita"
+
+[[sentence]]
+text = "Santa fell asleep in the"
+jackpot = "manger"
+
+[[sentence]]
+text = "The elves went on strike because they wanted more"
+jackpot = "glitter"
+
+[[sentence]]
+text = "The reindeer on our roof ate my"
+jackpot = "shingles"
+
+[[sentence]]
+text = "Santa's bag was full of"
+jackpot = "letters"
+
+[[sentence]]
+text = "In the letter, my little brother asked for a"
+jackpot = "selfie"
+
+[[sentence]]
+text = "Rudolph's nose is actually a"
+jackpot = "thermometer"
+
+[[sentence]]
+text = "Our Christmas tree is decorated with"
+jackpot = "cranberries"
+
+[[sentence]]
+text = "Santa has a secret tattoo of a"
+jackpot = "sleigh"

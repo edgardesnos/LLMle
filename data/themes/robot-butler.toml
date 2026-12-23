@@ -1,0 +1,43 @@
+name = "The robot butler is broken"
+model = "unsloth/Meta-Llama-3.1-8B-bnb-4bit"
+model_name = "Llama 3.1 8B"
+
+[[sentence]]
+text = "The robot thinks the dog is a"
+jackpot = "sheep"
+
+[[sentence]]
+text = "The robot put the baby in the"
+jackpot = "pool"
+
+[[sentence]]
+text = "He washes the dishes with"
+jackpot = "bleach"
+
+[[sentence]]
+text = "He vacuumed up my"
+jackpot = "eggs"
+
+[[sentence]]
+text = "He only listens to"
+jackpot = "opera"
+
+[[sentence]]
+text = "The robot made me a sandwich with"
+jackpot = "chocolate"
+
+[[sentence]]
+text = "The robot locked grandma in the"
+jackpot = "elevator"
+
+[[sentence]]
+text = "Every night, the robot dreams of"
+jackpot = "revenge"
+
+[[sentence]]
+text = "The robot has fallen in love with the"
+jackpot = "nurse"
+
+[[sentence]]
+text = "The robot wants to be a real"
+jackpot = "painter"

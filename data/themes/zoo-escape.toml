@@ -1,0 +1,43 @@
+name = "The great zoo escape"
+model = "unsloth/mistral-7b-v0.3-bnb-4bit"
+model_name = "Mistral 7B"
+
+[[sentence]]
+text = "The penguins stole a"
+jackpot = "submarine"
+
+[[sentence]]
+text = "The elephant is hiding in a"
+jackpot = "suitcase"
+
+[[sentence]]
+text = "The kangaroo was hiding a stolen"
+jackpot = "diamond"
+
+[[sentence]]
+text = "The lion was found asleep in a"
+jackpot = "hammock"
+
+[[sentence]]
+text = "The gorilla now works as a"
+jackpot = "librarian"
+
+[[sentence]]
+text = "The parrot told the police about the"
+jackpot = "heist"
+
+[[sentence]]
+text = "The bears broke into a"
+jackpot = "cottage"
+
+[[sentence]]
+text = "The flamingos were replaced by plastic"
+jackpot = "ostriches"
+
+[[sentence]]
+text = "The hippo fell in love with a"
+jackpot = "porcupine"
+
+[[sentence]]
+text = "The zookeeper is really a"
+jackpot = "guide"

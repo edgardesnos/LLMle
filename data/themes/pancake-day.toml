@@ -1,0 +1,43 @@
+name = "Pancake chaos"
+model = "unsloth/mistral-7b-v0.3-bnb-4bit"
+model_name = "Mistral 7B"
+
+[[sentence]]
+text = "We ran out of eggs, so we used"
+jackpot = "mayonnaise"
+
+[[sentence]]
+text = "Dad filled his pancakes with"
+jackpot = "ketchup"
+
+[[sentence]]
+text = "The pancake was shaped like a"
+jackpot = "boomerang"
+
+[[sentence]]
+text = "There is still a pancake stuck to the"
+jackpot = "teapot"
+
+[[sentence]]
+text = "Instead of syrup, he poured on some"
+jackpot = "gravy"
+
+[[sentence]]
+text = "My brother puts pancakes in his"
+jackpot = "fridge"
+
+[[sentence]]
+text = "My sister can eat a hundred"
+jackpot = "cucumbers"
+
+[[sentence]]
+text = "She won the pancake race dressed as a"
+jackpot = "firefighter"
+
+[[sentence]]
+text = "We used the leftover pancakes as"
+jackpot = "coasters"
+
+[[sentence]]
+text = "The last pancake was stolen by a"
+jackpot = "magpie"

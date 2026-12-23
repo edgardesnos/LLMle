@@ -1,0 +1,43 @@
+name = "My cat runs the house"
+model = "unsloth/mistral-7b-v0.3-bnb-4bit"
+model_name = "Mistral 7B"
+
+[[sentence]]
+text = "My cat is secretly plotting against the"
+jackpot = "postman"
+
+[[sentence]]
+text = "He refuses to sleep anywhere but on my"
+jackpot = "shirt"
+
+[[sentence]]
+text = "The cat pushed my"
+jackpot = "laptop"
+
+[[sentence]]
+text = "He looks at me like I am a"
+jackpot = "prize"
+
+[[sentence]]
+text = "The cat has hidden my"
+jackpot = "toothbrush"
+
+[[sentence]]
+text = "The cat is terrified of"
+jackpot = "bubbles"
+
+[[sentence]]
+text = "Under the sofa, the cat keeps a collection of"
+jackpot = "teeth"
+
+[[sentence]]
+text = "My cat's best friend is a"
+jackpot = "hawk"
+
+[[sentence]]
+text = "The cat ordered a"
+jackpot = "taxi"
+
+[[sentence]]
+text = "The cat traded me for a"
+jackpot = "sardine"

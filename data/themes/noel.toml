@@ -1,0 +1,44 @@
+name = "Noël en catastrophe"
+language = "fr"
+model = "unsloth/Meta-Llama-3.1-8B-bnb-4bit"
+model_name = "Llama 3.1 8B"
+
+[[sentence]]
+text = "Mamie m'a tricoté une"
+jackpot = "grenouille"
+
+[[sentence]]
+text = "La dinde avait un goût de"
+jackpot = "champagne"
+
+[[sentence]]
+text = "Dans sa lettre au Père Noël, mon frère a demandé une"
+jackpot = "console"
+
+[[sentence]]
+text = "Le chat a renversé la"
+jackpot = "théière"
+
+[[sentence]]
+text = "Tonton a offert à tout le monde des"
+jackpot = "cigares"
+
+[[sentence]]
+text = "Papa a mis le feu à la"
+jackpot = "boulangerie"
+
+[[sentence]]
+text = "Au pied du sapin, on a trouvé des"
+jackpot = "huîtres"
+
+[[sentence]]
+text = "Les lutins sont en grève, ils réclament des"
+jackpot = "bonbons"
+
+[[sentence]]
+text = "Cette année, on a décoré le sapin avec des"
+jackpot = "épingles"
+
+[[sentence]]
+text = "Après le dessert, papi a sorti sa"
+jackpot = "calculatrice"

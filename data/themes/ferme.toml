@@ -1,0 +1,44 @@
+name = "La ferme en folie"
+language = "fr"
+model = "unsloth/Meta-Llama-3.1-8B-bnb-4bit"
+model_name = "Llama 3.1 8B"
+
+[[sentence]]
+text = "Le coq chante comme une"
+jackpot = "tortue"
+
+[[sentence]]
+text = "L'épouvantail portait une"
+jackpot = "culotte"
+
+[[sentence]]
+text = "Le cochon s'est enfui avec une"
+jackpot = "princesse"
+
+[[sentence]]
+text = "La chèvre a avalé ma"
+jackpot = "serpillière"
+
+[[sentence]]
+text = "Les canards ont mangé toutes les"
+jackpot = "truffes"
+
+[[sentence]]
+text = "Le tracteur roule au"
+jackpot = "crépuscule"
+
+[[sentence]]
+text = "Dans la grange, on a découvert une"
+jackpot = "échelle"
+
+[[sentence]]
+text = "L'âne est tombé amoureux d'une"
+jackpot = "girouette"
+
+[[sentence]]
+text = "Le renard a échangé ses poules contre des"
+jackpot = "crayons"
+
+[[sentence]]
+text = "Les moutons ont voté pour une"
+jackpot = "grève"

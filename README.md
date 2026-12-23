@@ -38,8 +38,10 @@ First time only, with a free Cloudflare account:
 
 ```
 npx wrangler login
-npx wrangler pages project create llmle --production-branch main
+npx wrangler pages project create llmle --production-branch main --force
 ```
+
+`--force` keeps it on Pages. Without it, the tool uses Cloudflare Workers, where the address includes the account name.
 
 After every change, including new puzzles:
 
