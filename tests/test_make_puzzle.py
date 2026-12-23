@@ -1,7 +1,7 @@
 import pytest
 
 from game import Answer
-from make_puzzle import choose_jackpot, clean, problems
+from make_puzzle import choose_jackpot, clean, problems, prompt
 
 
 def test_clean_keeps_accented_words_and_drops_junk():
@@ -45,3 +45,8 @@ def test_problems_flags_obvious_and_narrow_sentences():
     assert len(problems(0.5, obvious)) == 3
     assert problems(0.01, varied) == ["rarely ends in one word"]
     assert problems(0.5, []) == ["only 0 decent answers"]
+
+
+def test_model_reads_the_intro_only_if_there_is_one():
+    assert prompt("The bed was full of", None) == "The bed was full of"
+    assert prompt("The bed was full of", "A bad hotel.") == "A bad hotel.\n\nThe bed was full of"

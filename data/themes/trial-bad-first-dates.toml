@@ -1,0 +1,44 @@
+name = "Terrible first dates"
+model = "unsloth/Qwen3-8B-Base-bnb-4bit"
+model_name = "Qwen3 8B"
+intro = "It was the worst first date of my life."
+
+[[sentence]]
+text = "He showed up riding a"
+jackpot = "camel"
+
+[[sentence]]
+text = "She arrived wearing nothing but a"
+jackpot = "flag"
+
+[[sentence]]
+text = "Instead of flowers, he gave me a"
+jackpot = "cookbook"
+
+[[sentence]]
+text = "He told me he was a professional"
+jackpot = "pickpocket"
+
+[[sentence]]
+text = "He spent the whole dinner talking about his"
+jackpot = "feet"
+
+[[sentence]]
+text = "He asked me if I had ever eaten a"
+jackpot = "scorpion"
+
+[[sentence]]
+text = "Halfway through dinner, she pulled out a"
+jackpot = "guitar"
+
+[[sentence]]
+text = "He lives in the basement of a"
+jackpot = "nightclub"
+
+[[sentence]]
+text = "The waiter felt sorry for me and gave me a"
+jackpot = "kidney"
+
+[[sentence]]
+text = "He has the same name as my"
+jackpot = "therapist"

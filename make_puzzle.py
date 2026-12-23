@@ -141,6 +141,11 @@ def preview(sentence: str, mass: float, answers: list[Answer]) -> None:
     print("  jackpot: " + ", ".join(jackpot_candidates(answers)))
 
 
+def prompt(sentence: str, intro: str | None) -> str:
+    """What the model reads. The page shows the intro too, so nothing is hidden."""
+    return f"{intro}\n\n{sentence}" if intro else sentence
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("theme", type=Path, help="theme file (.toml)")
@@ -150,10 +155,11 @@ def main() -> None:
 
     theme = tomllib.loads(args.theme.read_text("utf-8"))
     language = theme.get("language", "en")
+    intro = theme.get("intro")  # a line the model reads before every sentence
     ranker = CachedRanker(theme["model"])
     rounds = []
     for entry in theme["sentence"]:
-        words, mass = ranker.rank(entry["text"])
+        words, mass = ranker.rank(prompt(entry["text"], intro))
         answers = clean(words, language)
         if args.preview:
             preview(entry["text"], mass, answers)
@@ -181,6 +187,8 @@ def main() -> None:
         "fillers": fillers(language),
         "rounds": rounds,
     }
+    if intro:
+        puzzle["intro"] = intro
     out.write_text(json.dumps(puzzle, ensure_ascii=False, separators=(",", ":")), "utf-8")
     print(f"Saved {len(rounds)} rounds to {out}")
 

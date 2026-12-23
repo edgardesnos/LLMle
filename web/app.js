@@ -13,6 +13,8 @@ const stillness = matchMedia("(prefers-reduced-motion: reduce)");
 
 const asked = new URLSearchParams(location.search);
 const isDemo = asked.has("demo"); // a made-up puzzle, so nothing is remembered
+// An experimental puzzle that isn't in the schedule, such as ?lang=en&trial=strange-hotel
+const trial = /^[a-z-]+$/.test(asked.get("trial") ?? "") ? asked.get("trial") : null;
 const saved = load();
 
 function load() {
@@ -173,7 +175,7 @@ function showProblem(error, again) {
 /** Today's puzzle, or another go at loading the schedule if that failed. */
 function openToday() {
   // Leave a shared link behind, so reloading doesn't go back to its puzzle.
-  if (!isDemo) history.replaceState(null, "", location.pathname);
+  if (!isDemo && !trial) history.replaceState(null, "", location.pathname);
   if (schedule) open(today());
   else start();
 }
@@ -219,9 +221,9 @@ function drawArchive(parent) {
 
 /** Newcomers see an example before the Play button. Later it folds away below it. */
 function drawHow() {
-  const isNew = !Object.keys(saved.results).length;
+  const isNew = !saved.started && !Object.keys(saved.results).length;
   const { sentence, words } = text.example;
-  $("example").replaceChildren(`${sentence} `, element("span", "", "gap"), ".");
+  $("example").replaceChildren(`${sentence} `, element("span", element("span", text.missing, "unseen"), "gap"), ".");
   $("example-words").replaceChildren(
     ...words.map(([word, why, points]) =>
       element("li", [
@@ -235,9 +237,6 @@ function drawHow() {
   );
   $("how").open = isNew;
   $("start").toggleAttribute("data-new", isNew);
-  const actions = document.querySelector("#start .actions");
-  if (isNew) actions.before($("how"));
-  else actions.after($("how"));
 }
 
 function showStart() {
@@ -246,13 +245,15 @@ function showStart() {
   drawSteps();
   $("date").textContent = dateText(schedule.start, number, text.locale, { weekday: true });
   $("theme").textContent = curly(puzzle.theme);
+  $("pitch").textContent = puzzle.intro ? `${text.pitch} ${text.withIntro}` : text.pitch;
+  $("made").textContent = puzzle.intro ? "" : text.made;
   $("opponent").textContent =
     isToday(number) ? text.today(model()) : text.earlier(model());
   drawHow();
   $("play").textContent =
     done >= total ? text.seeResult : done ? text.resume(done + 1) : text.play;
   $("to-today").hidden = number === today() || !isToday(today());
-  drawArchive($("start"));
+  drawArchive(document.querySelector("#start .aside"));
   show("start");
 }
 
@@ -266,8 +267,10 @@ function playNext() {
   const { sentence } = puzzle.rounds[done];
   $("progress").textContent = `${done + 1}/${total}`;
   $("progress").setAttribute("aria-label", text.progress(done + 1, total));
+  $("intro").textContent = curly(puzzle.intro ?? "");
   $("sentence").textContent = curly(sentence);
-  $("word").setAttribute("aria-label", `${text.blank}: ${sentence}`);
+  const heard = puzzle.intro ? `${puzzle.intro}. ${sentence}` : sentence;
+  $("word").setAttribute("aria-label", `${text.blank}: ${heard}`);
   $("word").value = "";
   $("mirror").textContent = "";
   $("note").textContent = "";
@@ -332,6 +335,7 @@ function finish(timeUp) {
   const word = index === null ? typed : round.answers[index][0];
   const result = { typed, word, index, corrected, ...score(guess, round) };
   saved.results[key()] = [...results(), result];
+  saved.started = true; // no longer a newcomer, even after "Play again"
   if (results().length >= puzzle.rounds.length) saved.finished[key()] = true;
   save();
   showReveal(round, result, timeUp);
@@ -374,6 +378,7 @@ function showReveal(round, result, timeUp) {
     index === null ? "" : text.standing(index + 1, answers.length);
   $("tier").textContent = text.tiers[tier];
   $("points").replaceChildren(`${points}`, element("small", ` ${text.points(points)}`));
+  $("intro-again").textContent = curly(puzzle.intro ?? "");
   $("finished").replaceChildren(...sentenceWith(round, result));
   $("remark").textContent = remark(result, round, timeUp);
 
@@ -395,7 +400,8 @@ function showReveal(round, result, timeUp) {
       row.style.setProperty("--i", i);
       if (rank === index) {
         row.classList.add("yours");
-        label.append(" ", element("span", text.you, "you"));
+        const mark = (sign) => element("span", sign, "unseen"); // for screen readers
+        label.append(" ", element("span", [mark("("), text.you, mark(")")], "you"));
       }
       if (rank >= 5) row.classList.add("gap");
       return row;
@@ -445,12 +451,13 @@ function showEnd() {
 function shareText() {
   const list = results();
   const lines = [
-    `LLMle ${language.toUpperCase()} #${number}: ${puzzle.theme}`,
+    `LLMle ${language.toUpperCase()} ${trial ? "trial" : `#${number}`}: ${puzzle.theme}`,
     `${sum(list)}/${best()} ${text.against(puzzle.model)}`,
     list.map(({ tier }) => SHARE_MARKS[tier]).join(""),
   ];
   if (location.protocol === "https:") {
-    lines.push(`${location.origin}${location.pathname}?lang=${language}&n=${number}`);
+    const which = trial ? `trial=${trial}` : `n=${number}`;
+    lines.push(`${location.origin}${location.pathname}?lang=${language}&${which}`);
   }
   return lines.join("\n");
 }
@@ -522,6 +529,7 @@ $("languages").addEventListener("click", (event) => {
   openToday();
 });
 $("home").addEventListener("click", (event) => {
+  if (trial) return; // the link leads back to the normal game
   event.preventDefault();
   openToday();
 });
@@ -543,17 +551,22 @@ $("again").addEventListener("click", () => {
 document.addEventListener("visibilitychange", () => {
   if (document.hidden || !schedule || dayNumber(schedule.start) === openedOn) return;
   if ($("start").hidden && $("end").hidden) return; // don't interrupt a game
-  if (!isDemo) history.replaceState(null, "", location.pathname);
+  if (!isDemo && !trial) history.replaceState(null, "", location.pathname);
   location.reload();
 });
 $("share").addEventListener("click", share);
 $("retry").addEventListener("click", () => retry());
 
+/** Today's date, for a schedule with a single puzzle. */
+function localDay() {
+  const now = new Date();
+  return [now.getFullYear(), now.getMonth() + 1, now.getDate()].join("-");
+}
+
 async function start() {
   try {
     // Always ask the server, or a new puzzle could stay hidden behind an old copy.
     schedule = await fetchOnce("puzzles/schedule.json", "json", { cache: "no-cache" });
-    openedOn = dayNumber(schedule.start);
   } catch (error) {
     showProblem(error, start);
     return;
@@ -561,8 +574,14 @@ async function start() {
   if (isDemo) {
     // Every kind of result in one short puzzle, to check the design.
     const demo = [{ name: "../../demo", theme: "Demo" }];
-    schedule = { start: schedule.start, en: demo, fr: demo };
+    schedule = { start: localDay(), en: demo, fr: demo };
   }
+  if (trial) {
+    // Only one puzzle, in one language, and it counts as today's.
+    schedule = { start: localDay(), [language]: [{ name: `trial-${trial}`, theme: "" }] };
+    $("languages").hidden = true;
+  }
+  openedOn = dayNumber(schedule.start);
   const n = Number(asked.get("n"));
   open(Number.isInteger(n) && n >= 1 && n <= today() ? n : today());
 }

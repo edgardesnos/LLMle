@@ -52,21 +52,23 @@
             <p id="opponent"></p>
             <p id="pitch" data-text="pitch"></p>
           </div>
-          <details id="how">
-            <summary data-text="how"></summary>
-            <p id="example"></p>
-            <ol id="example-words" role="list"></ol>
-            <p id="rule" data-text="rule"></p>
-            <p id="made" data-text="made"></p>
-          </details>
           <div class="actions">
             <button type="button" id="play" class="main-action"></button>
             <button type="button" id="to-today" data-text="back"></button>
           </div>
-          <div id="archive">
-            <h2 data-text="archive"></h2>
-            <ol role="list"></ol>
-            <button type="button" id="show-all"></button>
+          <div class="aside">
+            <details id="how">
+              <summary data-text="how"></summary>
+              <p id="example"></p>
+              <ol id="example-words" role="list"></ol>
+              <p id="rule" data-text="rule"></p>
+              <p id="made" data-text="made"></p>
+            </details>
+            <div id="archive">
+              <h2 data-text="archive"></h2>
+              <ol role="list"></ol>
+              <button type="button" id="show-all"></button>
+            </div>
           </div>
         </section>
 
@@ -76,6 +78,7 @@
             <p id="clock" role="timer"></p>
           </div>
           <form id="guess" autocomplete="off">
+            <p id="intro" class="intro"></p>
             <p class="sentence">
               <span id="sentence"></span>
               <span class="keep"
@@ -168,6 +171,7 @@
             </div>
 
             <div class="verdict-copy">
+              <p id="intro-again" class="intro"></p>
               <p id="finished" class="sentence"></p>
               <p id="remark"></p>
             </div>
