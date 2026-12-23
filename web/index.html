@@ -47,15 +47,20 @@
       <main>
         <section id="start" hidden>
           <div class="lead">
+            <p id="date"></p>
             <h1 id="theme"></h1>
             <p id="opponent"></p>
-            <button type="button" id="play" class="main-action"></button>
+            <div class="actions">
+              <button type="button" id="play" class="main-action"></button>
+              <button type="button" id="to-today" data-text="back"></button>
+            </div>
           </div>
           <div class="aside">
             <div id="rules"></div>
             <div id="archive">
               <h2 data-text="archive"></h2>
               <ol role="list"></ol>
+              <button type="button" id="show-all"></button>
             </div>
           </div>
         </section>

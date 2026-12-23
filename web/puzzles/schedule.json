@@ -1,6 +1,7 @@
 {
-  "start": "2026-12-24",
+  "start": "2026-12-23",
   "en": [
+    {"name": "strange-office", "theme": "The strangest office"},
     {"name": "christmas-eve", "theme": "Waiting for Santa"},
     {"name": "christmas", "theme": "The Christmas disaster"},
     {"name": "alien-visitors", "theme": "Alien visitors"},
@@ -25,26 +26,26 @@
     {"name": "life-on-mars", "theme": "Our first year on Mars"},
     {"name": "talent-show", "theme": "The village talent show"},
     {"name": "museum-heist", "theme": "The museum heist"},
-    {"name": "strange-office", "theme": "The strangest office"},
     {"name": "mad-scientist", "theme": "The mad scientist"},
+    {"name": "road-trip", "theme": "Road trip"},
     {"name": "popcorn-day", "theme": "A night at the movies"}
   ],
   "fr": [
+    {"name": "ski", "theme": "Catastrophe au ski"},
     {"name": "reveillon", "theme": "Réveillon en famille"},
     {"name": "noel", "theme": "Noël en catastrophe"},
     {"name": "extraterrestres", "theme": "Les extraterrestres débarquent"},
-    {"name": "ski", "theme": "Catastrophe au ski"},
     {"name": "vie-secrete-de-mamie", "theme": "La vie secrète de mamie"},
     {"name": "super-heros-nul", "theme": "Le super-héros le plus nul"},
     {"name": "camping", "theme": "Vacances au camping"},
+    {"name": "chat-tyran", "theme": "Mon chat commande la maison"},
     {"name": "nouvel-an", "theme": "La dernière soirée de l'année"},
     {"name": "bonnes-resolutions", "theme": "Mes bonnes résolutions"},
-    {"name": "chat-tyran", "theme": "Mon chat commande la maison"},
     {"name": "ecole-de-sorciers", "theme": "L'école des sorciers"},
     {"name": "manoir-hante", "theme": "Le manoir hanté"},
     {"name": "robot", "theme": "Le robot est détraqué"},
-    {"name": "galette-des-rois", "theme": "La galette des rois"},
     {"name": "cantine", "theme": "La cantine de l'horreur"},
+    {"name": "galette-des-rois", "theme": "La galette des rois"},
     {"name": "roi-fou", "theme": "Le roi est devenu fou"},
     {"name": "agent-secret", "theme": "Un agent pas très secret"},
     {"name": "voisin-louche", "theme": "Mon voisin est louche"},
@@ -55,7 +56,6 @@
     {"name": "ferme", "theme": "La ferme en folie"},
     {"name": "mariage", "theme": "Le mariage de l'année"},
     {"name": "chevalier", "theme": "Le chevalier maladroit"},
-    {"name": "cambriolage", "theme": "Le cambriolage raté"},
-    {"name": "soiree-cinema", "theme": "Soirée cinéma"}
+    {"name": "cambriolage", "theme": "Le cambriolage raté"}
   ]
 }

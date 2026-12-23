@@ -3,7 +3,7 @@
 # Add new everyday puzzles at the end of their list and give special days only future
 # dates. Then puzzles that are already out never move.
 
-start = 2026-12-24
+start = 2026-12-23
 
 # Special days. `en` and `fr` name the puzzle. Leave a language out if it doesn't
 # celebrate the day, and use "" for a puzzle that still has to be made: until then an
@@ -44,6 +44,7 @@ special = [
 # Every other day takes the next one from here.
 [everyday]
 en = [
+  "strange-office",
   "alien-visitors",
   "worst-superhero",
   "grandmas-secret-life",
@@ -64,12 +65,12 @@ en = [
   "life-on-mars",
   "talent-show",
   "museum-heist",
-  "strange-office",
   "mad-scientist",
+  "road-trip",
 ]
 fr = [
-  "extraterrestres",
   "ski",
+  "extraterrestres",
   "vie-secrete-de-mamie",
   "super-heros-nul",
   "camping",

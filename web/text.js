@@ -8,6 +8,7 @@ function ordinal(n) {
 
 export const TEXT = {
   en: {
+    locale: "en-GB",
     title: "LLMle: finish the machine’s sentence",
     today: (model) => `Today’s AI is ${model}.`,
     earlier: (model) => `This one is played by ${model}.`,
@@ -19,7 +20,8 @@ export const TEXT = {
     play: "Play",
     resume: (n) => `Continue at sentence ${n}`,
     seeResult: "See your result",
-    archive: "Other puzzles",
+    archive: "Past puzzles",
+    showAll: (n) => `Show all ${n}`,
     notPlayed: "not played",
     started: "started",
     loading: "Loading…",
@@ -69,6 +71,7 @@ export const TEXT = {
     made: "Answers were worked out in advance. No AI runs while you play.",
   },
   fr: {
+    locale: "fr",
     title: "LLMle\u00a0: finis la phrase de la machine",
     today: (model) => `L’IA du jour est ${model}.`,
     earlier: (model) => `Cette partie se joue contre ${model}.`,
@@ -80,7 +83,8 @@ export const TEXT = {
     play: "Jouer",
     resume: (n) => `Reprendre à la phrase ${n}`,
     seeResult: "Voir ton résultat",
-    archive: "Autres parties",
+    archive: "Parties précédentes",
+    showAll: (n) => `Tout afficher (${n})`,
     notPlayed: "pas encore jouée",
     started: "commencée",
     loading: "Chargement…",

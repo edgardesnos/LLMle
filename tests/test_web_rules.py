@@ -90,6 +90,30 @@ def test_schedule():
     assert json.loads(found.stdout) == [1, 2, 32, 1, 3, 3, 1]
 
 
+def test_dates():
+    script = """
+    import { dateText } from "./web/schedule.js";
+    const now = new Date(2026, 11, 31, 23, 59);
+    const start = "2026-12-23";
+    const day = (n, locale, options) => dateText(start, n, locale, { now, ...options });
+    console.log(JSON.stringify([
+      day(1, "en-GB"), day(9, "fr"), day(10, "en-GB"), day(10, "fr"), day(20, "fr"),
+      day(1, "fr", { weekday: true }),
+      dateText(start, 10, "fr", { now: new Date(2027, 0, 1) }),
+    ]));
+    """
+    if not shutil.which("node"):
+        pytest.skip("needs Node.js")
+    found = subprocess.run(
+        ["node", "--input-type=module", "-e", script],
+        capture_output=True, text=True, encoding="utf-8", cwd=ROOT, check=True,
+    )  # fmt: skip
+    assert json.loads(found.stdout) == [
+        "23 December", "31 décembre", "1 January 2027", "1er janvier 2027", "11 janvier 2027",
+        "Mercredi 23 décembre", "1er janvier",
+    ]  # fmt: skip
+
+
 def test_scheduled_puzzles_exist():
     schedule = json.loads((ROOT / "web" / "puzzles" / "schedule.json").read_text("utf-8"))
     for language in ("en", "fr"):
