@@ -16,12 +16,18 @@ WORDS = Path(__file__).parent / "web" / "words"  # made by make_words.py
 # web/rules.js has a copy of this; a test checks that they agree.
 ELISION = re.compile(r"^(?:l|d|j|m|t|s|n|c|qu|jusqu|lorsqu|puisqu|quoiqu)'(?=.)")
 
-# Words that can't really finish a sentence, or only finish a different one.
+# Words that can't really finish a sentence, or only finish a different one. Also words
+# that point at someone unnamed, such as "them": nobody would guess those. "Everything",
+# "nothing" and "himself" stay, because they can be a real answer, even a funny one.
 NOT_ENDINGS = {
     "en": set(
         """a an the my your our their and or of to what who whom which very because
         it this that these those for at from with as than if into onto but
-        mr mrs ms dr st jr sr prof dept inc ltd vs etc""".split()
+        mr mrs ms dr st jr sr prof dept inc ltd vs etc
+        me you he him she her we us they them yours hers ours theirs
+        someone somebody something anyone anybody anything
+        one ones own other others another such same each few any many much
+        most some both either neither less""".split()
     ),
     # Not "son", "ton", "car" or "or": they are also nouns.
     "fr": set(
@@ -30,7 +36,10 @@ NOT_ENDINGS = {
         pour avec sans sous chez entre ca cela ceci celui celle ceux celles y je tu il
         elle on ils se ne tres trop plus comme quand
         elles quel quelle quels quelles quelque quelques chaque aucun aucune selon malgre
-        mme mlle mr dr st ste prof etc""".split()
+        mme mlle mr dr st ste prof etc
+        moi toi lui nous vous eux soi quelqu'un autre autres tel telle tels telles
+        plusieurs certains certaines chacun chacune
+        mien mienne miens miennes tien tienne tiens tiennes sien sienne siens siennes""".split()
     ),
 }
 

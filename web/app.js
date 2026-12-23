@@ -1,4 +1,4 @@
-import { isWord, match, score, unpack } from "./rules.js";
+import { isWord, match, normalise, score, unpack } from "./rules.js";
 import { todaysNumber } from "./schedule.js";
 import { TEXT } from "./text.js";
 
@@ -261,13 +261,17 @@ function stopClock() {
   document.documentElement.removeAttribute("data-hurry");
 }
 
+/** Small words such as "them" are left out of the answers, so say so. */
+const isFiller = (word) => puzzle.fillers?.includes(normalise(word, language));
+
 function finish(timeUp) {
   tidyWord();
   const typed = $("word").value;
   const round = puzzle.rounds[results().length];
   const guess = match(typed, round, words, language);
-  if (!guess.understood && !timeUp) {
-    $("note").textContent = typed ? text.unknown : "";
+  const filler = guess.index === null && isFiller(typed);
+  if ((!guess.understood || filler) && !timeUp) {
+    $("note").textContent = filler ? text.filler(typed) : typed ? text.unknown : "";
     if (typed) {
       const blank = $("word").parentElement;
       blank.classList.remove("shake");
@@ -301,6 +305,7 @@ function remark(result, round, timeUp) {
   const parts = timeUp ? [text.timeUp] : [];
   if (!typed) parts.push(text.nothing);
   else if (corrected) parts.push(text.readAs(typed, round.answers[index][0]));
+  else if (index === null && isFiller(typed)) parts.push(text.filler(typed));
   else if (index === null) {
     parts.push(isWord(typed, words, language) ? text.notThought(typed) : text.notAWord(typed));
   }

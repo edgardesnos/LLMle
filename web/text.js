@@ -31,6 +31,7 @@ export const TEXT = {
     blank: "Your last word for the sentence",
     enter: "Enter",
     unknown: "I don’t know that word. Check the spelling.",
+    filler: (word) => `Small words like “${word}” don’t count.`,
     timeLeft: (n) => `${n} seconds left`,
     timeUp: "Time’s up.",
     tiers: {
@@ -93,6 +94,7 @@ export const TEXT = {
     blank: "Ton mot pour finir la phrase",
     enter: "Valider",
     unknown: "Je ne connais pas ce mot. Vérifie l’orthographe.",
+    filler: (word) => `Les petits mots comme «\u00a0${word}\u00a0» ne comptent pas.`,
     timeLeft: (n) => `${n} secondes restantes`,
     timeUp: "Temps écoulé.",
     tiers: {

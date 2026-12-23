@@ -24,7 +24,7 @@ from game import (
     points_for,
     tier_for,
 )
-from languages import is_word, words
+from languages import NOT_ENDINGS, is_word, normalise, words
 
 try:
     import msvcrt
@@ -88,9 +88,13 @@ def ask(answers: list[Answer], jackpot: int, seconds: float, language: str = "en
             time.sleep(0.02)
         elif key == "\r":
             guess = match(typed, answers, jackpot, language)
-            if guess.understood:
+            filler = guess.index is None and normalise(typed, language) in NOT_ENDINGS[language]
+            if guess.understood and not filler:
                 print()
                 return guess
+            if filler:
+                note = f'Small words like "{typed}" don\'t count'
+                continue
             note = "I don't know that word, check the spelling" if typed else ""
         elif key == "\b":
             typed, note = typed[:-1], ""

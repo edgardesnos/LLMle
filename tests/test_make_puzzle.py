@@ -9,6 +9,13 @@ def test_clean_keeps_accented_words_and_drops_junk():
     assert [answer.word for answer in clean(words)] == ["cake", "café"]
 
 
+def test_clean_drops_words_that_point_at_someone_unnamed():
+    english = clean([("them", 0.5), ("everything", 0.3), ("himself", 0.2)])
+    assert [a.word for a in english] == ["everything", "himself"]
+    french = clean([("eux", 0.5), ("autre", 0.3), ("personne", 0.2)], "fr")
+    assert [a.word for a in french] == ["personne"]
+
+
 def test_clean_rescales_what_is_left():
     answers = clean([("it", 0.5), ("cake", 0.3), ("pie", 0.2)])
     assert [answer.prob for answer in answers] == pytest.approx([0.6, 0.4])

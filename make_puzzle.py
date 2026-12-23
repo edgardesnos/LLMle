@@ -6,8 +6,8 @@
 A theme names a model and lists sentences without their last word. Give each one a
 `jackpot` from the candidates that --preview shows, or leave it out to get a random
 candidate. A French theme also has `language = "fr"`. Puzzles go to
-web/puzzles/<language>/<theme file name>.json. To put one online, add it to
-web/puzzles/schedule.json.
+web/puzzles/<language>/<theme file name>.json. To give one a day, add it to
+data/calendar.toml and run make_schedule.py.
 """
 
 import argparse
@@ -178,6 +178,7 @@ def main() -> None:
         "theme": theme["name"],
         "model": theme["model_name"],
         "language": language,
+        "fillers": sorted(NOT_ENDINGS[language]),
         "rounds": rounds,
     }
     out.write_text(json.dumps(puzzle, ensure_ascii=False, separators=(",", ":")), "utf-8")
