@@ -1,0 +1,44 @@
+name = "L'école des sorciers"
+language = "fr"
+model = "unsloth/Qwen3-8B-Base-bnb-4bit"
+model_name = "Qwen3 8B"
+
+[[sentence]]
+text = "La directrice a transformé un élève en"
+jackpot = "mouton"
+
+[[sentence]]
+text = "Mon balai a été remplacé par une"
+jackpot = "trottinette"
+
+[[sentence]]
+text = "Mon chapeau pointu est rempli de"
+jackpot = "cerises"
+
+[[sentence]]
+text = "La potion a explosé et j'ai maintenant des"
+jackpot = "cornes"
+
+[[sentence]]
+text = "Le professeur de potions garde dans son bureau des"
+jackpot = "amulettes"
+
+[[sentence]]
+text = "Pour voler, il faut avaler des"
+jackpot = "libellules"
+
+[[sentence]]
+text = "Dans les caves de l'école, on élève des"
+jackpot = "lézards"
+
+[[sentence]]
+text = "Notre professeur de vol a peur des"
+jackpot = "volcans"
+
+[[sentence]]
+text = "Dans la forêt interdite, on a croisé une"
+jackpot = "vipère"
+
+[[sentence]]
+text = "Le fantôme de l'école adore les"
+jackpot = "farces"

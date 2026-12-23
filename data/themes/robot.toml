@@ -1,0 +1,44 @@
+name = "Le robot est détraqué"
+language = "fr"
+model = "unsloth/Qwen3-8B-Base-bnb-4bit"
+model_name = "Qwen3 8B"
+
+[[sentence]]
+text = "Il m'a préparé un sandwich aux"
+jackpot = "artichauts"
+
+[[sentence]]
+text = "Il a aspiré ma"
+jackpot = "tristesse"
+
+[[sentence]]
+text = "Il repasse les"
+jackpot = "factures"
+
+[[sentence]]
+text = "Il prend le chien pour une"
+jackpot = "panthère"
+
+[[sentence]]
+text = "Il a servi aux invités des"
+jackpot = "célébrités"
+
+[[sentence]]
+text = "Il a remplacé mon shampoing par de la"
+jackpot = "pastèque"
+
+[[sentence]]
+text = "Il a enfermé mamie dans la"
+jackpot = "glacière"
+
+[[sentence]]
+text = "Il collectionne en secret les"
+jackpot = "coquillages"
+
+[[sentence]]
+text = "Le robot est tombé amoureux de la"
+jackpot = "lune"
+
+[[sentence]]
+text = "Il réclame maintenant des"
+jackpot = "passeports"

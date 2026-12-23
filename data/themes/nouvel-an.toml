@@ -1,0 +1,44 @@
+name = "La dernière soirée de l'année"
+language = "fr"
+model = "unsloth/Qwen3-8B-Base-bnb-4bit"
+model_name = "Qwen3 8B"
+
+[[sentence]]
+text = "À minuit, tout le monde a embrassé une"
+jackpot = "cloche"
+
+[[sentence]]
+text = "Tout le monde devait venir déguisé en"
+jackpot = "pompier"
+
+[[sentence]]
+text = "Le voisin est venu se plaindre avec une"
+jackpot = "serviette"
+
+[[sentence]]
+text = "Quelqu'un avait caché dans le frigo une"
+jackpot = "éponge"
+
+[[sentence]]
+text = "À la place du champagne, on a bu du"
+jackpot = "sang"
+
+[[sentence]]
+text = "Les feux d'artifice ont détruit la"
+jackpot = "pagode"
+
+[[sentence]]
+text = "Le DJ ne passait que des"
+jackpot = "valses"
+
+[[sentence]]
+text = "Deux invités se sont battus pour une"
+jackpot = "bière"
+
+[[sentence]]
+text = "Quelqu'un s'est enfermé dans la"
+jackpot = "crypte"
+
+[[sentence]]
+text = "On a porté un toast à nos"
+jackpot = "voisins"

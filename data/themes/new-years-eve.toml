@@ -1,0 +1,43 @@
+name = "The last party of the year"
+model = "unsloth/Qwen3-8B-Base-bnb-4bit"
+model_name = "Qwen3 8B"
+
+[[sentence]]
+text = "At midnight, everyone kissed a"
+jackpot = "vampire"
+
+[[sentence]]
+text = "The host was wearing a suit made of"
+jackpot = "vegetables"
+
+[[sentence]]
+text = "Instead of champagne, they served"
+jackpot = "juice"
+
+[[sentence]]
+text = "The DJ was replaced by a"
+jackpot = "politician"
+
+[[sentence]]
+text = "The fireworks landed on the neighbour's"
+jackpot = "boat"
+
+[[sentence]]
+text = "My dance partner turned out to be a"
+jackpot = "lawyer"
+
+[[sentence]]
+text = "We counted down to midnight and then the"
+jackpot = "alarm"
+
+[[sentence]]
+text = "On the balcony, two men were fighting over a"
+jackpot = "blanket"
+
+[[sentence]]
+text = "The party ended when somebody brought out the"
+jackpot = "saxophone"
+
+[[sentence]]
+text = "I woke up the next morning next to a"
+jackpot = "goat"

@@ -1,0 +1,44 @@
+name = "L'hôtel de l'enfer"
+language = "fr"
+model = "unsloth/Qwen3-8B-Base-bnb-4bit"
+model_name = "Qwen3 8B"
+
+[[sentence]]
+text = "Mon lit était rempli de"
+jackpot = "journaux"
+
+[[sentence]]
+text = "Dans la douche, il y avait une"
+jackpot = "télévision"
+
+[[sentence]]
+text = "À la place de la clé, on m'a donné une"
+jackpot = "poupée"
+
+[[sentence]]
+text = "Sous mon lit, j'ai trouvé des"
+jackpot = "yeux"
+
+[[sentence]]
+text = "L'oreiller sentait la"
+jackpot = "fraise"
+
+[[sentence]]
+text = "Le groom de l'hôtel est déguisé en"
+jackpot = "gorille"
+
+[[sentence]]
+text = "Dans le minibar, j'ai trouvé une"
+jackpot = "seringue"
+
+[[sentence]]
+text = "Le restaurant de l'hôtel ne sert que des"
+jackpot = "crustacés"
+
+[[sentence]]
+text = "Le room service m'a apporté des"
+jackpot = "crevettes"
+
+[[sentence]]
+text = "La vue de ma chambre donne sur une"
+jackpot = "cathédrale"

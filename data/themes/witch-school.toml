@@ -1,0 +1,43 @@
+name = "The school for witches"
+model = "unsloth/Qwen3-8B-Base-bnb-4bit"
+model_name = "Qwen3 8B"
+
+[[sentence]]
+text = "The headmistress turned the new boy into a"
+jackpot = "statue"
+
+[[sentence]]
+text = "On the first day, every student gets a magic"
+jackpot = "crayon"
+
+[[sentence]]
+text = "My broomstick was replaced by a"
+jackpot = "skateboard"
+
+[[sentence]]
+text = "The school lunch is always boiled"
+jackpot = "cauliflower"
+
+[[sentence]]
+text = "Our teacher keeps a jar of"
+jackpot = "buttons"
+
+[[sentence]]
+text = "I failed my exam because my frog turned into a"
+jackpot = "weasel"
+
+[[sentence]]
+text = "The potion exploded and covered everyone in"
+jackpot = "vinegar"
+
+[[sentence]]
+text = "Her familiar isn't a cat but a"
+jackpot = "monkey"
+
+[[sentence]]
+text = "The magic mirror told me I looked like a"
+jackpot = "raccoon"
+
+[[sentence]]
+text = "The school song is about a"
+jackpot = "river"

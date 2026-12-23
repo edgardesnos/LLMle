@@ -1,0 +1,44 @@
+name = "Le chevalier maladroit"
+language = "fr"
+model = "unsloth/Qwen3-8B-Base-bnb-4bit"
+model_name = "Qwen3 8B"
+
+[[sentence]]
+text = "Son armure est faite en"
+jackpot = "cire"
+
+[[sentence]]
+text = "Il monte au combat sur une"
+jackpot = "mule"
+
+[[sentence]]
+text = "Le chevalier a perdu son"
+jackpot = "équilibre"
+
+[[sentence]]
+text = "Le dragon est allergique aux"
+jackpot = "parfums"
+
+[[sentence]]
+text = "Il a échangé son épée contre une"
+jackpot = "flûte"
+
+[[sentence]]
+text = "Le chevalier a une peur panique des"
+jackpot = "corbeaux"
+
+[[sentence]]
+text = "Au banquet, il a renversé la"
+jackpot = "soupière"
+
+[[sentence]]
+text = "La princesse l'a repoussé à cause de ses"
+jackpot = "lunettes"
+
+[[sentence]]
+text = "La sorcière l'a transformé en"
+jackpot = "hérisson"
+
+[[sentence]]
+text = "À la place du Graal, il a rapporté une"
+jackpot = "patate"

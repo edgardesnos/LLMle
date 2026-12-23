@@ -1,0 +1,44 @@
+name = "Soirée cinéma"
+language = "fr"
+model = "unsloth/Qwen3-8B-Base-bnb-4bit"
+model_name = "Qwen3 8B"
+
+[[sentence]]
+text = "Le film raconte l'histoire d'amour entre un boucher et une"
+jackpot = "sorcière"
+
+[[sentence]]
+text = "L'homme devant moi portait une énorme"
+jackpot = "perruque"
+
+[[sentence]]
+text = "Mon siège était couvert de"
+jackpot = "mouchoirs"
+
+[[sentence]]
+text = "Le pop-corn avait un goût de"
+jackpot = "carton"
+
+[[sentence]]
+text = "Au dernier rang, quelqu'un mangeait des"
+jackpot = "épinards"
+
+[[sentence]]
+text = "Le film a été tourné dans une"
+jackpot = "clinique"
+
+[[sentence]]
+text = "Le méchant du film est une"
+jackpot = "girafe"
+
+[[sentence]]
+text = "L'arme secrète du héros est une"
+jackpot = "potion"
+
+[[sentence]]
+text = "À la place du pop-corn, ils vendaient des"
+jackpot = "sushis"
+
+[[sentence]]
+text = "À la fin, tout le monde est mangé par des"
+jackpot = "crabes"

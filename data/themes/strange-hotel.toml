@@ -1,0 +1,43 @@
+name = "The strangest hotel in the world"
+model = "unsloth/Qwen3-8B-Base-bnb-4bit"
+model_name = "Qwen3 8B"
+
+[[sentence]]
+text = "Under my bed, I found a"
+jackpot = "doll"
+
+[[sentence]]
+text = "The whole hotel smelled of"
+jackpot = "cigars"
+
+[[sentence]]
+text = "There was a live horse in the"
+jackpot = "trailer"
+
+[[sentence]]
+text = "Instead of a key, they gave me a"
+jackpot = "clue"
+
+[[sentence]]
+text = "The guest in room 13 was a"
+jackpot = "prankster"
+
+[[sentence]]
+text = "The hotel was built inside a"
+jackpot = "lighthouse"
+
+[[sentence]]
+text = "The painting above my bed showed a"
+jackpot = "tiger"
+
+[[sentence]]
+text = "Someone had left a wedding dress in the"
+jackpot = "library"
+
+[[sentence]]
+text = "The lobby is decorated with"
+jackpot = "aquariums"
+
+[[sentence]]
+text = "In the bathtub, there was a"
+jackpot = "calf"
