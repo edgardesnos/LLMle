@@ -21,7 +21,7 @@ export function dateText(start, n, locale, { weekday, now = new Date() } = {}) {
     year: date.getUTCFullYear() === now.getFullYear() ? undefined : "numeric",
   });
   // French says "1er janvier", which browsers don't write.
-  const fixed = locale === "fr" ? written.replace(/(?<!\d)1 /, "1er ") : written;
+  const fixed = locale === "fr" ? written.replace(/\b1(?=\s)/, "1er") : written;
   return fixed[0].toUpperCase() + fixed.slice(1);
 }
 

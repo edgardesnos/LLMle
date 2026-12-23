@@ -1,0 +1,44 @@
+name = "Les pirates les plus nuls"
+language = "fr"
+model = "unsloth/Qwen3-8B-Base-bnb-4bit"
+model_name = "Qwen3 8B"
+
+[[sentence]]
+text = "La sirène est tombée amoureuse du"
+jackpot = "garagiste"
+
+[[sentence]]
+text = "Les pirates ont attaqué un bateau rempli de"
+jackpot = "chameaux"
+
+[[sentence]]
+text = "Le perroquet du capitaine ne parle que de"
+jackpot = "parapluies"
+
+[[sentence]]
+text = "Sur leur drapeau, les pirates ont dessiné un"
+jackpot = "escargot"
+
+[[sentence]]
+text = "Le cuisinier des pirates prépare toujours une soupe aux"
+jackpot = "spaghettis"
+
+[[sentence]]
+text = "Les pirates ont échangé leur trésor contre un"
+jackpot = "diplôme"
+
+[[sentence]]
+text = "Les pirates n'avaient plus de boulets, alors ils ont tiré des"
+jackpot = "insultes"
+
+[[sentence]]
+text = "Les pirates se battent pour la dernière"
+jackpot = "chandelle"
+
+[[sentence]]
+text = "Sous son bandeau, le pirate cache un"
+jackpot = "tatouage"
+
+[[sentence]]
+text = "Le prisonnier des pirates s'est échappé avec une"
+jackpot = "lanterne"

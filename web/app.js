@@ -182,34 +182,39 @@ const model = () => puzzle.model.replaceAll(" ", "\u00a0"); // never split "Llam
 
 const today = () => todaysNumber(schedule, language);
 
+/** False once the puzzles have run out. Then `today()` is an old one. */
+const isToday = (n) => n === dayNumber(schedule.start);
+
 const RECENT = 7; // past puzzles listed before "Show all"
 let showAll = false;
 
 function archiveRow(n) {
-  const date = element("span", dateText(schedule.start, n, text.locale), "date");
-  const link = element("button", [date, " ", curly(schedule[language][n - 1].theme)]);
-  link.type = "button";
-  link.addEventListener("click", () => open(n));
   const played = results(n);
   let state = text.notPlayed;
   if (played.length) {
     const points = sum(played);
     state = saved.finished[key(n)] ? `${points} ${text.points(points)}` : text.started;
   }
-  return element("li", [link, element("span", state)]);
+  const pause = () => element("span", ", ", "unseen"); // for screen readers
+  const date = element("span", dateText(schedule.start, n, text.locale), "date");
+  const what = element("span", [date, pause(), curly(schedule[language][n - 1].theme)]);
+  const link = element("button", [what, pause(), element("span", state, "state")]);
+  link.type = "button";
+  link.addEventListener("click", () => open(n));
+  return element("li", link);
 }
 
 /** Every earlier puzzle, newest first. Shown on the start and end screens. */
 function drawArchive(parent) {
   const past = [];
-  for (let n = today() - 1; n >= 1; n--) if (n !== number) past.push(n);
+  for (let n = today(); n >= 1; n--) if (n !== number && !isToday(n)) past.push(n);
   const listed = showAll ? past : past.slice(0, RECENT);
   const archive = $("archive");
   archive.querySelector("ol").replaceChildren(...listed.map(archiveRow));
   archive.hidden = !past.length;
   $("show-all").textContent = text.showAll(past.length);
   $("show-all").hidden = listed.length === past.length;
-  parent.append(archive);
+  if (archive.parentElement !== parent) parent.append(archive);
 }
 
 function showStart() {
@@ -219,14 +224,14 @@ function showStart() {
   $("date").textContent = dateText(schedule.start, number, text.locale, { weekday: true });
   $("theme").textContent = curly(puzzle.theme);
   $("opponent").textContent =
-    number === today() ? text.today(model()) : text.earlier(model());
+    isToday(number) ? text.today(model()) : text.earlier(model());
   $("rules").replaceChildren(
     ...text.rules.map((rule) => element("p", rule)),
     element("p", text.made, "made"),
   );
   $("play").textContent =
     done >= total ? text.seeResult : done ? text.resume(done + 1) : text.play;
-  $("to-today").hidden = number === today();
+  $("to-today").hidden = number === today() || !isToday(today());
   drawArchive(document.querySelector("#start .aside"));
   show("start");
 }
@@ -399,7 +404,7 @@ function showEnd() {
   $("versus").textContent = `${text.outOf(best())} ${text.against(model())}`;
   $("shared").textContent = "";
   $("share-text").hidden = true;
-  $("back").hidden = number === today();
+  $("back").hidden = number === today() || !isToday(today());
   $("story").setAttribute("aria-label", text.yourWords);
   $("story").replaceChildren(
     ...list.map((result, i) => {
@@ -506,7 +511,7 @@ $("show-all").addEventListener("click", () => {
   const next = $("archive").querySelectorAll("li").length;
   showAll = true;
   drawArchive($("archive").parentElement);
-  $("archive").querySelectorAll("li button")[next].focus(); // the button is gone
+  $("archive").querySelectorAll("li button")[next]?.focus(); // the button is gone
 });
 $("again").addEventListener("click", () => {
   delete saved.results[key()];

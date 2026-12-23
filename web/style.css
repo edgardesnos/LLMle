@@ -457,10 +457,6 @@ main > section {
 }
 
 #archive li {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
   border-top: 1px solid var(--rule-soft);
 }
 
@@ -468,7 +464,12 @@ main > section {
   border-top: 0;
 }
 
-#archive button {
+#archive li button {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
   text-align: left;
   font-family: var(--serif);
   font-weight: 650;
@@ -478,29 +479,35 @@ main > section {
   color: var(--ink);
 }
 
-#archive .date {
-  display: block;
-  font-family: var(--sans);
-  font-weight: 500;
+#archive li button > :first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
-#archive #show-all {
-  font-family: var(--sans);
-  font-size: 0.92rem;
+#archive li button:hover > :first-child {
   text-decoration: underline;
   text-underline-offset: 0.22em;
 }
 
-#archive button:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.22em;
-}
-
-#archive span {
+#archive .date,
+#archive .state {
+  font-family: var(--sans);
   font-size: 0.88rem;
+  font-weight: 500;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
-  white-space: nowrap;
+}
+
+#archive .date {
+  display: block;
+}
+
+#archive .state {
+  flex: none;
+}
+
+#show-all {
+  font-size: 0.92rem;
 }
 
 /* ---- Round Screen (Fits inside top 330px on phones above keyboard!) ------ */
@@ -1475,12 +1482,9 @@ html[data-hurry] #clock {
   #end {
     display: grid;
     grid-template-columns: 0.85fr 1.25fr;
+    grid-template-rows: auto 1fr;
     column-gap: 4.5rem;
     align-items: start;
-  }
-
-  #end {
-    grid-template-rows: auto 1fr;
   }
 
   #story {
