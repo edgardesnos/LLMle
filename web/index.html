@@ -55,6 +55,7 @@
           <div class="actions">
             <button type="button" id="play" class="main-action"></button>
             <button type="button" id="to-today" data-text="back"></button>
+            <a class="link" id="to-past" href="#past" data-text="archive"></a>
           </div>
           <div class="aside">
             <details id="how">
@@ -64,11 +65,6 @@
               <p id="rule" data-text="rule"></p>
               <p id="made" data-text="made"></p>
             </details>
-            <div id="archive">
-              <h2 data-text="archive"></h2>
-              <ol role="list"></ol>
-              <button type="button" id="show-all"></button>
-            </div>
           </div>
         </section>
 
@@ -196,9 +192,13 @@
           <div class="lead">
             <h1 id="outcome" tabindex="-1">
               <span id="end-theme"></span>
-              <span id="score"></span>
+              <span id="title"></span>
               <span id="versus"></span>
             </h1>
+            <div id="scale" aria-hidden="true">
+              <div class="line"><span class="marker"></span></div>
+              <p><span data-text="human"></span><span data-text="machine"></span></p>
+            </div>
             <div class="actions">
               <button type="button" id="share" class="main-action" data-text="share"></button>
               <button type="button" id="again" data-text="again"></button>
@@ -207,7 +207,31 @@
             <p id="shared" role="status"></p>
             <textarea id="share-text" readonly rows="4" hidden></textarea>
           </div>
-          <ol id="story" role="list"></ol>
+          <div class="told">
+            <div id="versions" role="group">
+              <button type="button" data-version="yours" data-text="yourStory"></button>
+              <button type="button" data-version="machines" data-text="machineStory"></button>
+            </div>
+            <p id="story"></p>
+            <div id="onwards">
+              <p>
+                <span id="countdown"><span data-text="nextIn"></span> <b id="until"></b></span>
+                <button type="button" id="fresh" data-text="nextReady" hidden></button>
+                <span id="streak"></span>
+              </p>
+              <p id="more">
+                <span data-text="more"></span>
+                <a class="link" href="#past" data-text="playPast"></a>
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section id="past" hidden>
+          <h1 id="past-title" tabindex="-1" data-text="archive"></h1>
+          <p id="past-note" data-text="pastNote"></p>
+          <button type="button" id="past-today" data-text="back"></button>
+          <div id="months"></div>
         </section>
 
         <section id="problem" hidden>

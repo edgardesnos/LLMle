@@ -2,43 +2,44 @@ name = "Réveillon en famille"
 language = "fr"
 model = "unsloth/mistral-7b-v0.3-bnb-4bit"
 model_name = "Mistral 7B"
+intro = "Toute la famille est venue chez nous pour le réveillon."
 
 [[sentence]]
 text = "Tonton est arrivé déguisé en"
-jackpot = "crocodile"
+jackpot = "homard"
 
 [[sentence]]
-text = "Sous le sapin, il y avait un énorme"
-jackpot = "caillou"
+text = "Mamie avait farci la dinde avec des"
+jackpot = "nouilles"
 
 [[sentence]]
-text = "Cette année, tata a farci la dinde avec des"
-jackpot = "escargots"
-
-[[sentence]]
-text = "À table, papi parle toujours de ses"
-jackpot = "dents"
-
-[[sentence]]
-text = "Pendant le repas, le chien a mangé les"
-jackpot = "médicaments"
+text = "Sous la table, le chien mâchait une"
+jackpot = "chaussure"
 
 [[sentence]]
 text = "On s'est disputés toute la soirée à cause d'un"
-jackpot = "parking"
+jackpot = "poulet"
 
 [[sentence]]
-text = "Papi a caché son dentier dans une"
-jackpot = "banane"
+text = "La bûche avait un goût de"
+jackpot = "fromage"
 
 [[sentence]]
-text = "Dans la crèche, quelqu'un a remplacé Jésus par un"
-jackpot = "camembert"
+text = "À minuit, quelqu'un a frappé à la porte avec une"
+jackpot = "tarte"
 
 [[sentence]]
-text = "Le Père Noël a échangé son traîneau contre un"
+text = "Le Père Noël est resté coincé dans notre"
+jackpot = "barbecue"
+
+[[sentence]]
+text = "Dans son sac, il n'y avait que des"
+jackpot = "chaussures"
+
+[[sentence]]
+text = "Papi l'a assommé avec une"
+jackpot = "guitare"
+
+[[sentence]]
+text = "Il est reparti sur un vieux"
 jackpot = "tricycle"
-
-[[sentence]]
-text = "Un des rennes est resté coincé dans notre"
-jackpot = "cheminée"

@@ -1,5 +1,8 @@
-import { isWord, match, normalise, score, unpack } from "./rules.js";
-import { dateText, dayNumber, todaysNumber } from "./schedule.js";
+import { isWord, match, normalise, score, titleFor, unpack } from "./rules.js";
+import {
+  calendarDay, dateText, dayNumber, extendStreak, monthText, streakDays, todaysNumber,
+  untilTomorrow,
+} from "./schedule.js"; // prettier-ignore
 import { TEXT } from "./text.js";
 
 const $ = (id) => document.getElementById(id);
@@ -50,9 +53,16 @@ let words = null; // every real word in this language
 let opening = 0; // guards against a slow load finishing after a newer one
 let frame = 0;
 let deadline = 0;
+let onTime = false; // the open puzzle was today's when it was opened
+let countdown = 0;
 let retry = start; // what "Try again" does
 
-const key = (n = number) => `${language}/${schedule[language][n - 1].name}`;
+const name = (n = number) => schedule[language][n - 1].name;
+/** Where a game is saved. A puzzle with new sentences is a new game. */
+const key = (n = number) => {
+  const { name, edition } = schedule[language][n - 1];
+  return `${language}/${name}${edition ? `@${edition}` : ""}`;
+};
 const results = (n) => saved.results[key(n)] ?? [];
 const sum = (list) => list.reduce((total, { points }) => total + points, 0);
 
@@ -66,6 +76,7 @@ function element(tag, content = "", className = "") {
 }
 
 function show(screen) {
+  clearInterval(countdown);
   document.body.dataset.screen = screen;
   for (const section of document.querySelectorAll("main > section")) {
     section.hidden = section.id !== screen;
@@ -146,13 +157,14 @@ async function open(n) {
   const turn = ++opening;
   stopClock();
   number = n;
+  onTime = isToday(n);
   puzzle = null;
   $("message").textContent = text.loading;
   $("retry").hidden = true;
   show("problem");
   try {
     const loaded = await Promise.all([
-      fetchOnce(`puzzles/${key()}.json`, "json"),
+      fetchOnce(`puzzles/${language}/${name()}.json`, "json"),
       wordList(language),
     ]);
     if (turn !== opening) return;
@@ -161,8 +173,19 @@ async function open(n) {
     if (turn === opening) showProblem(error, () => open(n));
     return;
   }
-  showStart();
+  showPage();
 }
+
+/** The page of past puzzles has its own address, so the back button works. */
+function showPage() {
+  if (!puzzle) return; // still loading, and that ends here too
+  stopClock();
+  if (location.hash === "#past") showPast();
+  else if (saved.finished[key()] && leftFrom === "end") showEnd();
+  else showStart();
+}
+
+let leftFrom = "start"; // the screen before the past puzzles
 
 function showProblem(error, again) {
   console.error(error);
@@ -187,37 +210,53 @@ const today = () => todaysNumber(schedule, language);
 /** False once the puzzles have run out. Then `today()` is an old one. */
 const isToday = (n) => n === dayNumber(schedule.start);
 
-const RECENT = 7; // past puzzles listed before "Show all"
-let showAll = false;
+// ---- Past puzzles ---------------------------------------------------------
 
-function archiveRow(n) {
-  const played = results(n);
-  let state = text.notPlayed;
-  if (played.length) {
-    const points = sum(played);
-    state = saved.finished[key(n)] ? `${points} ${text.points(points)}` : text.started;
-  }
-  const pause = () => element("span", ", ", "unseen"); // for screen readers
-  const date = element("span", dateText(schedule.start, n, text.locale), "date");
-  const what = element("span", [date, pause(), curly(schedule[language][n - 1].theme)]);
-  const link = element("button", [what, pause(), element("span", state, "state")]);
-  link.type = "button";
-  link.addEventListener("click", () => open(n));
-  return element("li", link);
-}
-
-/** Every earlier puzzle, newest first. Shown on the start and end screens. */
-function drawArchive(parent) {
+/** Every earlier puzzle, newest first. */
+function pastNumbers() {
   const past = [];
-  for (let n = today(); n >= 1; n--) if (n !== number && !isToday(n)) past.push(n);
-  const listed = showAll ? past : past.slice(0, RECENT);
-  const archive = $("archive");
-  archive.querySelector("ol").replaceChildren(...listed.map(archiveRow));
-  archive.hidden = !past.length;
-  $("show-all").textContent = text.showAll(past.length);
-  $("show-all").hidden = listed.length === past.length;
-  if (archive.parentElement !== parent) parent.append(archive);
+  for (let n = today(); n >= 1; n--) if (!isToday(n)) past.push(n);
+  return past;
 }
+
+function pastRow(n) {
+  const played = results(n);
+  const points = sum(played);
+  const pause = () => element("span", ", ", "unseen"); // for screen readers
+  let state = element("span", played.length ? text.resumePast : text.play, "state open");
+  if (saved.finished[key(n)]) state = element("span", `${points} ${text.pts(points)}`, "state");
+  const date = element("span", dateText(schedule.start, n, text.locale, { year: false }), "date");
+  const what = element("span", [date, pause(), curly(schedule[language][n - 1].theme)]);
+  const row = element("button", [what, pause(), state]);
+  row.type = "button";
+  row.addEventListener("click", () => {
+    leftFrom = "start";
+    history.pushState(null, "", `?lang=${language}&n=${n}`);
+    open(n);
+  });
+  return element("li", row);
+}
+
+function showPast() {
+  const screen = document.body.dataset.screen;
+  if (screen === "start" || screen === "end") leftFrom = screen;
+  const months = new Map();
+  for (const n of pastNumbers()) {
+    const month = monthText(schedule.start, n, text.locale);
+    months.set(month, [...(months.get(month) ?? []), n]);
+  }
+  $("months").replaceChildren(
+    ...[...months].flatMap(([month, numbers]) => {
+      const list = element("ol", numbers.map(pastRow));
+      list.setAttribute("role", "list");
+      return [element("h2", month), list];
+    }),
+  );
+  show("past");
+  $("past-title").focus({ preventScroll: true });
+}
+
+// ---- The start ------------------------------------------------------------
 
 /** Newcomers see an example before the Play button. Later it folds away below it. */
 function drawHow() {
@@ -246,14 +285,14 @@ function showStart() {
   $("date").textContent = dateText(schedule.start, number, text.locale, { weekday: true });
   $("theme").textContent = curly(puzzle.theme);
   $("pitch").textContent = puzzle.intro ? `${text.pitch} ${text.withIntro}` : text.pitch;
-  $("made").textContent = puzzle.intro ? "" : text.made;
+  $("made").textContent = puzzle.intro ? text.made : `${text.onlySentence} ${text.made}`;
   $("opponent").textContent =
     isToday(number) ? text.today(model()) : text.earlier(model());
   drawHow();
   $("play").textContent =
     done >= total ? text.seeResult : done ? text.resume(done + 1) : text.play;
   $("to-today").hidden = number === today() || !isToday(today());
-  drawArchive(document.querySelector("#start .aside"));
+  $("to-past").hidden = !pastNumbers().length;
   show("start");
 }
 
@@ -336,7 +375,13 @@ function finish(timeUp) {
   const result = { typed, word, index, corrected, ...score(guess, round) };
   saved.results[key()] = [...results(), result];
   saved.started = true; // no longer a newcomer, even after "Play again"
-  if (results().length >= puzzle.rounds.length) saved.finished[key()] = true;
+  if (results().length >= puzzle.rounds.length) {
+    saved.finished[key()] = true;
+    if (onTime && !trial) {
+      const day = calendarDay() - dayNumber(schedule.start) + number; // the puzzle's own
+      saved.streak = extendStreak(saved.streak, day);
+    }
+  }
   save();
   showReveal(round, result, timeUp);
 }
@@ -422,29 +467,69 @@ function showReveal(round, result, timeUp) {
 // ---- The end --------------------------------------------------------------
 
 const best = () => 100 * puzzle.rounds.length;
+const title = () => text.titles[titleFor(sum(results()), best())];
+
+let version = "yours"; // whose words the story shows
+
+/** The ten sentences as one text, ending in the player's words or the AI's. */
+function drawStory() {
+  for (const button of $("versions").children) {
+    button.setAttribute("aria-pressed", button.dataset.version === version);
+  }
+  const parts = puzzle.intro ? [element("em", curly(puzzle.intro)), " "] : [];
+  results().forEach((result, i) => {
+    const round = puzzle.rounds[i];
+    let word = element("span", curly(round.answers[0][0]), "told-word");
+    if (version === "yours") {
+      const { points, tier } = result;
+      const worth = element("sup", [element("span", " ", "unseen"), `${points}\u00a0${text.pts(points)}`]);
+      const typed = element("span", curly(result.word || text.noWord), result.word ? "" : "none");
+      word = element("span", [typed, worth], "told-word");
+      word.dataset.tier = tier;
+    }
+    parts.push(`${curly(round.sentence)} `, word, ". ");
+  });
+  $("story").replaceChildren(...parts);
+}
+
+function tickCountdown() {
+  const over = dayNumber(schedule.start) !== openedOn;
+  $("countdown").hidden = over;
+  $("fresh").hidden = !over;
+  $("until").textContent = untilTomorrow();
+}
 
 function showEnd() {
-  const list = results().slice(0, puzzle.rounds.length);
+  const total = sum(results());
   $("end-theme").textContent = curly(puzzle.theme);
-  $("score").textContent = sum(list);
-  $("versus").textContent = `${text.outOf(best())} ${text.against(model())}`;
+  $("title").textContent = title();
+  $("title").toggleAttribute("data-long", title().length > 15);
+  $("versus").replaceChildren(
+    element("b", `${total}`),
+    ` ${text.outOf(best())} ${text.against(model())}`,
+  );
+  $("scale").style.setProperty("--at", Math.min(total / best(), 1));
+  $("scale").toggleAttribute("data-over", total > best());
   $("shared").textContent = "";
   $("share-text").hidden = true;
   $("back").hidden = number === today() || !isToday(today());
-  $("story").setAttribute("aria-label", text.yourWords);
-  $("story").replaceChildren(
-    ...list.map((result, i) => {
-      const line = element("span", sentenceWith(puzzle.rounds[i], result));
-      const got = element("span", `${result.points}`, `got ${result.tier}`);
-      const row = element("li", [got, line]);
-      row.dataset.tier = result.tier;
-      row.style.setProperty("--score", result.points / 100);
-      return row;
-    }),
-  );
+  $("versions").setAttribute("aria-label", text.story);
+  version = "yours";
+  drawStory();
   drawSteps();
-  drawArchive($("end"));
+
+  const more = schedule[language].length > dayNumber(schedule.start); // a puzzle tomorrow
+  const days = streakDays(saved.streak);
+  $("streak").textContent = days ? text.streak(days) : "";
+  $("more").hidden = !pastNumbers().length;
+  $("onwards").hidden = !!trial || isDemo;
   show("end");
+  if (more) {
+    tickCountdown();
+    countdown = setInterval(tickCountdown, 1000);
+  } else {
+    $("countdown").hidden = $("fresh").hidden = true;
+  }
   $("outcome").focus({ preventScroll: true });
 }
 
@@ -452,7 +537,7 @@ function shareText() {
   const list = results();
   const lines = [
     `LLMle ${language.toUpperCase()} ${trial ? "trial" : `#${number}`}: ${puzzle.theme}`,
-    `${sum(list)}/${best()} ${text.against(puzzle.model)}`,
+    `${title()}, ${sum(list)}/${best()}`,
     list.map(({ tier }) => SHARE_MARKS[tier]).join(""),
   ];
   if (location.protocol === "https:") {
@@ -526,7 +611,9 @@ $("languages").addEventListener("click", (event) => {
   saved.language = code;
   save();
   setLanguage(code);
+  const onPast = !$("past").hidden;
   openToday();
+  if (onPast) history.replaceState(null, "", "#past");
 });
 $("home").addEventListener("click", (event) => {
   if (trial) return; // the link leads back to the normal game
@@ -535,11 +622,18 @@ $("home").addEventListener("click", (event) => {
 });
 $("back").addEventListener("click", openToday);
 $("to-today").addEventListener("click", openToday);
-$("show-all").addEventListener("click", () => {
-  const next = $("archive").querySelectorAll("li").length;
-  showAll = true;
-  drawArchive($("archive").parentElement);
-  $("archive").querySelectorAll("li button")[next]?.focus(); // the button is gone
+$("past-today").addEventListener("click", openToday);
+// The back button, and links to "#past"
+addEventListener("popstate", () => {
+  if (!schedule) return;
+  const n = wantedNumber();
+  if (n !== number && location.hash !== "#past") open(n);
+  else showPage();
+});
+$("versions").addEventListener("click", (event) => {
+  if (!event.target.dataset.version) return;
+  version = event.target.dataset.version;
+  drawStory();
 });
 $("again").addEventListener("click", () => {
   delete saved.results[key()];
@@ -547,12 +641,16 @@ $("again").addEventListener("click", () => {
   save();
   showStart();
 });
+function loadNewDay() {
+  if (!isDemo && !trial) history.replaceState(null, "", location.pathname);
+  location.reload();
+}
+$("fresh").addEventListener("click", loadNewDay);
 // Phones keep pages open for days. Coming back on a new day loads the new puzzle.
 document.addEventListener("visibilitychange", () => {
   if (document.hidden || !schedule || dayNumber(schedule.start) === openedOn) return;
-  if ($("start").hidden && $("end").hidden) return; // don't interrupt a game
-  if (!isDemo && !trial) history.replaceState(null, "", location.pathname);
-  location.reload();
+  const idle = ["start", "end", "past"].includes(document.body.dataset.screen);
+  if (idle) loadNewDay(); // never during a game
 });
 $("share").addEventListener("click", share);
 $("retry").addEventListener("click", () => retry());
@@ -582,8 +680,13 @@ async function start() {
     $("languages").hidden = true;
   }
   openedOn = dayNumber(schedule.start);
-  const n = Number(asked.get("n"));
-  open(Number.isInteger(n) && n >= 1 && n <= today() ? n : today());
+  open(wantedNumber());
+}
+
+/** The puzzle the address asks for, or today's. Never one that isn't out yet. */
+function wantedNumber() {
+  const n = Number(new URLSearchParams(location.search).get("n"));
+  return Number.isInteger(n) && n >= 1 && n <= today() ? n : today();
 }
 
 const known = (code) => LANGUAGES.includes(code);

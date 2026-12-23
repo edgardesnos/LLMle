@@ -114,6 +114,64 @@ def test_dates():
     ]  # fmt: skip
 
 
+def run_node(script):
+    if not shutil.which("node"):
+        pytest.skip("needs Node.js")
+    found = subprocess.run(
+        ["node", "--input-type=module", "-e", script],
+        capture_output=True, text=True, encoding="utf-8", cwd=ROOT, check=True,
+    )  # fmt: skip
+    return json.loads(found.stdout)
+
+
+def test_titles():
+    script = """
+    import { titleFor } from "./web/rules.js";
+    const totals = [0, 99, 100, 249, 250, 399, 400, 549, 550, 699, 700, 849, 850, 1000, 1001, 1500];
+    console.log(JSON.stringify(totals.map((total) => titleFor(total, 1000))));
+    """
+    assert run_node(script) == [0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7]
+
+
+def test_every_language_has_every_title():
+    script = """
+    import { TEXT } from "./web/text.js";
+    console.log(JSON.stringify([
+      TEXT.en.titles.length, TEXT.fr.titles.length,
+      Object.keys(TEXT.en).filter((name) => !(name in TEXT.fr)),
+      Object.keys(TEXT.fr).filter((name) => !(name in TEXT.en)),
+    ]));
+    """
+    assert run_node(script) == [8, 8, [], []]
+
+
+def test_streak():
+    script = """
+    import { extendStreak, streakDays } from "./web/schedule.js";
+    const after = (...days) => days.reduce(extendStreak, undefined);
+    console.log(JSON.stringify([
+      after(10).days, after(10, 10).days, after(10, 11, 12).days, after(10, 11, 13).days,
+      after(10, 11, 10).days,  // flew west, so the date went back
+      streakDays(undefined, 12), streakDays(after(11, 12), 12), streakDays(after(11, 12), 13),
+      streakDays(after(11, 12), 14),
+    ]));
+    """
+    assert run_node(script) == [1, 1, 3, 1, 2, 0, 2, 2, 0]
+
+
+def test_countdown_and_months():
+    script = """
+    import { calendarDay, monthText, untilTomorrow } from "./web/schedule.js";
+    const now = new Date(2026, 11, 31, 18, 17, 50);
+    console.log(JSON.stringify([
+      untilTomorrow(now), untilTomorrow(new Date(2026, 11, 31, 23, 59, 59, 500)),
+      calendarDay(new Date(2027, 0, 1, 0, 1)) - calendarDay(now),
+      monthText("2026-12-23", 10, "fr", now), monthText("2026-12-23", 1, "en-GB", now),
+    ]));
+    """
+    assert run_node(script) == ["5:42:10", "0:00:01", 1, "Janvier 2027", "December"]
+
+
 def test_scheduled_puzzles_exist():
     schedule = json.loads((ROOT / "web" / "puzzles" / "schedule.json").read_text("utf-8"))
     for language in ("en", "fr"):

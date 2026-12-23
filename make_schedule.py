@@ -6,6 +6,7 @@ Reads data/calendar.toml and writes web/puzzles/schedule.json. Special days get 
 puzzle, and the other days take the everyday puzzles in the order they are listed.
 """
 
+import hashlib
 import json
 import sys
 import tomllib
@@ -40,6 +41,12 @@ def special_days(calendar: dict, language: str) -> dict[date, str]:
                 raise SystemExit(f"Two special days for {language} on {entry['date']}")
             days[entry["date"]] = entry[language]
     return days
+
+
+def edition(puzzle: dict) -> str:
+    """Changes when the sentences do, so saved words never end up in new sentences."""
+    text = [puzzle.get("intro"), *(r["sentence"] for r in puzzle["rounds"])]
+    return hashlib.sha256(json.dumps(text).encode()).hexdigest()[:6]
 
 
 def check(everyday: list[str], special: dict[date, str], start: date) -> None:
@@ -77,7 +84,10 @@ def main() -> None:
         schedule[language] = []
         for name in names:
             puzzle = json.loads((PUZZLES / language / f"{name}.json").read_text("utf-8"))
-            schedule[language].append({"name": name, "theme": puzzle["theme"]})
+            entry = {"name": name, "theme": puzzle["theme"]}
+            if "intro" in puzzle:
+                entry["edition"] = edition(puzzle)
+            schedule[language].append(entry)
 
         end = start + timedelta(days=len(names) - 1)
         print(f"{language}: {len(names)} days, until {end:%d %B %Y}")

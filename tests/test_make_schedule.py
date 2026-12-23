@@ -2,7 +2,7 @@ from datetime import date
 
 import pytest
 
-from make_schedule import check, check_history, plan, special_days
+from make_schedule import check, check_history, edition, plan, special_days
 
 START = date(2026, 12, 24)
 
@@ -49,3 +49,12 @@ def test_mistakes_in_the_calendar_are_refused():
         check(["a", "b"], {START: "a"}, START)
     with pytest.raises(SystemExit, match="before the start"):
         check(["a"], {date(2026, 12, 23): "b"}, START)
+
+
+def test_new_sentences_make_a_new_edition():
+    def puzzle(intro, *sentences):
+        return {"intro": intro, "rounds": [{"sentence": s, "answers": []} for s in sentences]}
+
+    assert edition(puzzle("a", "b", "c")) == edition(puzzle("a", "b", "c"))
+    editions = {edition(p) for p in (puzzle("a", "b", "c"), puzzle("x", "b", "c"), puzzle("a", "b"))}
+    assert len(editions) == 3

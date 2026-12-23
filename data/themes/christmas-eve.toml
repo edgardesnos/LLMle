@@ -1,43 +1,44 @@
 name = "Waiting for Santa"
 model = "unsloth/mistral-7b-v0.3-bnb-4bit"
 model_name = "Mistral 7B"
+intro = "On Christmas Eve, I stayed up all night to catch Santa."
 
 [[sentence]]
-text = "I heard a noise downstairs, and it was a"
-jackpot = "skunk"
+text = "To stay awake, I drank a whole bottle of"
+jackpot = "Listerine"
 
 [[sentence]]
-text = "Instead of cookies, we left Santa a"
-jackpot = "margarita"
+text = "Instead of cookies, I left him a"
+jackpot = "cigar"
 
 [[sentence]]
-text = "Santa fell asleep in the"
-jackpot = "manger"
+text = "One of the reindeer was wearing a"
+jackpot = "bra"
 
 [[sentence]]
-text = "The elves went on strike because they wanted more"
-jackpot = "glitter"
+text = "Santa came down the chimney holding a"
+jackpot = "basketball"
 
 [[sentence]]
-text = "The reindeer on our roof ate my"
-jackpot = "shingles"
+text = "Up close, he smelled like"
+jackpot = "gasoline"
 
 [[sentence]]
-text = "Santa's bag was full of"
-jackpot = "letters"
+text = "Under his red coat, he was wearing a"
+jackpot = "kilt"
 
 [[sentence]]
-text = "In the letter, my little brother asked for a"
-jackpot = "selfie"
+text = "His beard was made of"
+jackpot = "seaweed"
 
 [[sentence]]
-text = "Rudolph's nose is actually a"
-jackpot = "thermometer"
+text = "Santa confessed that he was afraid of"
+jackpot = "chimneys"
 
 [[sentence]]
-text = "Our Christmas tree is decorated with"
-jackpot = "cranberries"
+text = "Before leaving, he stole my"
+jackpot = "toothbrush"
 
 [[sentence]]
-text = "Santa has a secret tattoo of a"
-jackpot = "sleigh"
+text = "Nobody believed me except my"
+jackpot = "grandpa"

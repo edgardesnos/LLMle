@@ -2,8 +2,8 @@
   "start": "2026-12-23",
   "en": [
     {"name": "strange-office", "theme": "The strangest office"},
-    {"name": "christmas-eve", "theme": "Waiting for Santa"},
-    {"name": "christmas", "theme": "The Christmas disaster"},
+    {"name": "christmas-eve", "theme": "Waiting for Santa", "edition": "74df38"},
+    {"name": "christmas", "theme": "The Christmas disaster", "edition": "0840b8"},
     {"name": "alien-visitors", "theme": "Alien visitors"},
     {"name": "worst-superhero", "theme": "The world's worst superhero"},
     {"name": "grandmas-secret-life", "theme": "Grandma's secret life"},
@@ -32,8 +32,8 @@
   ],
   "fr": [
     {"name": "ski", "theme": "Catastrophe au ski"},
-    {"name": "reveillon", "theme": "Réveillon en famille"},
-    {"name": "noel", "theme": "Noël en catastrophe"},
+    {"name": "reveillon", "theme": "Réveillon en famille", "edition": "027421"},
+    {"name": "noel", "theme": "Noël en catastrophe", "edition": "dde5d8"},
     {"name": "extraterrestres", "theme": "Les extraterrestres débarquent"},
     {"name": "vie-secrete-de-mamie", "theme": "La vie secrète de mamie"},
     {"name": "super-heros-nul", "theme": "Le super-héros le plus nul"},

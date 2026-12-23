@@ -126,6 +126,16 @@ export function match(typed, round, words, language) {
   return { ...missed, understood: false };
 }
 
+// Where each title starts, as a share of the points without jackpots. The last one
+// takes more than all of them, which needs a jackpot.
+const TITLES = [0.1, 0.25, 0.4, 0.55, 0.7, 0.85];
+
+/** Which title a total earns, from 0 (human) to 7 (beyond the machine). */
+export function titleFor(total, best) {
+  if (total > best) return TITLES.length + 1;
+  return TITLES.filter((from) => total >= from * best).length;
+}
+
 export function score(guess, round) {
   if (guess.index === null) return { points: 0, tier: "miss" };
   if (guess.index === round.jackpot) return { points: JACKPOT_POINTS, tier: "jackpot" };
