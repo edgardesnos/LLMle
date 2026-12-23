@@ -1,5 +1,5 @@
 import { isWord, match, normalise, score, unpack } from "./rules.js";
-import { todaysNumber } from "./schedule.js";
+import { dayNumber, todaysNumber } from "./schedule.js";
 import { TEXT } from "./text.js";
 
 const $ = (id) => document.getElementById(id);
@@ -37,6 +37,7 @@ function save() {
 // ---- State ----------------------------------------------------------------
 
 let schedule;
+let openedOn; // the day this page was loaded
 let language;
 let text;
 let number; // which puzzle is open, counting from 1
@@ -102,9 +103,9 @@ function percent(prob) {
 const files = new Map();
 
 /** Fetch a file once. A failed try is forgotten, so it can be repeated. */
-function fetchOnce(path, type) {
+function fetchOnce(path, type, options) {
   if (!files.has(path)) {
-    const wanted = fetch(path).then((response) => {
+    const wanted = fetch(path, options).then((response) => {
       if (!response.ok) throw new Error(`${path}: ${response.status}`);
       return response[type]();
     });
@@ -169,7 +170,12 @@ function showProblem(error, again) {
 }
 
 /** Today's puzzle, or another go at loading the schedule if that failed. */
-const openToday = () => (schedule ? open(today()) : start());
+function openToday() {
+  // Leave a shared link behind, so reloading doesn't go back to its puzzle.
+  if (!isDemo) history.replaceState(null, "", location.pathname);
+  if (schedule) open(today());
+  else start();
+}
 
 const model = () => puzzle.model.replaceAll(" ", "\u00a0"); // never split "Llama 3.1 8B"
 
@@ -490,12 +496,21 @@ $("again").addEventListener("click", () => {
   save();
   showStart();
 });
+// Phones keep pages open for days. Coming back on a new day loads the new puzzle.
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden || !schedule || dayNumber(schedule.start) === openedOn) return;
+  if ($("start").hidden && $("end").hidden) return; // don't interrupt a game
+  if (!isDemo) history.replaceState(null, "", location.pathname);
+  location.reload();
+});
 $("share").addEventListener("click", share);
 $("retry").addEventListener("click", () => retry());
 
 async function start() {
   try {
-    schedule = await fetchOnce("puzzles/schedule.json", "json");
+    // Always ask the server, or a new puzzle could stay hidden behind an old copy.
+    schedule = await fetchOnce("puzzles/schedule.json", "json", { cache: "no-cache" });
+    openedOn = dayNumber(schedule.start);
   } catch (error) {
     showProblem(error, start);
     return;

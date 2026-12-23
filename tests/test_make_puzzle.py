@@ -22,6 +22,11 @@ def test_clean_drops_words_that_point_at_someone_unnamed():
     assert [a.word for a in french] == ["personne"]
 
 
+def test_accents_tell_nouns_from_small_words():
+    answers = clean([("maïs", 0.5), ("mais", 0.3), ("dés", 0.1), ("des", 0.1)], "fr")
+    assert [a.word for a in answers] == ["maïs", "dés"]
+
+
 def test_no_puzzle_accepts_an_offensive_word():
     for path in (ROOT / "web" / "puzzles").glob("*/*.json"):
         puzzle = json.loads(path.read_text("utf-8"))

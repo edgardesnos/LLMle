@@ -24,7 +24,7 @@ NOT_ENDINGS = {
         """a an the my your our their and or of to what who whom which very because
         it this that these those for at from with as than if into onto but
         mr mrs ms dr st jr sr prof dept inc ltd vs etc
-        me you he him she her we us they them yours hers ours theirs
+        i me you he him she her his its we us they them yours hers ours theirs whose
         someone somebody something anyone anybody anything
         one ones own other others another such same each few any many much
         most some both either neither less""".split()
@@ -33,15 +33,28 @@ NOT_ENDINGS = {
     "fr": set(
         """le la les un une des du de mon ma mes ta tes sa ses notre nos votre vos
         leur leurs ce cet cette ces et ou que qui dont mais ni si a au aux en dans par
-        pour avec sans sous chez entre ca cela ceci celui celle ceux celles y je tu il
+        pour avec sans chez entre ca cela ceci celui celle ceux celles y je tu il
         elle on ils se ne tres trop plus comme quand
         elles quel quelle quels quelles quelque quelques chaque aucun aucune selon malgre
-        mme mlle mr dr st ste prof etc
-        moi toi lui nous vous eux soi quelqu'un autre autres tel telle tels telles
+        mme mlle mr dr st ste etc
+        moi toi lui me te nous vous eux soi quelqu'un quelqu'une autre autres tel telle tels telles
         plusieurs certains certaines chacun chacune
-        mien mienne miens miennes tien tienne tiens tiennes sien sienne siens siennes""".split()
+        mien mienne miens miennes tien tienne tiens tiennes sien sienne siens siennes
+        lequel laquelle lesquels lesquelles celuici celleci ceuxci cellesci celuila cellela
+        ceuxla cellesla""".split()
     ),
 }
+# Without its accent, each of these is a small word. With it, it's a noun: corn, die, dice.
+ACCENTED_NOUNS = {"maïs", "dé", "dés"}
+
+
+def is_filler(word: str, language: str = "en") -> bool:
+    return word.lower() not in ACCENTED_NOUNS and normalise(word, language) in NOT_ENDINGS[language]
+
+
+def fillers(language: str) -> list[str]:
+    """Small words the browser refuses. It doesn't get the ones that may be a noun."""
+    return sorted(NOT_ENDINGS[language] - {normalise(noun) for noun in ACCENTED_NOUNS})
 
 # Slurs and words for sexual violence. Models do come up with them, but the game must
 # never show them or pay points for them. Written the way normalise() leaves them.

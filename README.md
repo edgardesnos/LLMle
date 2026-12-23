@@ -26,13 +26,30 @@ Needs an NVIDIA GPU with about 8 GB of memory.
 1. Write a theme file like the ones in `data/themes/`.
 2. See the AI's answers and the jackpot candidates: `uv run make_puzzle.py data/themes/road-trip.toml --preview`
 3. Add a `jackpot` to each sentence, then run it again without `--preview`.
-4. Add its name and title to `web/puzzles/schedule.json`. Puzzle 1 appears on the `start` date and each day adds one.
+4. Add its name to `data/calendar.toml`, either to the everyday list or to a special day such as Christmas, and run `uv run make_schedule.py`. It also tells you when the puzzles run out.
 
 For a French puzzle, add `language = "fr"` to the theme file. Write sentences that end just before the noun without le, la, de or que, because French shortens those before a vowel ("l'avion") and the blank would give that away.
 
 ## Put it online
 
-`web/` is a complete static site. Any static host can serve it as it is. The answers are in the puzzle files, so a curious player can look them up.
+`web/` is a complete static site. It goes to Cloudflare Pages, which is free and needs [Node.js](https://nodejs.org/).
+
+First time only, with a free Cloudflare account:
+
+```
+npx wrangler login
+npx wrangler pages project create llmle --production-branch main
+```
+
+After every change, including new puzzles:
+
+```
+npx wrangler pages deploy web --project-name llmle --branch main
+```
+
+If the site gets another address than `llmle.pages.dev`, change `og:image` in `web/index.html`. Without it, shared links have no picture.
+
+The answers are in the puzzle files, so a curious player can look them up, even for the coming days.
 
 ## Files
 
@@ -45,10 +62,11 @@ For a French puzzle, add `language = "fr"` to the theme file. Write sentences th
 | `languages.py` | Plurals, spelling and filler words in English and French |
 | `make_words.py` | Builds the lists of real words in `web/words/` |
 | `make_puzzle.py` | Turns a theme into a puzzle |
+| `make_schedule.py` | Decides which puzzle appears on which day, from `data/calendar.toml` |
 | `word_ranker.py` | Gets whole-word probabilities from a model |
 | `explore.py`, `analyze.py` | Compare models on sample sentences |
 
-Run the tests with `uv run pytest`. The ones for the web rules need Node.js.
+Run the tests with `uv run pytest -n 4`. The ones for the web rules need Node.js.
 
 ## Credits
 

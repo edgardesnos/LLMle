@@ -19,7 +19,7 @@ import tomllib
 from pathlib import Path
 
 from game import Answer, add_inflections, match, merge_forms, points_for
-from languages import NOT_ENDINGS, OFFENSIVE, is_word, normalise
+from languages import OFFENSIVE, fillers, is_filler, is_word, normalise
 
 ROOT = Path(__file__).parent
 PUZZLES = ROOT / "web" / "puzzles"
@@ -75,7 +75,7 @@ def clean(words: list[tuple[str, float]], language: str = "en") -> list[Answer]:
     kept = []
     for word, prob in words:
         form = normalise(word, language)
-        if form in NOT_ENDINGS[language] or len(form) < 2 or form.endswith("'s"):
+        if is_filler(word, language) or len(form) < 2 or form.endswith("'s"):
             continue
         if form in OFFENSIVE[language]:
             continue
@@ -180,7 +180,7 @@ def main() -> None:
         "theme": theme["name"],
         "model": theme["model_name"],
         "language": language,
-        "fillers": sorted(NOT_ENDINGS[language]),
+        "fillers": fillers(language),
         "rounds": rounds,
     }
     out.write_text(json.dumps(puzzle, ensure_ascii=False, separators=(",", ":")), "utf-8")

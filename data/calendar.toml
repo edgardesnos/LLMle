@@ -1,0 +1,49 @@
+# Which puzzle appears on which day. After a change, run: uv run make_schedule.py
+#
+# Add new everyday puzzles at the end of their list and give special days only future
+# dates. Then puzzles that are already out never move.
+
+start = 2026-12-24
+
+# Special days. `en` and `fr` name the puzzle. Leave a language out if it doesn't
+# celebrate the day, and use "" for a puzzle that still has to be made: until then an
+# everyday puzzle takes the date. Easter and similar days move, so look up each year.
+# Dates for 2027 come from https://www.calendardate.com/year2027_holidays.php and
+# https://www.blogdumoderateur.com/calendrier-marketing/2027/
+special = [
+  { date = 2026-12-24, day = "Christmas Eve", en = "christmas-eve", fr = "reveillon" },
+  { date = 2026-12-25, day = "Christmas", en = "christmas", fr = "noel" },
+  { date = 2026-12-31, day = "New Year's Eve", en = "new-years-eve", fr = "nouvel-an" },
+  { date = 2027-01-01, day = "New Year", en = "new-year", fr = "bonnes-resolutions" },
+  { date = 2027-01-06, day = "Épiphanie", fr = "galette-des-rois" },
+  { date = 2027-01-19, day = "Popcorn Day", en = "popcorn-day", fr = "soiree-cinema" },
+  { date = 2027-02-02, day = "Groundhog Day", en = "groundhog-day" },
+  { date = 2027-02-02, day = "Chandeleur", fr = "chandeleur" },
+  { date = 2027-02-09, day = "Pancake Day", en = "pancake-day" },
+  { date = 2027-02-09, day = "Mardi gras", fr = "mardi-gras" },
+  { date = 2027-02-14, day = "Valentine's Day", en = "valentines-day", fr = "saint-valentin" },
+  { date = 2027-03-07, day = "Fête des grands-mères", fr = "" },
+  { date = 2027-03-14, day = "Pi Day", en = "" },
+  { date = 2027-03-17, day = "St Patrick's Day", en = "" },
+  { date = 2027-03-28, day = "Easter", en = "", fr = "" },
+  { date = 2027-04-01, day = "April Fools' Day", en = "", fr = "" },
+  { date = 2027-05-01, day = "Fête du Travail", fr = "" },
+  { date = 2027-05-09, day = "Mother's Day", en = "" },
+  { date = 2027-05-30, day = "Fête des Mères", fr = "" },
+  { date = 2027-06-20, day = "Father's Day", en = "", fr = "" },
+  { date = 2027-06-21, day = "Fête de la musique", fr = "" },
+  { date = 2027-07-04, day = "Independence Day", en = "" },
+  { date = 2027-07-14, day = "Fête nationale", fr = "" },
+  { date = 2027-10-31, day = "Halloween", en = "", fr = "" },
+  { date = 2027-11-25, day = "Thanksgiving", en = "" },
+  { date = 2027-12-24, day = "Christmas Eve", en = "", fr = "" },
+  { date = 2027-12-25, day = "Christmas", en = "", fr = "" },
+  { date = 2027-12-31, day = "New Year's Eve", en = "", fr = "" },
+]
+
+# Every other day takes the next one from here.
+[everyday]
+en = [
+]
+fr = [
+]

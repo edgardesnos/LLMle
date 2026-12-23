@@ -24,7 +24,7 @@ from game import (
     points_for,
     tier_for,
 )
-from languages import NOT_ENDINGS, is_word, normalise, words
+from languages import is_filler, is_word, words
 
 try:
     import msvcrt
@@ -88,7 +88,7 @@ def ask(answers: list[Answer], jackpot: int, seconds: float, language: str = "en
             time.sleep(0.02)
         elif key == "\r":
             guess = match(typed, answers, jackpot, language)
-            filler = guess.index is None and normalise(typed, language) in NOT_ENDINGS[language]
+            filler = guess.index is None and is_filler(typed, language)
             if guess.understood and not filler:
                 print()
                 return guess
@@ -126,7 +126,9 @@ def show_result(
         print(f"{DIM}Read as \"{answers[guess.index].word}\".{RESET}")
     colour = GREEN if points >= 55 else YELLOW if points else RED
     print(f"\n{tier.square} {colour}{BOLD}{tier.name}!  {points} point{'' if points == 1 else 's'}{RESET}")
-    if guess.index is None and guess.typed and is_word(guess.typed, language):
+    if guess.index is None and is_filler(guess.typed, language):
+        print(f"{DIM}Small words like \"{guess.typed}\" don't count.{RESET}")
+    elif guess.index is None and guess.typed and is_word(guess.typed, language):
         print(f"{DIM}The AI didn't think of \"{guess.typed}\".{RESET}")
 
     print()
