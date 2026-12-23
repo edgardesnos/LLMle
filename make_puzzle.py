@@ -19,7 +19,7 @@ import tomllib
 from pathlib import Path
 
 from game import Answer, add_inflections, match, merge_forms, points_for
-from languages import OFFENSIVE, fillers, is_filler, is_word, normalise
+from languages import fillers, is_filler, is_word, normalise
 
 ROOT = Path(__file__).parent
 PUZZLES = ROOT / "web" / "puzzles"
@@ -76,8 +76,6 @@ def clean(words: list[tuple[str, float]], language: str = "en") -> list[Answer]:
     for word, prob in words:
         form = normalise(word, language)
         if is_filler(word, language) or len(form) < 2 or form.endswith("'s"):
-            continue
-        if form in OFFENSIVE[language]:
             continue
         # Rare unknown strings are cut-off words such as "frien". Common ones are
         # real words missing from the dictionary, such as British spellings.

@@ -56,26 +56,6 @@ def fillers(language: str) -> list[str]:
     """Small words the browser refuses. It doesn't get the ones that may be a noun."""
     return sorted(NOT_ENDINGS[language] - {normalise(noun) for noun in ACCENTED_NOUNS})
 
-# Slurs and words for sexual violence. Models do come up with them, but the game must
-# never show them or pay points for them. Written the way normalise() leaves them.
-OFFENSIVE = {
-    "en": set(
-        """nigger niggers nigga niggas negro negros negroes coon coons gook gooks spic spics
-        kike kikes paki pakis jap japs chinaman wetback wetbacks gyp gyps
-        fag fags faggot faggots dyke dykes homo homos tranny trannies shemale shemales
-        retard retards cripple cripples midget midgets cunt cunts whore whores slut sluts
-        rape rapes rapist rapists pedo pedos pedophile pedophiles paedophile
-        paedophiles""".split()
-    ),
-    "fr": set(
-        """negre negres negresse negresses negro negros bougnoule bougnoules bicot bicots
-        youpin youpins boche boches chinetoque chinetoques niakoue niakoues bamboula
-        bamboulas pede pedes gouine gouines tarlouze tarlouzes encule encules pute putes
-        putain putains salope salopes viol viols violeur violeurs violeuse violeuses
-        pedophile pedophiles""".split()
-    ),
-}
-
 
 def strip_accents(text: str) -> str:
     text = unicodedata.normalize("NFKD", text.replace("œ", "oe").replace("æ", "ae"))

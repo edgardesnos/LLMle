@@ -36,6 +36,8 @@ function save() {
 
 // ---- State ----------------------------------------------------------------
 
+const SECONDS = 15; // for each sentence
+
 let schedule;
 let openedOn; // the day this page was loaded
 let language;
@@ -51,7 +53,6 @@ let retry = start; // what "Try again" does
 const key = (n = number) => `${language}/${schedule[language][n - 1].name}`;
 const results = (n) => saved.results[key(n)] ?? [];
 const sum = (list) => list.reduce((total, { points }) => total + points, 0);
-const seconds = () => (saved.seconds === 30 ? 30 : 15);
 
 // ---- Small helpers --------------------------------------------------------
 
@@ -202,11 +203,6 @@ function showStart() {
     ...text.rules.map((rule) => element("p", rule)),
     element("p", text.made, "made"),
   );
-  for (const input of $("timer").querySelectorAll("input")) {
-    input.checked = Number(input.value) === seconds();
-    input.nextElementSibling.textContent = text.seconds(input.value);
-  }
-  $("timer").hidden = done >= total;
   $("play").textContent =
     done >= total ? text.seeResult : done ? text.resume(done + 1) : text.play;
 
@@ -236,7 +232,7 @@ function playNext() {
   $("announce").textContent = "";
   show("round");
   $("word").focus({ preventScroll: true });
-  deadline = performance.now() + seconds() * 1000;
+  deadline = performance.now() + SECONDS * 1000;
   tick();
 }
 
@@ -251,7 +247,7 @@ function tick() {
     left > 5 || calm ? whole : left.toFixed(1).replace(".", text.decimal);
   $("clock").setAttribute("aria-label", text.timeLeft(whole));
   const root = document.documentElement;
-  root.style.setProperty("--left", (calm ? whole : left) / seconds());
+  root.style.setProperty("--left", (calm ? whole : left) / SECONDS);
   root.toggleAttribute("data-hurry", whole <= 5);
   if (whole > 5) warned = false;
   else if (!warned) {
@@ -473,10 +469,6 @@ $("word").addEventListener("input", (event) => {
   $("note").textContent = "";
 });
 $("word").addEventListener("compositionend", tidyWord);
-$("timer").addEventListener("change", (event) => {
-  saved.seconds = Number(event.target.value);
-  save();
-});
 $("languages").addEventListener("click", (event) => {
   const code = event.target.dataset.language;
   if (!code || code === language) return;

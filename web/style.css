@@ -406,66 +406,8 @@ main > section {
   text-wrap: balance;
 }
 
-#timer {
-  border: 0;
-  padding: 0;
-  margin: 1.75rem 0 1.6rem;
-}
-
-#timer legend {
-  font-size: 0.92rem;
-  font-weight: 600;
-  color: var(--muted);
-  margin-bottom: 0.5rem;
-}
-
-.timer-choices {
-  display: inline-flex;
-  border-bottom: 1.5px solid var(--rule);
-  gap: 0.25rem;
-}
-
-#timer label {
-  position: relative;
-  cursor: pointer;
-}
-
-#timer input {
-  position: absolute;
-  opacity: 0;
-  inset: 0;
-  margin: 0;
-  cursor: pointer;
-}
-
-#timer span {
-  display: inline-block;
-  padding: 0.5rem 0.95rem 0.55rem;
-  font-size: 0.96rem;
-  font-weight: 500;
-  color: var(--muted);
-  border-bottom: 2.5px solid transparent;
-  margin-bottom: -1.5px;
-  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
-}
-
-#timer label:hover span {
-  color: var(--ink);
-}
-
-#timer :checked + span {
-  color: var(--ink);
-  font-weight: 700;
-  background: var(--surface);
-  border-bottom-color: var(--ink);
-}
-
-#timer :focus-visible + span {
-  outline: 3px solid var(--ink);
-  outline-offset: 2px;
-}
-
 #play {
+  margin-top: 1.75rem;
   font-size: 1.12rem;
   min-height: 3rem;
 }
