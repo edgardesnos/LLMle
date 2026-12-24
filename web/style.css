@@ -2121,7 +2121,8 @@ html[data-hurry] #clock {
   #start .lead > :nth-child(2) { animation-delay: 0.05s; }
   #start .lead > :nth-child(3) { animation-delay: 0.12s; }
   #start .lead > :nth-child(4) { animation-delay: 0.18s; }
-  #start .actions { animation-delay: 0.24s; }
+  #start .lead > :nth-child(5) { animation-delay: 0.24s; }
+  #start .actions { animation-delay: 0.3s; }
 
   #points.pop {
     animation: score-pop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
