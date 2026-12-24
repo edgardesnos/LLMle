@@ -72,9 +72,13 @@
             <details id="ai">
               <summary data-text="ai"></summary>
               <p data-text="aiDraws"></p>
+              <div id="modes" class="tabs" role="group">
+                <button type="button" data-mode="usual" data-text="usual"></button>
+                <button type="button" data-mode="raw" data-text="raw"></button>
+              </div>
+              <p id="mode-note" class="small"></p>
               <p class="example"></p>
               <div id="squares" aria-hidden="true"></div>
-              <p id="square" class="small" aria-hidden="true" data-text="square"></p>
               <ul id="shares" role="list"></ul>
               <div class="draw">
                 <button type="button" id="draw" data-text="draw"></button>
@@ -82,9 +86,18 @@
               </div>
               <p id="simplified"><b data-text="aiSimplified"></b></p>
               <ul id="behind" role="list">
-                <li><b id="pieces" aria-hidden="true"></b><span data-text="aiPieces"></span></li>
-                <li><b id="numbers"></b> <span data-text="aiNumbers"></span></li>
-                <li><b aria-hidden="true">?</b><span data-text="aiUnknown"></span></li>
+                <li><b id="tokens" class="tokens" aria-hidden="true"></b><span data-text="aiTokens"></span></li>
+                <li>
+                  <svg viewBox="0 0 116 60" aria-hidden="true">
+                    <path d="M6 30L40 14L74 6L110 6M40 14L74 22L110 22M6 30L40 46L74 54L110 54M40 46L74 38" />
+                    <path class="kept" d="M6 30L40 46L74 38L110 38" />
+                    <path class="ends" d="M40 14h0M74 6h0M110 6h0M74 22h0M110 22h0M74 54h0M110 54h0" />
+                    <path class="kept ends" d="M6 30h0M40 46h0M74 38h0M110 38h0" />
+                  </svg>
+                  <span data-text="aiAhead"></span>
+                </li>
+                <li><b id="at-once" class="tokens" aria-hidden="true"></b><span data-text="aiAtOnce"></span></li>
+                <li><b>100+</b> <span data-text="aiMethods"></span></li>
               </ul>
               <p class="small" data-text="aiRaw"></p>
             </details>
@@ -234,7 +247,7 @@
             <textarea id="share-text" readonly rows="4" hidden></textarea>
           </div>
           <div class="told">
-            <div id="versions" role="group">
+            <div id="versions" class="tabs" role="group">
               <button type="button" data-version="yours" data-text="yourStory"></button>
               <button type="button" data-version="machines" data-text="machineStory"></button>
             </div>

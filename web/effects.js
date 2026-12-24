@@ -204,6 +204,12 @@ function stopDraw() {
   document.querySelector("#squares .hop")?.classList.remove("hop");
 }
 
+/** Another example, or other settings: the word that was drawn no longer counts. */
+document.addEventListener("undraw", () => {
+  settle = () => {};
+  stopDraw();
+});
+
 /** Hop over the squares, slower and slower, before showing the word that was drawn. */
 document.addEventListener("draw", ({ detail: { word } }) => {
   settle = () => {}; // the last word is no longer the one
@@ -215,7 +221,6 @@ document.addEventListener("draw", ({ detail: { word } }) => {
   settle = () => (gap.textContent = word);
   let wait = 45;
   const hop = () => {
-    if (!squares[0].isConnected) return stopDraw(); // the page was drawn again
     document.querySelector("#squares .hop")?.classList.remove("hop");
     if (wait > 210) return stopDraw();
     const square = squares[Math.floor(Math.random() * squares.length)];

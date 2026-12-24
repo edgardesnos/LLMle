@@ -597,7 +597,6 @@ main > section {
 #start [data-place="2"] { --square: var(--tier-good-bar); }
 #start [data-place="3"] { --square: var(--tier-longshot-bar); }
 
-
 #squares.done i:not(.won) {
   opacity: 0.25;
 }
@@ -621,8 +620,8 @@ main > section {
   background: var(--ink);
 }
 
-#start #square {
-  margin-top: 0.35rem;
+#modes {
+  margin-top: 0.4rem;
 }
 
 #shares {
@@ -705,12 +704,30 @@ main > section {
   white-space: nowrap;
 }
 
-#pieces {
+#behind svg {
+  width: 7.2rem;
+  fill: none;
+  stroke: #bdb6a8;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+#behind .kept {
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+#behind .ends {
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+
+.tokens {
   display: flex;
   gap: 3px;
 }
 
-#pieces span {
+.tokens span {
   padding: 0.1em 0.3em;
   background: var(--paper);
   border: 1px solid var(--rule);
@@ -1633,13 +1650,13 @@ html[data-hurry] #clock {
   margin-top: 1rem;
 }
 
-#versions {
+.tabs {
   display: flex;
   gap: 1.4rem;
   border-bottom: 1px solid var(--rule);
 }
 
-#versions button {
+.tabs button {
   padding: 0.65rem 0;
   font-size: 0.96rem;
   font-weight: 650;
@@ -1647,7 +1664,7 @@ html[data-hurry] #clock {
   text-decoration: none;
 }
 
-#versions [aria-pressed="true"] {
+.tabs [aria-pressed="true"] {
   color: var(--ink);
   box-shadow: 0 2px 0 var(--ink);
 }
@@ -2122,7 +2139,7 @@ html[data-hurry] #clock {
   }
 
   #squares i {
-    transition: opacity 0.25s ease;
+    transition: opacity 0.25s ease, background-color 0.45s ease;
   }
 
   .drawing #squares i {

@@ -26,11 +26,11 @@ export const TEXT = {
     jackpotRule: "in every sentence, one unlikely word is secretly worth 150.",
     genders: "",
     ai: "How an AI picks its words",
-    aiDraws: "A large language model (LLM) picks its words by chance, one at a time:",
-    // The same model's words: how many of the 100 squares each gets, and its chance in percent.
-    // Words under 1% share the last squares, picked at even steps down the list.
+    aiDraws: "A large language model (LLM) gives every possible word a chance. Then a method picks one.",
+    // The same model's words: squares out of 100, and chance in percent. Words under 1%
+    // share the last squares, picked at even steps down the list.
     // prettier-ignore
-    squares: [
+    rawSquares: [
       ["couch", 15, 15.09], ["sofa", 15, 14.57], ["bed", 9, 8.87], ["windowsill", 4, 3.95], ["table", 4, 3.88],
       ["keyboard", 3, 2.93], ["floor", 3, 2.72], ["chair", 3, 2.64], ["pillow", 2, 2.35], ["radiator", 2, 2.24],
       ["roof", 2, 1.58], ["stove", 1, 1.23], ["job", 1, 1.10], ["grass", 1, 1.08], ["rug", 1, 1.00],
@@ -42,15 +42,28 @@ export const TEXT = {
       ["coach", 1, 0.05], ["stump", 1, 0.04], ["stomach", 1, 0.03], ["engine", 1, 0.03], ["battery", 1, 0.02],
       ["iPad", 1, 0.02], ["sidelines", 1, 0.01], ["luggage", 1, 0.01], ["sunbath", 1, 0.00],
     ],
-    square: "1 square = 1 chance in 100",
-    others: "hundreds of others",
+    // The same after Llama's default settings (temperature 0.6, top-p 0.9), worked out on whole
+    // words, though really they apply to tokens.
+    // prettier-ignore
+    usualSquares: [
+      ["couch", 36, 35.85], ["sofa", 34, 33.83], ["bed", 15, 14.78], ["windowsill", 4, 3.85], ["table", 4, 3.73],
+      ["keyboard", 2, 2.33], ["floor", 2, 2.06], ["chair", 2, 1.96], ["pillow", 1, 1.62],
+    ],
+    usual: "Usual settings",
+    usualNote: "Llama’s default settings keep only 9 words here.",
+    raw: "This game",
+    rawNote: "This game uses the raw chances of over 1,000 words.",
+    usualOthers: "6 others",
+    rawOthers: "1,000+ others",
     draw: "Let the AI pick",
-    aiSimplified: "This is nowhere near the full picture.",
-    pieces: ["windows", "ill"],
-    aiPieces: "It picks pieces of words, not whole words.",
-    aiNumbers: "numbers are used for every piece.",
-    aiUnknown: "Even researchers only partly understand it.",
-    aiRaw: "The AIs in this game aren’t chatbots. They just carry on the text, without being told the theme.",
+    aiSimplified: "This is a game, and a gross oversimplification.",
+    tokens: ["marsh", "mallow"], // how Llama 3.1 really splits it
+    aiTokens: "AIs pick tokens, often just pieces of words.",
+    aiAhead: "Some methods look several tokens ahead (beam search).",
+    atOnce: ["on", "the", "bed"],
+    aiAtOnce: "Others pick several tokens at once.",
+    aiMethods: "other methods, often combined.",
+    aiRaw: "The AIs in this game aren’t told the theme.",
     play: "Play",
     resume: (n) => `Continue at sentence ${n}`,
     seeResult: "See your result",
@@ -147,9 +160,9 @@ export const TEXT = {
     jackpotRule: "dans chaque phrase, un mot peu probable vaut 150 points en secret.",
     genders: "Après «\u00a0un/une\u00a0», masculin et féminin comptent tous les deux.",
     ai: "Comment une IA choisit ses mots",
-    aiDraws: "Un grand modèle de langage (LLM) tire ses mots au sort, un par un\u00a0:",
+    aiDraws: "Un grand modèle de langage (LLM) donne une probabilité à chaque mot. Puis une méthode en choisit un.",
     // prettier-ignore
-    squares: [
+    rawSquares: [
       ["canapé", 20, 20.41], ["toit", 8, 8.42], ["tapis", 8, 7.89], ["lit", 8, 7.51], ["divan", 4, 4.28],
       ["dos", 4, 4.09], ["fauteuil", 3, 2.81], ["sofa", 3, 2.69], ["plancher", 3, 2.52], ["balcon", 2, 2.38],
       ["sol", 2, 1.98], ["banc", 2, 1.75], ["pont", 1, 1.09], ["bureau", 1, 1.08], ["coussin", 1, 1.03],
@@ -160,15 +173,26 @@ export const TEXT = {
       ["talus", 1, 0.06], ["bâtiment", 1, 0.05], ["couvercle", 1, 0.04], ["derrière", 1, 0.03], ["secrétaire", 1, 0.02],
       ["bitume", 1, 0.02], ["canton", 1, 0.01], ["terre-plein", 1, 0.01], ["pliant", 1, 0.00], ["blouson", 1, 0.00],
     ],
-    square: "1 case = 1 chance sur 100",
-    others: "des centaines d’autres",
+    // prettier-ignore
+    usualSquares: [
+      ["canapé", 55, 54.46], ["toit", 12, 12.45], ["tapis", 11, 11.16], ["lit", 10, 10.30], ["divan", 4, 4.03],
+      ["dos", 4, 3.74], ["fauteuil", 2, 2.00], ["sofa", 2, 1.86],
+    ],
+    usual: "Réglages courants",
+    usualNote: "Les réglages par défaut de Llama ne gardent ici que 8 mots.",
+    raw: "Ce jeu",
+    rawNote: "Ce jeu utilise les probabilités brutes de plus de 1\u202f000 mots.",
+    usualOthers: "5 autres",
+    rawOthers: "1\u202f000+ autres",
     draw: "Laisser l’IA choisir",
-    aiSimplified: "C’est extrêmement simplifié.",
-    pieces: ["can", "ap", "é"],
-    aiPieces: "L’IA choisit des morceaux de mots, pas des mots entiers.",
-    aiNumbers: "Autant de nombres servent à choisir chaque morceau.",
-    aiUnknown: "Même les chercheurs n’en comprennent qu’une partie.",
-    aiRaw: "Les IA du jeu ne sont pas des chatbots. Elles continuent simplement le texte, sans connaître le thème.",
+    aiSimplified: "C’est un jeu, et c’est extrêmement simplifié.",
+    tokens: ["cro", "issant"],
+    aiTokens: "Les IA choisissent des tokens, souvent des bouts de mots.",
+    aiAhead: "Certaines méthodes regardent plusieurs tokens à l’avance (beam search).",
+    atOnce: ["sur", "le", "lit"],
+    aiAtOnce: "D’autres en choisissent plusieurs à la fois.",
+    aiMethods: "autres méthodes, souvent combinées.",
+    aiRaw: "Les IA du jeu ne connaissent pas le thème.",
     play: "Jouer",
     resume: (n) => `Reprendre à la phrase ${n}`,
     seeResult: "Voir ton résultat",
