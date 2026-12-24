@@ -602,7 +602,6 @@ main > section {
 #start [data-place="2"] { --square: var(--tier-good-bar); }
 #start [data-place="3"] { --square: var(--tier-longshot-bar); }
 
-
 #squares.done i:not(.won) {
   opacity: 0.25;
 }
@@ -626,8 +625,8 @@ main > section {
   background: var(--ink);
 }
 
-#start #square {
-  margin-top: 0.35rem;
+#modes {
+  margin-top: 0.4rem;
 }
 
 #shares {
@@ -686,41 +685,26 @@ main > section {
   font-size: 1.05rem;
 }
 
-#behind {
-  margin-top: 0.4rem;
-  padding: 0;
-  list-style: none;
+#start #really {
+  margin-top: 0.3rem;
 }
 
-#behind li {
-  display: grid;
-  grid-template-columns: 8.4rem minmax(0, 1fr);
-  align-items: center;
-  column-gap: 0.8rem;
-  padding: 0.5rem 0;
-  border-top: 1px solid var(--rule-soft);
-  font-size: 0.92rem;
-  line-height: 1.4;
-}
-
-#behind b {
-  font-family: var(--serif);
-  font-size: 1rem;
-  line-height: 1.2;
+.tokens {
   white-space: nowrap;
 }
 
-#pieces {
-  display: flex;
-  gap: 3px;
-}
-
-#pieces span {
-  padding: 0.1em 0.3em;
+.tokens span {
+  padding: 0 0.25em;
   background: var(--paper);
   border: 1px solid var(--rule);
-  border-bottom: 2.5px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
   border-radius: 2px;
+  font-family: var(--serif);
+  font-weight: 600;
+}
+
+.tokens i + span {
+  margin-left: 2px;
 }
 
 .answers h2 {
@@ -1638,13 +1622,13 @@ html[data-hurry] #clock {
   margin-top: 1rem;
 }
 
-#versions {
+.tabs {
   display: flex;
   gap: 1.4rem;
   border-bottom: 1px solid var(--rule);
 }
 
-#versions button {
+.tabs button {
   padding: 0.65rem 0;
   font-size: 0.96rem;
   font-weight: 650;
@@ -1652,7 +1636,7 @@ html[data-hurry] #clock {
   text-decoration: none;
 }
 
-#versions [aria-pressed="true"] {
+.tabs [aria-pressed="true"] {
   color: var(--ink);
   box-shadow: 0 2px 0 var(--ink);
 }
@@ -2127,7 +2111,7 @@ html[data-hurry] #clock {
   }
 
   #squares i {
-    transition: opacity 0.25s ease;
+    transition: opacity 0.25s ease, background-color 0.45s ease;
   }
 
   .drawing #squares i {

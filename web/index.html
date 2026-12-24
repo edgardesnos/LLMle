@@ -73,21 +73,20 @@
             <details id="ai">
               <summary data-text="ai"></summary>
               <p data-text="aiDraws"></p>
+              <div id="modes" class="tabs" role="group">
+                <button type="button" data-mode="usual" data-text="usual"></button>
+                <button type="button" data-mode="raw" data-text="raw"></button>
+              </div>
+              <p id="mode-note" class="small"></p>
               <p class="example"></p>
               <div id="squares" aria-hidden="true"></div>
-              <p id="square" class="small" aria-hidden="true" data-text="square"></p>
               <ul id="shares" role="list"></ul>
               <div class="draw">
                 <button type="button" id="draw" data-text="draw"></button>
                 <p id="drawn"></p>
               </div>
               <p id="simplified"><b data-text="aiSimplified"></b></p>
-              <ul id="behind" role="list">
-                <li><b id="pieces" aria-hidden="true"></b><span data-text="aiPieces"></span></li>
-                <li><b id="numbers"></b> <span data-text="aiNumbers"></span></li>
-                <li><b aria-hidden="true">?</b><span data-text="aiUnknown"></span></li>
-              </ul>
-              <p class="small" data-text="aiRaw"></p>
+              <p id="really"></p>
             </details>
           </div>
         </section>
@@ -235,7 +234,7 @@
             <textarea id="share-text" readonly rows="4" hidden></textarea>
           </div>
           <div class="told">
-            <div id="versions" role="group">
+            <div id="versions" class="tabs" role="group">
               <button type="button" data-version="yours" data-text="yourStory"></button>
               <button type="button" data-version="machines" data-text="machineStory"></button>
             </div>

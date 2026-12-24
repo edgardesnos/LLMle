@@ -279,45 +279,56 @@ function bar(word, rank, points, tier) {
   return row;
 }
 
+let mode = "usual"; // or "raw": how the example's words are picked
+
 /** What the AI could say in the example: a square for each chance in 100. */
 function drawSquares() {
-  const squares = text.squares.flatMap(([word, count, chance], i) =>
-    Array.from({ length: count }, () => {
-      const square = element("i");
-      square.dataset.word = word;
-      square.dataset.chance = chance;
-      if (i < 3) square.dataset.place = i + 1; // these have their own colour
-      return square;
-    }),
-  );
-  $("squares").replaceChildren(...squares);
+  document.dispatchEvent(new CustomEvent("undraw")); // see effects.js
+  const words = text[`${mode}Squares`];
+  if (!$("squares").children.length) {
+    $("squares").replaceChildren(...Array.from({ length: 100 }, () => element("i")));
+  }
+  const squares = $("squares").children; // kept, so that their colours can fade
+  let next = 0;
+  words.forEach(([word, count, chance], i) => {
+    for (const end = next + count; next < end; next++) {
+      const { dataset } = squares[next];
+      Object.assign(dataset, { word, count, chance });
+      if (i < 3) dataset.place = i + 1; // these have their own colour
+      else delete dataset.place;
+    }
+  });
   $("squares").classList.remove("done");
   $("drawn").textContent = "";
+  $("announce").textContent = "";
+  $("ai").querySelector(".gap").replaceChildren(element("span", text.missing, "unseen"));
 
-  const shown = text.squares.slice(0, 3);
-  const rest = squares.length - shown.reduce((total, [, count]) => total + count, 0);
+  const shown = words.slice(0, 3);
+  const rest = 100 - shown.reduce((total, [, count]) => total + count, 0);
   $("shares").replaceChildren(
-    ...[...shown, [text.others, rest]].map(([word, count], i) => {
+    ...[...shown, [text[`${mode}Others`], rest]].map(([word, count], i) => {
       const row = element("li", [element("i"), element("b", word), ` ${text.percent(count)}`]);
       if (shown[i]) row.firstChild.dataset.place = i + 1;
       return row;
     }),
   );
-  $("pieces").replaceChildren(...text.pieces.map((piece) => element("span", piece)));
-  $("numbers").textContent = (8e9).toLocaleString(text.locale); // Llama 3.1 8B
+  $("mode-note").textContent = text[`${mode}Note`];
+  for (const button of $("modes").children) {
+    button.setAttribute("aria-pressed", button.dataset.mode === mode);
+  }
 }
 
 /** Land on any of the 100 squares, so likely words come up more often. */
 function drawWord() {
   const squares = [...$("squares").children];
-  const { word, chance } = squares[Math.floor(Math.random() * squares.length)].dataset;
+  const { word, count, chance } = squares[Math.floor(Math.random() * squares.length)].dataset;
   for (const square of squares) square.classList.toggle("won", square.dataset.word === word);
   $("squares").classList.add("done");
   $("ai").querySelector(".gap").textContent = word;
-  const rounded = chance >= 0.95 ? text.percent(Math.round(chance)) : percent(chance / 100);
-  $("drawn").textContent = rounded;
+  const shown = chance >= 0.95 ? text.percent(count) : percent(chance / 100);
+  $("drawn").textContent = shown;
   document.dispatchEvent(new CustomEvent("draw", { detail: { word } })); // see effects.js
-  return `${word}, ${rounded}`;
+  return `${word}, ${shown}`;
 }
 
 /** Newcomers see an example before the Play button. Later it folds away below it. */
@@ -332,7 +343,13 @@ function drawHow() {
     ...words.map(([word, rank, points]) => bar(word, rank, points, tierFor(points))),
     bar(...jackpot, JACKPOT_POINTS, "jackpot"),
   );
+  mode = "usual";
   drawSquares();
+  $("modes").setAttribute("aria-label", text.ai);
+  const [first, ...others] = text.tokens.map((token) => element("span", token));
+  const split = others.flatMap((token) => [element("i", " + ", "unseen"), token]); // read aloud
+  const tokens = element("span", [first, ...split], "tokens");
+  $("really").replaceChildren(...text.aiReally(tokens));
   $("how").open = isNew;
   $("ai").open = false;
   $("start").toggleAttribute("data-new", isNew);
@@ -782,8 +799,16 @@ $("versions").addEventListener("click", (event) => {
   drawStory();
   $("story").classList.add("swapped"); // its sentences appear one by one
 });
+$("modes").addEventListener("click", ({ target }) => {
+  if (!target.dataset.mode || target.dataset.mode === mode) return;
+  mode = target.dataset.mode;
+  drawSquares();
+});
 $("draw").addEventListener("click", () => {
-  $("announce").textContent = drawWord(); // for screen readers
+  // For screen readers. Emptied first, or the same word twice would only be read once.
+  $("announce").textContent = "";
+  const drawn = drawWord();
+  requestAnimationFrame(() => ($("announce").textContent = drawn));
 });
 // The first word comes by itself, to show what the button does.
 $("ai").addEventListener("toggle", () => {
