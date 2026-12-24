@@ -1,17 +1,17 @@
-// Which puzzle belongs to which day.
+// Which puzzle belongs to which day. Days follow UTC, so that everyone in the world
+// gets the new puzzle at the same moment.
 
 const DAY = 24 * 60 * 60 * 1000;
 
 /** A number for each date, so that following days differ by one. */
-export const calendarDay = (now = new Date()) =>
-  Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / DAY;
+export const calendarDay = (now = new Date()) => Math.floor(now / DAY);
 
 const startDay = (start) => {
   const [year, month, day] = start.split("-").map(Number);
   return Date.UTC(year, month - 1, day) / DAY;
 };
 
-/** Days since `start` ("2026-12-20"), counting from 1, in the player's own time zone. */
+/** Days since `start` ("2026-12-20"), counting from 1. */
 export function dayNumber(start, now = new Date()) {
   return calendarDay(now) - startDay(start) + 1;
 }
@@ -26,7 +26,7 @@ export function dateText(start, n, locale, { weekday, year = true, now = new Dat
     weekday: weekday ? "long" : undefined,
     day: "numeric",
     month: "long",
-    year: !year || date.getUTCFullYear() === now.getFullYear() ? undefined : "numeric",
+    year: !year || date.getUTCFullYear() === now.getUTCFullYear() ? undefined : "numeric",
   });
   // French says "1er janvier", which browsers don't write.
   const fixed = locale === "fr" ? written.replace(/\b1(?=\s)/, "1er") : written;
@@ -36,17 +36,23 @@ export function dateText(start, n, locale, { weekday, year = true, now = new Dat
 /** The month of puzzle `n`, to group past puzzles. */
 export function monthText(start, n, locale, now = new Date()) {
   const date = dateOf(start, n);
-  const year = date.getUTCFullYear() === now.getFullYear() ? undefined : "numeric";
+  const year = date.getUTCFullYear() === now.getUTCFullYear() ? undefined : "numeric";
   const written = date.toLocaleDateString(locale, { timeZone: "UTC", month: "long", year });
   return written[0].toUpperCase() + written.slice(1);
 }
 
-/** Time left until midnight, such as "5:42:10". */
+/** Time left until midnight in UTC, such as "5:42:10". */
 export function untilTomorrow(now = new Date()) {
-  const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
-  const seconds = Math.ceil((midnight - now) / 1000);
+  const seconds = Math.ceil((DAY - (now % DAY)) / 1000);
   const two = (n) => `${n}`.padStart(2, "0");
   return `${Math.floor(seconds / 3600)}:${two(Math.floor(seconds / 60) % 60)}:${two(seconds % 60)}`;
+}
+
+/** What the player's clock shows at the next midnight in UTC, or "" if that is midnight too. */
+export function midnightHere(locale, now = new Date()) {
+  const next = new Date((calendarDay(now) + 1) * DAY);
+  if (next.getHours() === 0 && next.getMinutes() === 0) return "";
+  return next.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" });
 }
 
 /** The streak after playing the puzzle of `day` on that day: { last, days }. */

@@ -1,6 +1,7 @@
 """The browser has its own copy of the rules. Check that it gives the same results."""
 
 import json
+import os
 import random
 import shutil
 import subprocess
@@ -69,7 +70,7 @@ def test_schedule():
     script = """
     import { readFileSync } from "node:fs";
     import { dayNumber, todaysNumber } from "./web/schedule.js";
-    const on = (...date) => new Date(...date);
+    const on = (...date) => new Date(Date.UTC(...date));
     const plan = { start: "2026-12-20", en: ["a", "b", "c"], fr: ["d"] };
     console.log(JSON.stringify([
       dayNumber("2026-12-20", on(2026, 11, 20, 0, 1)),
@@ -93,13 +94,13 @@ def test_schedule():
 def test_dates():
     script = """
     import { dateText } from "./web/schedule.js";
-    const now = new Date(2026, 11, 31, 23, 59);
+    const now = new Date(Date.UTC(2026, 11, 31, 23, 59));
     const start = "2026-12-23";
     const day = (n, locale, options) => dateText(start, n, locale, { now, ...options });
     console.log(JSON.stringify([
       day(1, "en-GB"), day(9, "fr"), day(10, "en-GB"), day(10, "fr"), day(20, "fr"),
       day(1, "fr", { weekday: true }),
-      dateText(start, 10, "fr", { now: new Date(2027, 0, 1) }),
+      dateText(start, 10, "fr", { now: new Date(Date.UTC(2027, 0, 1)) }),
     ]));
     """
     if not shutil.which("node"):
@@ -114,12 +115,12 @@ def test_dates():
     ]  # fmt: skip
 
 
-def run_node(script):
+def run_node(script, **env):
     if not shutil.which("node"):
         pytest.skip("needs Node.js")
     found = subprocess.run(
         ["node", "--input-type=module", "-e", script],
-        capture_output=True, text=True, encoding="utf-8", cwd=ROOT, check=True,
+        capture_output=True, text=True, encoding="utf-8", cwd=ROOT, check=True, env=os.environ | env,
     )  # fmt: skip
     return json.loads(found.stdout)
 
@@ -151,7 +152,7 @@ def test_streak():
     const after = (...days) => days.reduce(extendStreak, undefined);
     console.log(JSON.stringify([
       after(10).days, after(10, 10).days, after(10, 11, 12).days, after(10, 11, 13).days,
-      after(10, 11, 10).days,  // flew west, so the date went back
+      after(10, 11, 10).days,  // the clock was put back
       streakDays(undefined, 12), streakDays(after(11, 12), 12), streakDays(after(11, 12), 13),
       streakDays(after(11, 12), 14),
     ]));
@@ -162,14 +163,38 @@ def test_streak():
 def test_countdown_and_months():
     script = """
     import { calendarDay, monthText, untilTomorrow } from "./web/schedule.js";
-    const now = new Date(2026, 11, 31, 18, 17, 50);
+    const now = new Date(Date.UTC(2026, 11, 31, 18, 17, 50));
     console.log(JSON.stringify([
-      untilTomorrow(now), untilTomorrow(new Date(2026, 11, 31, 23, 59, 59, 500)),
-      calendarDay(new Date(2027, 0, 1, 0, 1)) - calendarDay(now),
+      untilTomorrow(now), untilTomorrow(new Date(Date.UTC(2026, 11, 31, 23, 59, 59, 500))),
+      calendarDay(new Date(Date.UTC(2027, 0, 1, 0, 1))) - calendarDay(now),
       monthText("2026-12-23", 10, "fr", now), monthText("2026-12-23", 1, "en-GB", now),
     ]));
     """
     assert run_node(script) == ["5:42:10", "0:00:01", 1, "Janvier 2027", "December"]
+
+
+@pytest.mark.parametrize("zone", ["UTC", "Europe/Paris", "America/Los_Angeles", "Pacific/Auckland"])
+def test_the_new_puzzle_comes_at_the_same_moment_everywhere(zone):
+    script = """
+    import { dateText, dayNumber, midnightHere, monthText, untilTomorrow } from "./web/schedule.js";
+    const start = "2026-12-23";
+    const at = ["2026-12-31T23:59:59Z", "2027-01-01T00:00:00Z"].map((time) => new Date(time));
+    console.log(JSON.stringify([
+      new Date(at[0]).getTimezoneOffset(),
+      ...at.map((now) => [
+        dayNumber(start, now), untilTomorrow(now), dateText(start, 10, "en-GB", { now }),
+        monthText(start, 9, "en-GB", now), midnightHere("en-GB", now),
+      ]),
+    ]));
+    """
+    offset, *found = run_node(script, TZ=zone)
+    hours = {"UTC": 0, "Europe/Paris": 1, "America/Los_Angeles": -8, "Pacific/Auckland": 13}
+    assert offset == -60 * hours[zone]  # or this test proves nothing
+    here = {0: "", 1: "01:00", -8: "16:00", 13: "13:00"}[hours[zone]]
+    assert found == [
+        [9, "0:00:01", "1 January 2027", "December", here],
+        [10, "24:00:00", "1 January", "December 2026", here],
+    ]
 
 
 def test_sentences_with_a_choice_of_article():

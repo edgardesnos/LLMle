@@ -2,8 +2,8 @@ import {
   articleOf, isWord, match, normalise, score, titleFor, unpack, upTo, withoutArticle,
 } from "./rules.js"; // prettier-ignore
 import {
-  allDays, calendarDay, dateText, dayNumber, extendStreak, monthText, streakDays, todaysNumber,
-  untilTomorrow,
+  allDays, calendarDay, dateText, dayNumber, extendStreak, midnightHere, monthText, streakDays,
+  todaysNumber, untilTomorrow,
 } from "./schedule.js"; // prettier-ignore
 import { TEXT } from "./text.js";
 
@@ -288,7 +288,8 @@ function showStart() {
   drawSteps();
   $("date").textContent = dateText(schedule.start, number, text.locale, { weekday: true });
   $("theme").textContent = curly(puzzle.theme);
-  $("made").textContent = `${puzzle.intro ? text.readsIntro : text.readsSentence} ${text.made}`;
+  const reads = puzzle.intro ? text.readsIntro : text.readsSentence;
+  $("made").textContent = `${reads} ${text.made} ${text.daily(midnightHere(text.locale))}`;
   $("opponent").textContent =
     isToday(number) ? text.today(model()) : text.earlier(model());
   drawHow();
@@ -736,10 +737,7 @@ $("share").addEventListener("click", share);
 $("retry").addEventListener("click", () => retry());
 
 /** Today's date, for a schedule with a single puzzle. */
-function localDay() {
-  const now = new Date();
-  return [now.getFullYear(), now.getMonth() + 1, now.getDate()].join("-");
-}
+const todaysDate = () => new Date().toISOString().slice(0, 10);
 
 async function start() {
   try {
@@ -752,11 +750,11 @@ async function start() {
   if (isDemo) {
     // Every kind of result in one short puzzle, to check the design.
     const demo = [{ name: "../../demo", theme: "Demo" }];
-    schedule = { start: localDay(), en: demo, fr: demo };
+    schedule = { start: todaysDate(), en: demo, fr: demo };
   }
   if (trial) {
     // Only one puzzle, in one language, and it counts as today's.
-    schedule = { start: localDay(), [language]: [{ name: `trial-${trial}`, theme: "" }] };
+    schedule = { start: todaysDate(), [language]: [{ name: `trial-${trial}`, theme: "" }] };
     $("languages").hidden = true;
   }
   openedOn = dayNumber(schedule.start);
