@@ -26,7 +26,7 @@ export const TEXT = {
     jackpotRule: "in every sentence, one unlikely word is secretly worth 150.",
     genders: "",
     ai: "How an AI picks its words",
-    aiDraws: "A large language model (LLM) gives every possible word a chance. Then a method picks one.",
+    aiDraws: "A large language model (LLM) learns which words are likely to come next from huge amounts of text, mostly from the internet. Then a method picks one.",
     // The same model's words: squares out of 100, and chance in percent. Words under 1%
     // share the last squares, picked at even steps down the list.
     // prettier-ignore
@@ -155,7 +155,7 @@ export const TEXT = {
     jackpotRule: "dans chaque phrase, un mot peu probable vaut 150 points en secret.",
     genders: "Après «\u00a0un/une\u00a0», masculin et féminin comptent tous les deux.",
     ai: "Comment une IA choisit ses mots",
-    aiDraws: "Un grand modèle de langage (LLM) donne une probabilité à chaque mot. Puis une méthode en choisit un.",
+    aiDraws: "Un grand modèle de langage (LLM) apprend quels mots ont des chances de suivre grâce à d’énormes quantités de textes, surtout venus d’internet. Puis une méthode en choisit un.",
     // prettier-ignore
     rawSquares: [
       ["canapé", 20, 20.41], ["toit", 8, 8.42], ["tapis", 8, 7.89], ["lit", 8, 7.51], ["divan", 4, 4.28],
