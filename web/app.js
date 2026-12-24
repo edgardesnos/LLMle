@@ -547,7 +547,7 @@ function tickCountdown() {
 
 /** The title, number and marker for a total, or for a point on the way to it. */
 function drawTotal(points) {
-  const title = titleAt(points);
+  const title = titleAt(Math.round(points)); // changes together with the number
   if ($("title-now").textContent !== title) {
     $("title-now").textContent = title;
     $("title").toggleAttribute("data-long", title.length > 15);
