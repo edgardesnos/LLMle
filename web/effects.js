@@ -10,8 +10,15 @@ const ctx = canvas ? canvas.getContext("2d") : null;
 
 let burstFrame = 0;
 let countFrame = 0;
+let slides = []; // running animations of a list that gets longer
+
+function stopSlides() {
+  for (const slide of slides) slide.cancel();
+  slides = [];
+}
 
 function stopEffects() {
+  stopSlides();
   cancelAnimationFrame(burstFrame);
   cancelAnimationFrame(countFrame);
   burstFrame = 0;
@@ -178,23 +185,27 @@ document.addEventListener("lengthen", () => {
 /** Slide them down to their new places, while each new answer fades in once passed. */
 document.addEventListener("lengthened", () => {
   if (reducedMotion.matches) return;
+  // Nothing may be moving while the new places are measured.
+  stopSlides();
+  if (places.has("own")) document.querySelector("#words .yours").classList.add("moved");
   const now = measurePlaces();
   for (const [name, { node, top }] of now) {
     const before = places.get(name)?.top ?? top;
     if (Math.abs(before - top) < 1) continue;
-    if (name === "own") node.classList.add("moved");
-    node.animate(
+    const slide = node.animate(
       [
         { translate: `0 ${before - top}px`, zIndex: 1 },
         { translate: "0 0", zIndex: 1 },
       ],
       { duration: SLIDE, easing: "cubic-bezier(0.33, 1, 0.68, 1)" }, // 1 - (1 - t)³
     );
+    slides.push(slide);
   }
 
   const edge = now.has("button") ? "button" : "jackpot";
   const start = places.get(edge).top;
   const distance = now.get(edge).top - start;
+  if (distance <= 0) return; // a short last batch, where the button's space is enough
   const list = document.getElementById("words");
   const from = list.getBoundingClientRect().top;
   for (const row of [...list.children].slice(listed)) {
