@@ -21,11 +21,11 @@ text = "La soupe avait un goût de"
 jackpot = "goudron"
 
 [[sentence]]
-text = "Dans son assiette, le jury a trouvé {un/une}"
+text = "Un juge a trouvé dans son assiette {un/une}"
 jackpot = "punaise"
 
 [[sentence]]
-text = "Un juge s'est étouffé avec {un/une}"
+text = "Un autre juge s'est étouffé avec {un/une}"
 jackpot = "éponge"
 
 [[sentence]]

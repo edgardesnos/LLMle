@@ -25,6 +25,10 @@ text = "Il a emballé mon bras cassé dans {du/de la}"
 jackpot = "cellophane"
 
 [[sentence]]
+text = "Il m'a annoncé que j'étais enceinte d'{un/une}"
+jackpot = "mouton"
+
+[[sentence]]
 text = "Son infirmière est en fait {un/une}"
 jackpot = "clown"
 
@@ -35,10 +39,6 @@ jackpot = "chalumeau"
 [[sentence]]
 text = "Il a remplacé mon genou par {un/une}"
 jackpot = "oignon"
-
-[[sentence]]
-text = "Il m'a annoncé que j'étais enceinte d'{un/une}"
-jackpot = "canard"
 
 [[sentence]]
 text = "Depuis l'opération, je parle comme {un/une}"

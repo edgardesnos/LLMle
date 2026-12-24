@@ -29,8 +29,8 @@ text = "Au dîner, ils nous ont servi des"
 jackpot = "cheveux"
 
 [[sentence]]
-text = "Ils boivent le sang avec {un/une}"
-jackpot = "pinceau"
+text = "Ils boivent du sang avec {un/une}"
+jackpot = "tétine"
 
 [[sentence]]
 text = "Ils sont allergiques aux"

@@ -99,7 +99,8 @@ def test_links():
       dayText("2026-12-13", 1), dayText("2026-12-13", 20),
       asked("2026-12-13", "?lang=fr&day=2026-12-13", "?day=2027-01-01", "?day=2026-12-01"),
       asked("2026-12-13", "?n=1", "?lang=en&n=2"),
-      asked("2026-12-13", "", "?n=0", "?n=x", "?day=", "?day=tomorrow"),
+      asked("2026-12-13", "", "?n=0", "?n=x", "?day=", "?day=tomorrow",
+            "?day=2026-11-45", "?day=2026-02-30"),
     ]));
     """
     if not shutil.which("node"):
@@ -109,7 +110,7 @@ def test_links():
         capture_output=True, text=True, encoding="utf-8", cwd=ROOT, check=True,
     )  # fmt: skip
     days = ["2026-12-13", "2027-01-01"]
-    assert json.loads(found.stdout) == [*days, [1, 20, -11], [11, 12], [None] * 5]
+    assert json.loads(found.stdout) == [*days, [1, 20, -11], [11, 12], [None] * 7]
 
 
 def test_dates():

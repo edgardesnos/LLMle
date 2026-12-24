@@ -9,12 +9,12 @@ text = "Il a commencé par démolir {le/la}"
 jackpot = "baignoire"
 
 [[sentence]]
-text = "Il s'est cloué la main à {un/une}"
-jackpot = "placard"
-
-[[sentence]]
 text = "Il a bouché le trou avec {un/une}"
 jackpot = "matelas"
+
+[[sentence]]
+text = "Il s'est cloué la main à {un/une}"
+jackpot = "placard"
 
 [[sentence]]
 text = "Dans le mur, il a trouvé {un/une}"

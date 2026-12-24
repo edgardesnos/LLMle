@@ -26,7 +26,10 @@ export const dayText = (start, n) => dateOf(start, n).toISOString().slice(0, 10)
 export function askedNumber(start, search) {
   const asked = new URLSearchParams(search);
   const day = asked.get("day");
-  if (/^\d{4}-\d\d-\d\d$/.test(day ?? "")) return startDay(day) - startDay(start) + 1;
+  if (/^\d{4}-\d\d-\d\d$/.test(day ?? "")) {
+    const n = startDay(day) - startDay(start) + 1;
+    return dayText(start, n) === day ? n : null; // no 45 November
+  }
   const n = Number(asked.get("n"));
   return Number.isInteger(n) && n >= 1 ? n + startDay("2026-12-23") - startDay(start) : null;
 }
