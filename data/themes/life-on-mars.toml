@@ -1,43 +1,44 @@
 name = "Our first year on Mars"
 model = "unsloth/Qwen3-8B-Base-bnb-4bit"
 model_name = "Qwen3 8B"
+intro = "We were the first family to move to Mars."
 
 [[sentence]]
-text = "Mars smells like"
-jackpot = "onions"
+text = "We forgot to bring the"
+jackpot = "shampoo"
 
 [[sentence]]
-text = "We forgot to pack the"
-jackpot = "napkins"
+text = "The whole planet smells like"
+jackpot = "cinnamon"
 
 [[sentence]]
-text = "Somebody left the window open and we lost our"
-jackpot = "beer"
+text = "We live inside a giant"
+jackpot = "refrigerator"
 
 [[sentence]]
-text = "The astronauts are fighting over the last"
-jackpot = "croissant"
+text = "Our only neighbour is a"
+jackpot = "hermit"
 
 [[sentence]]
-text = "Our robot has started a"
-jackpot = "marathon"
+text = "Everything we eat tastes like"
+jackpot = "crayons"
 
 [[sentence]]
-text = "On Mars, everything tastes like"
-jackpot = "anchovies"
-
-[[sentence]]
-text = "NASA sent us a box of"
-jackpot = "oranges"
+text = "My little brother filled his helmet with"
+jackpot = "spaghetti"
 
 [[sentence]]
 text = "Under the red sand, we discovered a"
-jackpot = "bottle"
+jackpot = "tombstone"
 
 [[sentence]]
 text = "The Martians are afraid of our"
-jackpot = "pets"
+jackpot = "feet"
 
 [[sentence]]
-text = "The first Martian restaurant serves only"
-jackpot = "sushi"
+text = "Our robot has fallen in love with the"
+jackpot = "internet"
+
+[[sentence]]
+text = "Somebody left the door open and we lost our"
+jackpot = "gravity"

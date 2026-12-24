@@ -1,43 +1,44 @@
 name = "Road trip"
 model = "unsloth/mistral-7b-v0.3-bnb-4bit"
 model_name = "Mistral 7B"
-
-[[sentence]]
-text = "We packed the car and left before"
-jackpot = "nightfall"
-
-[[sentence]]
-text = "Dad refused to stop and ask for"
-jackpot = "coffee"
+intro = "Last summer, my family drove across the whole country."
 
 [[sentence]]
 text = "The back seat was covered in"
-jackpot = "confetti"
-
-[[sentence]]
-text = "Somewhere in the desert, we ran out of"
-jackpot = "ideas"
+jackpot = "Cheerios"
 
 [[sentence]]
 text = "The only thing on the radio was"
-jackpot = "Mozart"
+jackpot = "traffic"
+
+[[sentence]]
+text = "We picked up a hitchhiker who was dressed as a"
+jackpot = "mummy"
+
+[[sentence]]
+text = "He told us he was running away from a"
+jackpot = "circus"
+
+[[sentence]]
+text = "We were chased for miles by an angry"
+jackpot = "goose"
 
 [[sentence]]
 text = "At the gas station, I bought a bag of"
-jackpot = "jerky"
+jackpot = "lollipops"
 
 [[sentence]]
 text = "The motel room smelled like"
 jackpot = "bacon"
 
 [[sentence]]
-text = "Mom fell asleep with her head on the"
-jackpot = "dashboard"
+text = "We visited the world's largest"
+jackpot = "peanut"
 
 [[sentence]]
-text = "When we finally arrived, the beach was"
-jackpot = "paradise"
+text = "My mom fell asleep with her head on a"
+jackpot = "balloon"
 
 [[sentence]]
-text = "Next year, we are going by"
-jackpot = "helicopter"
+text = "When we finally arrived, the beach was covered in"
+jackpot = "pelicans"

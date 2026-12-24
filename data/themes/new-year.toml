@@ -1,43 +1,44 @@
 name = "New year, new me"
 model = "unsloth/mistral-7b-v0.3-bnb-4bit"
 model_name = "Mistral 7B"
+intro = "This year, I am going to become a completely new person."
 
 [[sentence]]
-text = "Every morning, I will run away from my"
-jackpot = "phone"
+text = "I have replaced my bed with a"
+jackpot = "bathtub"
 
 [[sentence]]
-text = "My new diet consists entirely of"
-jackpot = "tacos"
+text = "I will only eat food that looks like a"
+jackpot = "unicorn"
 
 [[sentence]]
-text = "My personal trainer is a"
-jackpot = "superhero"
+text = "My new personal trainer is a"
+jackpot = "wizard"
 
 [[sentence]]
-text = "This year, I am giving up"
-jackpot = "gluten"
+text = "I will finally stop talking to my"
+jackpot = "reflection"
 
 [[sentence]]
-text = "This year, I will finally learn to speak to"
-jackpot = "geese"
+text = "I am giving up"
+jackpot = "swearing"
 
 [[sentence]]
-text = "I joined a club for people who love"
-jackpot = "knitting"
+text = "I have joined a club for people who love"
+jackpot = "golf"
 
 [[sentence]]
-text = "I promised to stop stealing"
-jackpot = "bread"
+text = "I promise to stop stealing"
+jackpot = "underpants"
 
 [[sentence]]
-text = "I replaced my bed with a"
-jackpot = "bookcase"
+text = "I will finally apologise to the"
+jackpot = "moon"
 
 [[sentence]]
-text = "By December, I want to own a"
-jackpot = "sailboat"
+text = "So far, I have only managed to buy a"
+jackpot = "ukulele"
 
 [[sentence]]
-text = "I want to become the world's greatest"
-jackpot = "juggler"
+text = "It is only January, and I already miss my"
+jackpot = "sweatpants"

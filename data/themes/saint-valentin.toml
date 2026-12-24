@@ -2,43 +2,44 @@ name = "La pire Saint-Valentin"
 language = "fr"
 model = "unsloth/Meta-Llama-3.1-8B-bnb-4bit"
 model_name = "Llama 3.1 8B"
+intro = "Cette année, ma Saint-Valentin a été un désastre."
+
+[[sentence]]
+text = "Il est venu me chercher dans une"
+jackpot = "poussette"
 
 [[sentence]]
 text = "Au lieu des roses, il m'a offert des"
-jackpot = "violons"
+jackpot = "champignons"
 
 [[sentence]]
 text = "Les chocolats étaient fourrés à la"
-jackpot = "réglisse"
-
-[[sentence]]
-text = "Il m'a écrit un poème sur ses"
-jackpot = "ongles"
+jackpot = "sardine"
 
 [[sentence]]
 text = "Il a comparé mes yeux à des"
-jackpot = "citrouilles"
+jackpot = "cornichons"
 
 [[sentence]]
-text = "Cupidon s'est trompé et a touché une"
-jackpot = "vache"
-
-[[sentence]]
-text = "Son parfum sentait la"
-jackpot = "tomate"
-
-[[sentence]]
-text = "Le violoniste jouait avec une"
-jackpot = "bougie"
+text = "Il m'a écrit un poème sur ses"
+jackpot = "chaussettes"
 
 [[sentence]]
 text = "Le dîner aux chandelles était servi dans une"
-jackpot = "buanderie"
+jackpot = "crypte"
 
 [[sentence]]
-text = "Il m'a demandée en mariage dans une"
-jackpot = "pharmacie"
+text = "Cupidon s'est trompé et a touché une"
+jackpot = "grenouille"
 
 [[sentence]]
 text = "À genoux, il a sorti de sa poche une"
-jackpot = "écharpe"
+jackpot = "serpillière"
+
+[[sentence]]
+text = "On a fini la soirée dans une"
+jackpot = "boucherie"
+
+[[sentence]]
+text = "L'année prochaine, je fêterai ça avec mes"
+jackpot = "doudous"

@@ -2,43 +2,44 @@ name = "Le détective à moustache"
 language = "fr"
 model = "unsloth/mistral-7b-v0.3-bnb-4bit"
 model_name = "Mistral 7B"
+intro = "Le plus grand détective de France enquête sur un nouveau meurtre."
+
+[[sentence]]
+text = "Le meurtre a eu lieu dans une"
+jackpot = "pâtisserie"
 
 [[sentence]]
 text = "La victime a été assommée avec une"
-jackpot = "tasse"
+jackpot = "enclume"
 
 [[sentence]]
-text = "L'arme du crime était une"
-jackpot = "bicyclette"
+text = "L'assassin est entré déguisé en"
+jackpot = "plombier"
 
 [[sentence]]
-text = "Dans la poche du suspect, on a trouvé une"
-jackpot = "télécommande"
-
-[[sentence]]
-text = "Le majordome cachait sous son lit des"
-jackpot = "miroirs"
-
-[[sentence]]
-text = "La comtesse a été empoisonnée avec du"
-jackpot = "café"
+text = "Pour se déplacer, le détective utilise une"
+jackpot = "poussette"
 
 [[sentence]]
 text = "Le détective ne se déplace jamais sans sa"
-jackpot = "guitare"
+jackpot = "poupée"
 
 [[sentence]]
-text = "Dans le jardin, on a déterré une"
-jackpot = "fougère"
+text = "Le détective a peur des"
+jackpot = "vampires"
 
 [[sentence]]
-text = "Le détective résout ses enquêtes grâce à ses"
-jackpot = "hallucinations"
+text = "Le principal témoin est un"
+jackpot = "perroquet"
 
 [[sentence]]
-text = "L'assassin était déguisé en"
-jackpot = "facteur"
+text = "Le majordome cachait sous son lit des"
+jackpot = "médailles"
 
 [[sentence]]
-text = "Le mobile du crime était une histoire de"
-jackpot = "cuisine"
+text = "Le suspect se cachait dans une"
+jackpot = "caravane"
+
+[[sentence]]
+text = "Pour fêter l'arrestation, le détective a mangé des"
+jackpot = "macarons"

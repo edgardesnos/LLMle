@@ -1,43 +1,44 @@
 name = "The worst Valentine's Day"
 model = "unsloth/Meta-Llama-3.1-8B-bnb-4bit"
 model_name = "Llama 3.1 8B"
+intro = "Everything went wrong on Valentine's Day this year."
 
 [[sentence]]
 text = "Instead of roses, he brought me a bag of"
-jackpot = "compost"
+jackpot = "cement"
 
 [[sentence]]
 text = "The chocolates were filled with"
-jackpot = "vodka"
+jackpot = "toothpaste"
+
+[[sentence]]
+text = "He compared my eyes to"
+jackpot = "roadkill"
 
 [[sentence]]
 text = "He wrote me a poem about his"
 jackpot = "feet"
 
 [[sentence]]
-text = "He compared my eyes to"
-jackpot = "raisins"
-
-[[sentence]]
-text = "Her perfume smelled like"
-jackpot = "smoke"
-
-[[sentence]]
 text = "The violinist was attacked by a"
 jackpot = "seagull"
 
 [[sentence]]
-text = "The romantic dinner was served in a"
-jackpot = "greenhouse"
-
-[[sentence]]
-text = "He proposed to me with a"
-jackpot = "pencil"
+text = "The candles smelled of"
+jackpot = "garlic"
 
 [[sentence]]
 text = "Cupid missed and hit a"
-jackpot = "bee"
+jackpot = "mailbox"
 
 [[sentence]]
-text = "She broke up with him because of his"
-jackpot = "ego"
+text = "The ring was made of"
+jackpot = "cardboard"
+
+[[sentence]]
+text = "The love letter was addressed to my"
+jackpot = "landlord"
+
+[[sentence]]
+text = "Next year, I will spend Valentine's Day with my"
+jackpot = "laptop"

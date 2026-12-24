@@ -1,43 +1,44 @@
 name = "The haunted house"
 model = "unsloth/mistral-7b-v0.3-bnb-4bit"
 model_name = "Mistral 7B"
-
-[[sentence]]
-text = "Behind the secret door, we found a"
-jackpot = "dragon"
-
-[[sentence]]
-text = "The walls were dripping with"
-jackpot = "cobwebs"
+intro = "We bought a haunted house because it was cheap."
 
 [[sentence]]
 text = "The whole house smells of old"
-jackpot = "sausages"
+jackpot = "mothballs"
+
+[[sentence]]
+text = "Behind the secret door, we found a"
+jackpot = "mirror"
+
+[[sentence]]
+text = "In the bathtub, there was a"
+jackpot = "toothbrush"
 
 [[sentence]]
 text = "The skeleton in the closet was wearing a"
 jackpot = "bikini"
 
 [[sentence]]
-text = "The haunted painting shows a man holding a"
-jackpot = "cat"
+text = "The ghost used to be a"
+jackpot = "plumber"
 
 [[sentence]]
-text = "At three in the morning, someone was frying"
-jackpot = "tofu"
+text = "On Halloween, he goes out dressed as a"
+jackpot = "scarecrow"
 
 [[sentence]]
-text = "The butler sleeps in a"
-jackpot = "bathtub"
+text = "The neighbours heard the ghost singing about his"
+jackpot = "divorce"
 
 [[sentence]]
-text = "The ghost is secretly afraid of"
-jackpot = "Halloween"
+text = "He moves our furniture to make room for his"
+jackpot = "piano"
 
 [[sentence]]
-text = "The ghost only haunts us because we stole its"
-jackpot = "candy"
+text = "He haunts us because we threw away his"
+jackpot = "ashtray"
 
 [[sentence]]
-text = "The ghost left us a note asking for more"
-jackpot = "cookies"
+text = "We are thinking of selling the house to a"
+jackpot = "vampire"

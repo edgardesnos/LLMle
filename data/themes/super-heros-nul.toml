@@ -2,43 +2,44 @@ name = "Le super-héros le plus nul"
 language = "fr"
 model = "unsloth/mistral-7b-v0.3-bnb-4bit"
 model_name = "Mistral 7B"
+intro = "Le super-héros le plus nul du monde habite dans notre ville."
 
 [[sentence]]
 text = "Il a eu ses pouvoirs grâce à une"
-jackpot = "cigarette"
+jackpot = "tortue"
+
+[[sentence]]
+text = "Sa cape est faite avec des"
+jackpot = "sandwichs"
 
 [[sentence]]
 text = "Son seul pouvoir est de parler aux"
-jackpot = "loups"
+jackpot = "grenouilles"
 
 [[sentence]]
 text = "Il traverse la ville sur une"
-jackpot = "charrette"
-
-[[sentence]]
-text = "Il combat le crime avec une"
-jackpot = "poubelle"
+jackpot = "tondeuse"
 
 [[sentence]]
 text = "Sa base secrète est cachée sous une"
-jackpot = "fontaine"
+jackpot = "crêperie"
 
 [[sentence]]
-text = "Il a une seule faiblesse, les"
-jackpot = "batteries"
+text = "Il combat le crime avec une"
+jackpot = "trompette"
 
 [[sentence]]
-text = "Dans la vraie vie, il vend des"
-jackpot = "glaces"
-
-[[sentence]]
-text = "Sur son costume, on voit une"
-jackpot = "araignée"
-
-[[sentence]]
-text = "Il a sauvé la ville d'une invasion de"
-jackpot = "chenilles"
+text = "Sa seule faiblesse, ce sont les"
+jackpot = "hamburgers"
 
 [[sentence]]
 text = "Il a été vaincu par des"
-jackpot = "éléphants"
+jackpot = "canards"
+
+[[sentence]]
+text = "Dans la vraie vie, il vend des"
+jackpot = "perruques"
+
+[[sentence]]
+text = "Sa mère lui prépare toujours des"
+jackpot = "épinards"

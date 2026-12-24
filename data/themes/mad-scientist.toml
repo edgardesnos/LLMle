@@ -1,43 +1,44 @@
 name = "The mad scientist"
 model = "unsloth/Meta-Llama-3.1-8B-bnb-4bit"
 model_name = "Llama 3.1 8B"
+intro = "I work for a mad scientist, and I am starting to worry."
 
 [[sentence]]
-text = "The professor crossed a lion with a"
-jackpot = "butterfly"
-
-[[sentence]]
-text = "His lab assistant is a talking"
+text = "His other assistant is a talking"
 jackpot = "carrot"
 
 [[sentence]]
+text = "He crossed a lion with a"
+jackpot = "butterfly"
+
+[[sentence]]
+text = "He gave me a potion that tasted like"
+jackpot = "bubblegum"
+
+[[sentence]]
+text = "I woke up with the ears of a"
+jackpot = "porcupine"
+
+[[sentence]]
 text = "His time machine is powered by"
-jackpot = "bananas"
-
-[[sentence]]
-text = "The potion tasted like"
-jackpot = "licorice"
-
-[[sentence]]
-text = "The experiment turned his wife into a"
-jackpot = "pumpkin"
-
-[[sentence]]
-text = "The clone came out with an extra"
-jackpot = "antenna"
+jackpot = "pigeons"
 
 [[sentence]]
 text = "The robot he built is addicted to"
-jackpot = "selfies"
+jackpot = "gambling"
 
 [[sentence]]
 text = "The monster escaped and got a job as a"
-jackpot = "telemarketer"
+jackpot = "babysitter"
 
 [[sentence]]
 text = "The monster's only friend is a"
-jackpot = "snail"
+jackpot = "librarian"
 
 [[sentence]]
-text = "He won the Nobel Prize for inventing a"
-jackpot = "toilet"
+text = "He is planning to replace the moon with a giant"
+jackpot = "donut"
+
+[[sentence]]
+text = "Tomorrow, he wants to replace my heart with a"
+jackpot = "piston"

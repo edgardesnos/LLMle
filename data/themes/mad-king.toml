@@ -1,43 +1,44 @@
 name = "The king has gone mad"
 model = "unsloth/mistral-7b-v0.3-bnb-4bit"
 model_name = "Mistral 7B"
+intro = "Our king has completely lost his mind."
 
 [[sentence]]
-text = "He replaced his crown with a"
-jackpot = "hairnet"
-
-[[sentence]]
-text = "The king only bathes in"
-jackpot = "whiskey"
+text = "He has replaced his crown with a"
+jackpot = "lampshade"
 
 [[sentence]]
 text = "Every morning, he has a long talk with his"
-jackpot = "reflection"
+jackpot = "teleprompter"
 
 [[sentence]]
-text = "He appointed his horse as the new"
-jackpot = "mayor"
+text = "He has declared war on"
+jackpot = "windmills"
 
 [[sentence]]
-text = "The king declared war on"
-jackpot = "winter"
+text = "He rides into battle on a"
+jackpot = "turtle"
 
 [[sentence]]
-text = "The jester was thrown in prison for stealing a"
-jackpot = "sandwich"
+text = "He threw the jester in prison for stealing a"
+jackpot = "goose"
 
 [[sentence]]
-text = "The dragon only eats"
-jackpot = "carrots"
+text = "The royal guards are armed with"
+jackpot = "slingshots"
 
 [[sentence]]
 text = "The queen ran away with a"
-jackpot = "baker"
+jackpot = "hedgehog"
 
 [[sentence]]
 text = "The princess would rather marry a"
-jackpot = "werewolf"
+jackpot = "pumpkin"
 
 [[sentence]]
-text = "In the end, the king was defeated by a"
-jackpot = "grasshopper"
+text = "He is building a castle made entirely of"
+jackpot = "spaghetti"
+
+[[sentence]]
+text = "In the end, he was defeated by a"
+jackpot = "squirrel"

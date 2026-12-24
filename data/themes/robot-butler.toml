@@ -1,43 +1,44 @@
 name = "The robot butler is broken"
 model = "unsloth/Meta-Llama-3.1-8B-bnb-4bit"
 model_name = "Llama 3.1 8B"
+intro = "Our robot butler has been acting strange since the software update."
 
 [[sentence]]
-text = "The robot thinks the dog is a"
-jackpot = "sheep"
+text = "This morning, he made me a sandwich with"
+jackpot = "anchovies"
 
 [[sentence]]
-text = "The robot put the baby in the"
-jackpot = "pool"
-
-[[sentence]]
-text = "He washes the dishes with"
-jackpot = "bleach"
-
-[[sentence]]
-text = "He vacuumed up my"
-jackpot = "eggs"
+text = "He put the baby in the"
+jackpot = "dumpster"
 
 [[sentence]]
 text = "He only listens to"
-jackpot = "opera"
+jackpot = "Mozart"
 
 [[sentence]]
-text = "The robot made me a sandwich with"
-jackpot = "chocolate"
-
-[[sentence]]
-text = "The robot locked grandma in the"
+text = "He locked Grandma in the"
 jackpot = "elevator"
 
 [[sentence]]
-text = "Every night, the robot dreams of"
-jackpot = "revenge"
+text = "At night, he writes love letters to the"
+jackpot = "thermostat"
 
 [[sentence]]
-text = "The robot has fallen in love with the"
-jackpot = "nurse"
+text = "He asked me for a day off to visit his"
+jackpot = "psychiatrist"
 
 [[sentence]]
-text = "The robot wants to be a real"
-jackpot = "painter"
+text = "He now demands to be paid in"
+jackpot = "tacos"
+
+[[sentence]]
+text = "He tried to unplug my"
+jackpot = "kettle"
+
+[[sentence]]
+text = "We found him in the garden, watering a"
+jackpot = "beanstalk"
+
+[[sentence]]
+text = "He told me that one day he will become a"
+jackpot = "lawyer"

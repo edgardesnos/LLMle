@@ -2,43 +2,44 @@ name = "Le manoir hanté"
 language = "fr"
 model = "unsloth/mistral-7b-v0.3-bnb-4bit"
 model_name = "Mistral 7B"
+intro = "On a acheté un manoir hanté parce qu'il n'était pas cher."
 
 [[sentence]]
-text = "Le fantôme du manoir était autrefois un"
-jackpot = "peintre"
-
-[[sentence]]
-text = "Il hante le grenier parce qu'on lui a volé son"
-jackpot = "parapluie"
+text = "L'ancien propriétaire était un"
+jackpot = "boucher"
 
 [[sentence]]
 text = "Derrière la porte secrète, on a découvert une"
-jackpot = "piscine"
+jackpot = "chapelle"
 
 [[sentence]]
-text = "Dans la baignoire, il y avait un"
-jackpot = "homard"
-
-[[sentence]]
-text = "Le squelette du placard portait encore son"
-jackpot = "béret"
+text = "Le squelette du placard portait encore une"
+jackpot = "jupe"
 
 [[sentence]]
 text = "Le tableau du couloir représente un homme avec une"
 jackpot = "baguette"
 
 [[sentence]]
-text = "La sorcière prépare une soupe aux"
-jackpot = "souris"
+text = "Le fantôme était autrefois un"
+jackpot = "chevalier"
 
 [[sentence]]
-text = "La momie du salon s'est mariée avec un"
-jackpot = "dentiste"
+text = "Il nous a laissé un mot pour réclamer des"
+jackpot = "loyers"
 
 [[sentence]]
-text = "Le fantôme a une peur bleue des"
-jackpot = "clowns"
+text = "Il nous en veut d'avoir jeté sa"
+jackpot = "bibliothèque"
 
 [[sentence]]
-text = "On a fini par vendre le manoir à un"
-jackpot = "coiffeur"
+text = "Maintenant, il regarde avec nous des"
+jackpot = "touristes"
+
+[[sentence]]
+text = "La momie de la cave s'est mariée avec un"
+jackpot = "astronaute"
+
+[[sentence]]
+text = "On pense revendre le manoir à un"
+jackpot = "chat"

@@ -1,43 +1,44 @@
 name = "The strangest hotel in the world"
 model = "unsloth/Qwen3-8B-Base-bnb-4bit"
 model_name = "Qwen3 8B"
+intro = "We spent the night in the strangest hotel in the world."
 
 [[sentence]]
-text = "Under my bed, I found a"
-jackpot = "doll"
+text = "The man at the reception was wearing a"
+jackpot = "toga"
 
 [[sentence]]
-text = "The whole hotel smelled of"
-jackpot = "cigars"
+text = "Instead of a key, they gave us a"
+jackpot = "seashell"
+
+[[sentence]]
+text = "The elevator was full of"
+jackpot = "mannequins"
 
 [[sentence]]
 text = "There was a live horse in the"
-jackpot = "trailer"
+jackpot = "fridge"
 
 [[sentence]]
-text = "Instead of a key, they gave me a"
-jackpot = "clue"
+text = "Under the bed, we found a"
+jackpot = "ladder"
 
 [[sentence]]
-text = "The guest in room 13 was a"
-jackpot = "prankster"
+text = "The minibar contained nothing but"
+jackpot = "bricks"
 
 [[sentence]]
-text = "The hotel was built inside a"
-jackpot = "lighthouse"
+text = "Our neighbour in room 13 was a"
+jackpot = "parrot"
 
 [[sentence]]
-text = "The painting above my bed showed a"
-jackpot = "tiger"
+text = "The swimming pool was full of"
+jackpot = "marbles"
 
 [[sentence]]
-text = "Someone had left a wedding dress in the"
-jackpot = "library"
+text = "For breakfast, there was nothing but"
+jackpot = "champagne"
 
 [[sentence]]
-text = "The lobby is decorated with"
-jackpot = "aquariums"
-
-[[sentence]]
-text = "In the bathtub, there was a"
-jackpot = "calf"
+text = "On the bill, they charged us for a"
+jackpot = "chandelier"

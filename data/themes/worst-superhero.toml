@@ -1,43 +1,44 @@
 name = "The world's worst superhero"
 model = "unsloth/Qwen3-8B-Base-bnb-4bit"
 model_name = "Qwen3 8B"
+intro = "The worst superhero in the world lives in our town."
 
 [[sentence]]
 text = "His cape is made of"
-jackpot = "velvet"
-
-[[sentence]]
-text = "His sidekick is a retired"
-jackpot = "knight"
+jackpot = "sandpaper"
 
 [[sentence]]
 text = "He flies around the city on a"
 jackpot = "tractor"
 
 [[sentence]]
-text = "He fights crime with a"
-jackpot = "spoon"
-
-[[sentence]]
-text = "His only weakness is"
-jackpot = "laziness"
-
-[[sentence]]
-text = "On his chest, there is a picture of a"
-jackpot = "starfish"
+text = "His sidekick is a retired"
+jackpot = "dentist"
 
 [[sentence]]
 text = "His secret base is hidden under a"
-jackpot = "mushroom"
+jackpot = "mailbox"
+
+[[sentence]]
+text = "He fights crime with a"
+jackpot = "spatula"
+
+[[sentence]]
+text = "His only weakness is"
+jackpot = "ketchup"
 
 [[sentence]]
 text = "His greatest enemy is a man with a giant"
-jackpot = "mallet"
+jackpot = "squid"
 
 [[sentence]]
-text = "He once saved the city from a giant"
-jackpot = "chicken"
+text = "He was once defeated by a"
+jackpot = "ferret"
 
 [[sentence]]
-text = "He accidentally destroyed the"
-jackpot = "cake"
+text = "During the day, he works as a"
+jackpot = "florist"
+
+[[sentence]]
+text = "The town thanked him with a statue made of"
+jackpot = "soap"

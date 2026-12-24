@@ -84,10 +84,9 @@ def main() -> None:
         schedule[language] = []
         for name in names:
             puzzle = json.loads((PUZZLES / language / f"{name}.json").read_text("utf-8"))
-            entry = {"name": name, "theme": puzzle["theme"]}
-            if "intro" in puzzle:
-                entry["edition"] = edition(puzzle)
-            schedule[language].append(entry)
+            schedule[language].append(
+                {"name": name, "theme": puzzle["theme"], "edition": edition(puzzle)}
+            )
 
         end = start + timedelta(days=len(names) - 1)
         print(f"{language}: {len(names)} days, until {end:%d %B %Y}")

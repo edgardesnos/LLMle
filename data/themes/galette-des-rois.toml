@@ -2,43 +2,44 @@ name = "La galette des rois"
 language = "fr"
 model = "unsloth/Meta-Llama-3.1-8B-bnb-4bit"
 model_name = "Llama 3.1 8B"
+intro = "Chaque année, la galette des rois finit en dispute chez nous."
 
 [[sentence]]
-text = "Dans la galette, il y avait une"
-jackpot = "puce"
+text = "Le boulanger avait rempli la galette de"
+jackpot = "clous"
 
 [[sentence]]
-text = "Je me suis cassé une dent sur une"
-jackpot = "sucette"
+text = "Elle avait la forme d'une"
+jackpot = "soucoupe"
 
 [[sentence]]
-text = "Le boulanger a rempli la galette de"
-jackpot = "pruneaux"
-
-[[sentence]]
-text = "Pour tricher, mon frère a caché la fève dans son"
-jackpot = "beignet"
-
-[[sentence]]
-text = "Le roi a choisi pour reine une"
-jackpot = "abeille"
-
-[[sentence]]
-text = "La reine a exigé qu'on lui serve des"
-jackpot = "pigeons"
+text = "La couronne était faite avec des"
+jackpot = "cornichons"
 
 [[sentence]]
 text = "Sous la table, le petit dernier distribuait des"
-jackpot = "timbres"
+jackpot = "allumettes"
 
 [[sentence]]
-text = "Le premier décret du roi interdit les"
+text = "Le roi a choisi pour reine une"
+jackpot = "marmotte"
+
+[[sentence]]
+text = "Son premier décret interdit les"
 jackpot = "mariages"
 
 [[sentence]]
-text = "La galette avait la forme d'une"
-jackpot = "saucisse"
+text = "La reine a exigé qu'on lui serve des"
+jackpot = "asperges"
 
 [[sentence]]
-text = "Le chien s'est enfui avec la"
-jackpot = "dinde"
+text = "Papa a été condamné à manger des"
+jackpot = "épluchures"
+
+[[sentence]]
+text = "La bataille s'est terminée à coups de"
+jackpot = "torchons"
+
+[[sentence]]
+text = "L'année prochaine, on mangera une"
+jackpot = "madeleine"

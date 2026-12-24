@@ -1,43 +1,44 @@
 name = "The clumsy time traveller"
 model = "unsloth/Meta-Llama-3.1-8B-bnb-4bit"
 model_name = "Llama 3.1 8B"
+intro = "My uncle built a time machine in his garage."
 
 [[sentence]]
-text = "The time machine runs on"
-jackpot = "alcohol"
+text = "The machine is actually an old"
+jackpot = "freezer"
 
 [[sentence]]
-text = "He accidentally brought back a"
-jackpot = "souvenir"
-
-[[sentence]]
-text = "In the year 3000, people eat only"
-jackpot = "noodles"
-
-[[sentence]]
-text = "He came back from the Middle Ages with a"
-jackpot = "moustache"
-
-[[sentence]]
-text = "He got arrested in ancient Rome for stealing a"
-jackpot = "pineapple"
+text = "It runs on"
+jackpot = "moonshine"
 
 [[sentence]]
 text = "He gave Napoleon a"
 jackpot = "hug"
 
 [[sentence]]
-text = "In the future, everyone travels by"
-jackpot = "hologram"
+text = "He taught the cavemen how to play"
+jackpot = "Twister"
 
 [[sentence]]
-text = "He met his grandfather, who was a"
-jackpot = "sculptor"
+text = "He lost a bet with Shakespeare and had to eat a"
+jackpot = "cactus"
 
 [[sentence]]
-text = "In the future, money has been replaced by"
-jackpot = "love"
+text = "Cleopatra fell in love with his"
+jackpot = "mustache"
 
 [[sentence]]
-text = "Shakespeare turned out to be a"
-jackpot = "workaholic"
+text = "He came back from the Middle Ages with a"
+jackpot = "bride"
+
+[[sentence]]
+text = "In the year 3000, people eat only"
+jackpot = "noodles"
+
+[[sentence]]
+text = "In the future, everyone worships a giant"
+jackpot = "banana"
+
+[[sentence]]
+text = "When he got home, his wife had become a"
+jackpot = "zombie"

@@ -2,43 +2,44 @@ name = "Catastrophe au ski"
 language = "fr"
 model = "unsloth/mistral-7b-v0.3-bnb-4bit"
 model_name = "Mistral 7B"
+intro = "Nos vacances au ski ont mal tourné dès le premier jour."
+
+[[sentence]]
+text = "Papa avait oublié les skis, alors on a glissé sur des"
+jackpot = "bananes"
+
+[[sentence]]
+text = "J'ai percuté une énorme"
+jackpot = "vache"
+
+[[sentence]]
+text = "Le télésiège est tombé en panne à cause d'un"
+jackpot = "champignon"
 
 [[sentence]]
 text = "Le bonhomme de neige portait une"
-jackpot = "couronne"
+jackpot = "cagoule"
 
 [[sentence]]
-text = "J'ai percuté une"
-jackpot = "biche"
-
-[[sentence]]
-text = "Mon cousin skie avec des"
-jackpot = "sabots"
-
-[[sentence]]
-text = "J'ai descendu la piste sur une"
-jackpot = "canne"
-
-[[sentence]]
-text = "Notre chalet est infesté de"
+text = "Notre chalet était infesté de"
 jackpot = "requins"
 
 [[sentence]]
 text = "Dans la fondue, il y avait des"
-jackpot = "anchois"
-
-[[sentence]]
-text = "J'ai perdu sous la neige ma"
-jackpot = "chaussure"
+jackpot = "piments"
 
 [[sentence]]
 text = "Le vin chaud avait un goût de"
-jackpot = "noix"
+jackpot = "camembert"
 
 [[sentence]]
 text = "Pour se réchauffer, on a brûlé nos"
-jackpot = "bottes"
+jackpot = "passeports"
 
 [[sentence]]
-text = "Le yéti nous a volé nos"
-jackpot = "sandwiches"
+text = "Mamie a gagné la course avec un"
+jackpot = "jetpack"
+
+[[sentence]]
+text = "L'année prochaine, on part en vacances chez les"
+jackpot = "pigeons"

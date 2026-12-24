@@ -1,43 +1,44 @@
 name = "Pancake chaos"
 model = "unsloth/mistral-7b-v0.3-bnb-4bit"
 model_name = "Mistral 7B"
+intro = "Making pancakes at our house always ends in chaos."
 
 [[sentence]]
-text = "We ran out of eggs, so we used"
-jackpot = "mayonnaise"
+text = "We had no eggs, so we used"
+jackpot = "avocado"
 
 [[sentence]]
-text = "Dad filled his pancakes with"
-jackpot = "ketchup"
+text = "The batter tasted like"
+jackpot = "sawdust"
 
 [[sentence]]
-text = "The pancake was shaped like a"
-jackpot = "boomerang"
+text = "Dad cooks his pancakes dressed as a"
+jackpot = "unicorn"
 
 [[sentence]]
-text = "There is still a pancake stuck to the"
-jackpot = "teapot"
+text = "Grandpa once ate a pancake as big as a"
+jackpot = "bathtub"
 
 [[sentence]]
-text = "Instead of syrup, he poured on some"
-jackpot = "gravy"
+text = "Grandma can eat more pancakes than a"
+jackpot = "gorilla"
 
 [[sentence]]
-text = "My brother puts pancakes in his"
-jackpot = "fridge"
+text = "My sister uses her pancake as a"
+jackpot = "pillow"
 
 [[sentence]]
-text = "My sister can eat a hundred"
-jackpot = "cucumbers"
+text = "The neighbours thought we were burning a"
+jackpot = "goat"
 
 [[sentence]]
-text = "She won the pancake race dressed as a"
-jackpot = "firefighter"
-
-[[sentence]]
-text = "We used the leftover pancakes as"
-jackpot = "coasters"
+text = "The neighbours came running with a"
+jackpot = "plunger"
 
 [[sentence]]
 text = "The last pancake was stolen by a"
-jackpot = "magpie"
+jackpot = "raccoon"
+
+[[sentence]]
+text = "We found the missing pancake behind the"
+jackpot = "piano"

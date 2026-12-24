@@ -1,43 +1,44 @@
 name = "My cat runs the house"
 model = "unsloth/mistral-7b-v0.3-bnb-4bit"
 model_name = "Mistral 7B"
+intro = "My cat has taken over the house."
 
 [[sentence]]
-text = "My cat is secretly plotting against the"
-jackpot = "postman"
-
-[[sentence]]
-text = "He refuses to sleep anywhere but on my"
-jackpot = "shirt"
-
-[[sentence]]
-text = "The cat pushed my"
-jackpot = "laptop"
+text = "Now he sleeps in my bed, and I sleep in the"
+jackpot = "doghouse"
 
 [[sentence]]
 text = "He looks at me like I am a"
-jackpot = "prize"
+jackpot = "buffet"
 
 [[sentence]]
-text = "The cat has hidden my"
-jackpot = "toothbrush"
+text = "Under the sofa, he keeps a collection of"
+jackpot = "DVDs"
 
 [[sentence]]
-text = "The cat is terrified of"
-jackpot = "bubbles"
+text = "He ordered himself a"
+jackpot = "bathrobe"
 
 [[sentence]]
-text = "Under the sofa, the cat keeps a collection of"
-jackpot = "teeth"
+text = "He has hidden all the"
+jackpot = "doorknobs"
 
 [[sentence]]
-text = "My cat's best friend is a"
-jackpot = "hawk"
+text = "He walks around the house wearing a"
+jackpot = "sombrero"
 
 [[sentence]]
-text = "The cat ordered a"
-jackpot = "taxi"
+text = "For dinner, he expects me to serve him"
+jackpot = "Spam"
 
 [[sentence]]
-text = "The cat traded me for a"
-jackpot = "sardine"
+text = "Last week, he fired the"
+jackpot = "electrician"
+
+[[sentence]]
+text = "At night, he holds secret meetings with the"
+jackpot = "lamps"
+
+[[sentence]]
+text = "Yesterday, he traded me for a"
+jackpot = "sunbeam"

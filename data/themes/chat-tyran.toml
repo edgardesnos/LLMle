@@ -2,43 +2,44 @@ name = "Mon chat commande la maison"
 language = "fr"
 model = "unsloth/Meta-Llama-3.1-8B-bnb-4bit"
 model_name = "Llama 3.1 8B"
+intro = "Mon chat a pris le pouvoir à la maison."
 
 [[sentence]]
-text = "Mon chat rêve de devenir"
-jackpot = "poète"
+text = "Maintenant, il dort dans mon lit et moi dans la"
+jackpot = "niche"
 
 [[sentence]]
-text = "Mon chat a déclaré la guerre aux"
-jackpot = "ordinateurs"
+text = "Il a déclaré la guerre aux"
+jackpot = "plantes"
+
+[[sentence]]
+text = "Il me regarde comme si j'étais une"
+jackpot = "saucisse"
 
 [[sentence]]
 text = "Sous le canapé, il cache des"
-jackpot = "bombes"
-
-[[sentence]]
-text = "Il a fait tomber ma"
-jackpot = "réputation"
+jackpot = "secrets"
 
 [[sentence]]
 text = "Il a une peur bleue des"
-jackpot = "ascenseurs"
+jackpot = "balais"
 
 [[sentence]]
-text = "Il se prend pour une"
-jackpot = "idole"
+text = "La nuit, il organise des réunions avec les"
+jackpot = "cafards"
 
 [[sentence]]
-text = "Cette nuit, il m'a rapporté une"
-jackpot = "plume"
+text = "Il s'est commandé une"
+jackpot = "télé"
 
 [[sentence]]
-text = "Il fait la sieste dans une"
-jackpot = "marmite"
+text = "Il porte maintenant une"
+jackpot = "moustache"
 
 [[sentence]]
 text = "Il a échangé ses croquettes contre des"
-jackpot = "burgers"
+jackpot = "sardines"
 
 [[sentence]]
-text = "Il veut m'échanger contre une"
-jackpot = "pizza"
+text = "Hier, il a essayé de m'échanger contre une"
+jackpot = "croquette"

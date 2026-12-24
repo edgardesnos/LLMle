@@ -2,43 +2,44 @@ name = "La guerre des crêpes"
 language = "fr"
 model = "unsloth/mistral-7b-v0.3-bnb-4bit"
 model_name = "Mistral 7B"
-
-[[sentence]]
-text = "Papa a garni sa crêpe avec des"
-jackpot = "olives"
+intro = "Chez nous, la Chandeleur finit toujours en catastrophe."
 
 [[sentence]]
 text = "On n'avait plus de farine, alors on a mis de la"
-jackpot = "peinture"
+jackpot = "banane"
 
 [[sentence]]
-text = "J'ai fait sauter la crêpe avec une"
-jackpot = "canette"
+text = "La première crêpe est tombée sur la"
+jackpot = "chaise"
 
 [[sentence]]
-text = "La pâte à crêpes sentait la"
-jackpot = "friture"
+text = "La deuxième avait la forme d'une"
+jackpot = "crevette"
 
 [[sentence]]
-text = "La crêpe avait la forme d'une"
-jackpot = "spirale"
+text = "Papi a garni sa crêpe avec des"
+jackpot = "sardines"
 
 [[sentence]]
-text = "Il y a encore une crêpe collée sur ma"
-jackpot = "fenêtre"
-
-[[sentence]]
-text = "Mon frère a caché les crêpes dans son"
-jackpot = "oreiller"
-
-[[sentence]]
-text = "Tonton a mangé quarante"
+text = "Ma sœur a mangé quarante"
 jackpot = "nouilles"
 
 [[sentence]]
+text = "Il y a encore une crêpe collée sur ma"
+jackpot = "cravate"
+
+[[sentence]]
+text = "L'odeur a attiré des"
+jackpot = "vautours"
+
+[[sentence]]
+text = "On s'est battus à coups de"
+jackpot = "boudins"
+
+[[sentence]]
 text = "La dernière crêpe a été volée par une"
-jackpot = "pieuvre"
+jackpot = "marmotte"
 
 [[sentence]]
 text = "Avec les restes, on a fabriqué une"
-jackpot = "armure"
+jackpot = "pizza"

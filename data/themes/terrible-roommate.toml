@@ -1,18 +1,19 @@
 name = "My terrible roommate"
 model = "unsloth/Qwen3-8B-Base-bnb-4bit"
 model_name = "Qwen3 8B"
+intro = "I have the worst roommate in the world."
 
 [[sentence]]
-text = "Under his bed, he keeps a jar full of"
-jackpot = "seashells"
+text = "He moved in with nothing but a"
+jackpot = "skateboard"
 
 [[sentence]]
-text = "He claims he is allergic to"
-jackpot = "soap"
+text = "He sleeps in a"
+jackpot = "sock"
 
 [[sentence]]
-text = "Every morning, he screams at the"
-jackpot = "mailman"
+text = "He showers with his"
+jackpot = "guitar"
 
 [[sentence]]
 text = "He cleans the dishes with his"
@@ -20,24 +21,24 @@ jackpot = "elbow"
 
 [[sentence]]
 text = "Our fridge contains nothing but"
-jackpot = "mold"
+jackpot = "pickles"
 
 [[sentence]]
 text = "He replaced our couch with a"
-jackpot = "throne"
+jackpot = "coffin"
 
 [[sentence]]
-text = "Every night, he sings to his"
-jackpot = "plants"
-
-[[sentence]]
-text = "He got fired for stealing a"
-jackpot = "donut"
-
-[[sentence]]
-text = "On the roof, he is secretly building a"
-jackpot = "snowman"
+text = "He pays his rent in"
+jackpot = "smoke"
 
 [[sentence]]
 text = "He is secretly in love with my"
 jackpot = "grandma"
+
+[[sentence]]
+text = "He says he is training to become a professional"
+jackpot = "magician"
+
+[[sentence]]
+text = "Yesterday, he sold my"
+jackpot = "blender"

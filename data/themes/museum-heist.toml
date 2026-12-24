@@ -1,43 +1,44 @@
 name = "The museum heist"
 model = "unsloth/Meta-Llama-3.1-8B-bnb-4bit"
 model_name = "Llama 3.1 8B"
+intro = "We planned the perfect robbery, but everything went wrong."
 
 [[sentence]]
-text = "The plan was simple: dress up as a"
-jackpot = "duck"
+text = "We all dressed up as"
+jackpot = "mimes"
 
 [[sentence]]
-text = "The gang was made up of three thieves and a"
-jackpot = "magician"
-
-[[sentence]]
-text = "Nobody told me the getaway vehicle was a"
-jackpot = "donkey"
+text = "We dug a tunnel with a"
+jackpot = "bicycle"
 
 [[sentence]]
 text = "The guard dog turned out to be a"
 jackpot = "poodle"
 
 [[sentence]]
-text = "The vault was protected by lasers and a very angry"
-jackpot = "squirrel"
+text = "We knocked out the guard with a"
+jackpot = "pillowcase"
 
 [[sentence]]
-text = "We replaced the priceless statue with a"
-jackpot = "potato"
+text = "The security camera filmed me eating a"
+jackpot = "lollipop"
 
 [[sentence]]
 text = "The alarm sounded exactly like a"
-jackpot = "cow"
+jackpot = "microwave"
 
 [[sentence]]
-text = "The only thing I left behind was my"
-jackpot = "dignity"
+text = "Somebody dropped the diamond in the"
+jackpot = "fountain"
 
 [[sentence]]
-text = "I hid the diamond inside a"
-jackpot = "watermelon"
+text = "Our getaway car was full of"
+jackpot = "diamonds"
 
 [[sentence]]
-text = "In the end, we spent all the money on"
-jackpot = "fireworks"
+text = "At the scene of the crime, I left my"
+jackpot = "umbrella"
+
+[[sentence]]
+text = "The painting we stole was a portrait of a"
+jackpot = "clown"

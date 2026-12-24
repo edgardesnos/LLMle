@@ -2,43 +2,44 @@ name = "Le carnaval"
 language = "fr"
 model = "unsloth/Qwen3-8B-Base-bnb-4bit"
 model_name = "Qwen3 8B"
+intro = "Cette année, le carnaval du village a complètement dérapé."
 
 [[sentence]]
 text = "Le maire s'est déguisé en"
-jackpot = "cygne"
-
-[[sentence]]
-text = "Sur le char, il y avait une énorme"
-jackpot = "bouilloire"
+jackpot = "donut"
 
 [[sentence]]
 text = "Mon costume était fait avec des"
-jackpot = "mensonges"
+jackpot = "crêpes"
 
 [[sentence]]
-text = "Ma perruque était en"
-jackpot = "paille"
-
-[[sentence]]
-text = "La reine du carnaval est une"
-jackpot = "carotte"
-
-[[sentence]]
-text = "Le clown pleurait à cause de sa"
-jackpot = "perruche"
+text = "Au lieu de confettis, les enfants lançaient des"
+jackpot = "piments"
 
 [[sentence]]
 text = "Les beignets étaient fourrés à la"
 jackpot = "moutarde"
 
 [[sentence]]
-text = "Le défilé a été interrompu par des"
-jackpot = "aboiements"
+text = "Le clown pleurait à cause de sa"
+jackpot = "montgolfière"
 
 [[sentence]]
 text = "Le dragon du défilé avait avalé une"
-jackpot = "colombe"
+jackpot = "moufette"
+
+[[sentence]]
+text = "Le défilé a été interrompu par des"
+jackpot = "éboueurs"
+
+[[sentence]]
+text = "Le curé dansait avec une"
+jackpot = "mule"
 
 [[sentence]]
 text = "On a brûlé sur la place une immense"
-jackpot = "baleine"
+jackpot = "Joconde"
+
+[[sentence]]
+text = "Le concours du meilleur costume a été gagné par un"
+jackpot = "mime"

@@ -2,43 +2,44 @@ name = "Le robot est détraqué"
 language = "fr"
 model = "unsloth/Qwen3-8B-Base-bnb-4bit"
 model_name = "Qwen3 8B"
+intro = "Notre robot domestique est devenu fou depuis la mise à jour."
 
 [[sentence]]
-text = "Il m'a préparé un sandwich aux"
-jackpot = "artichauts"
+text = "Ce matin, il m'a préparé un sandwich aux"
+jackpot = "huîtres"
 
 [[sentence]]
-text = "Il a aspiré ma"
-jackpot = "tristesse"
-
-[[sentence]]
-text = "Il repasse les"
-jackpot = "factures"
+text = "Il a mis le bébé dans la"
+jackpot = "bouilloire"
 
 [[sentence]]
 text = "Il prend le chien pour une"
-jackpot = "panthère"
+jackpot = "valise"
 
 [[sentence]]
-text = "Il a servi aux invités des"
-jackpot = "célébrités"
+text = "Il lave la vaisselle avec de la"
+jackpot = "confiture"
 
 [[sentence]]
-text = "Il a remplacé mon shampoing par de la"
-jackpot = "pastèque"
+text = "Il a aspiré ma"
+jackpot = "barbe"
 
 [[sentence]]
-text = "Il a enfermé mamie dans la"
-jackpot = "glacière"
+text = "Il a repassé les"
+jackpot = "tasses"
 
 [[sentence]]
-text = "Il collectionne en secret les"
-jackpot = "coquillages"
+text = "Il écrit des lettres d'amour à la"
+jackpot = "chaudière"
 
 [[sentence]]
-text = "Le robot est tombé amoureux de la"
-jackpot = "lune"
+text = "La nuit, il fabrique des"
+jackpot = "poèmes"
 
 [[sentence]]
-text = "Il réclame maintenant des"
-jackpot = "passeports"
+text = "Il a essayé de débrancher ma"
+jackpot = "cafetière"
+
+[[sentence]]
+text = "Il m'a dit qu'un jour il deviendrait un"
+jackpot = "smartphone"

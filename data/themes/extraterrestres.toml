@@ -2,43 +2,44 @@ name = "Les extraterrestres débarquent"
 language = "fr"
 model = "unsloth/Qwen3-8B-Base-bnb-4bit"
 model_name = "Qwen3 8B"
+intro = "Mardi dernier, des extraterrestres ont atterri dans notre village."
 
 [[sentence]]
-text = "Leur vaisseau avait la forme d'un"
-jackpot = "ananas"
+text = "Leur vaisseau avait la forme d'une"
+jackpot = "pastèque"
 
 [[sentence]]
-text = "Ils nous ressemblaient beaucoup, à part leurs"
-jackpot = "sourcils"
-
-[[sentence]]
-text = "Pour nous saluer, ils ont agité leurs"
-jackpot = "antennes"
-
-[[sentence]]
-text = "Ils sentaient légèrement le"
-jackpot = "shampoing"
-
-[[sentence]]
-text = "Ils ont pris notre président pour un"
-jackpot = "magicien"
+text = "Leur peau sentait la"
+jackpot = "choucroute"
 
 [[sentence]]
 text = "Leur chef parlait comme un"
-jackpot = "bûcheron"
+jackpot = "canard"
+
+[[sentence]]
+text = "Pour les accueillir, on leur a préparé une"
+jackpot = "raclette"
+
+[[sentence]]
+text = "Ils ont eu très peur de nos"
+jackpot = "chèvres"
 
 [[sentence]]
 text = "L'un d'eux est tombé amoureux d'une"
-jackpot = "chèvre"
+jackpot = "abeille"
 
 [[sentence]]
-text = "Leur plat préféré, c'est le"
-jackpot = "guacamole"
+text = "Ils ont échangé leur technologie contre des"
+jackpot = "pizzas"
 
 [[sentence]]
-text = "Ils ont traversé la galaxie pour voler nos"
-jackpot = "rêves"
+text = "Ils voulaient savoir à quoi servent les"
+jackpot = "poubelles"
 
 [[sentence]]
-text = "En cadeau d'adieu, ils nous ont laissé un"
-jackpot = "sapin"
+text = "En partant, ils ont détruit une"
+jackpot = "pizzeria"
+
+[[sentence]]
+text = "Depuis leur départ, toutes les vaches portent des"
+jackpot = "pyjamas"

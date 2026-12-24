@@ -2,43 +2,44 @@ name = "Le roi est devenu fou"
 language = "fr"
 model = "unsloth/Meta-Llama-3.1-8B-bnb-4bit"
 model_name = "Llama 3.1 8B"
+intro = "Notre roi a complètement perdu la tête."
+
+[[sentence]]
+text = "Il a remplacé sa couronne par une"
+jackpot = "cagoule"
 
 [[sentence]]
 text = "Il prend son bain dans du"
-jackpot = "chocolat"
+jackpot = "miel"
 
 [[sentence]]
-text = "Il a fait construire un château en"
-jackpot = "ruines"
+text = "Tous les matins, il parle à ses"
+jackpot = "chaussettes"
 
 [[sentence]]
-text = "Sur son portrait officiel, le roi tient une"
-jackpot = "cuillère"
-
-[[sentence]]
-text = "La reine s'est enfuie avec un"
-jackpot = "cuisinier"
-
-[[sentence]]
-text = "Dans les douves du château, il y a des"
-jackpot = "dauphins"
+text = "Il part au combat sur une"
+jackpot = "fusée"
 
 [[sentence]]
 text = "Le bouffon a été jeté en prison pour avoir volé une"
-jackpot = "chouette"
+jackpot = "perruque"
 
 [[sentence]]
-text = "Le dragon ne mange que des"
-jackpot = "légumes"
+text = "Dans les douves du château, il élève des"
+jackpot = "hippopotames"
 
 [[sentence]]
-text = "Les paysans doivent payer leurs impôts en"
-jackpot = "bananes"
+text = "La reine s'est enfuie avec un"
+jackpot = "coiffeur"
 
 [[sentence]]
 text = "La princesse préfère épouser un"
 jackpot = "mendiant"
 
 [[sentence]]
-text = "Le roi a été vaincu par un"
-jackpot = "champignon"
+text = "Il se fait construire un château en"
+jackpot = "carton"
+
+[[sentence]]
+text = "Hier, il a couronné une"
+jackpot = "girouette"

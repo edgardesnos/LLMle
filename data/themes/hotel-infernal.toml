@@ -2,43 +2,44 @@ name = "L'hôtel de l'enfer"
 language = "fr"
 model = "unsloth/Qwen3-8B-Base-bnb-4bit"
 model_name = "Qwen3 8B"
+intro = "On a passé la nuit dans le pire hôtel du monde."
 
 [[sentence]]
-text = "Mon lit était rempli de"
-jackpot = "journaux"
+text = "Le réceptionniste était déguisé en"
+jackpot = "squelette"
+
+[[sentence]]
+text = "À la place de la clé, on nous a donné une"
+jackpot = "raclette"
+
+[[sentence]]
+text = "L'ascenseur était rempli de"
+jackpot = "scorpions"
+
+[[sentence]]
+text = "Notre chambre sentait la"
+jackpot = "moquette"
+
+[[sentence]]
+text = "Les oreillers étaient remplis de"
+jackpot = "miettes"
 
 [[sentence]]
 text = "Dans la douche, il y avait une"
-jackpot = "télévision"
+jackpot = "sirène"
 
 [[sentence]]
-text = "À la place de la clé, on m'a donné une"
-jackpot = "poupée"
+text = "Le tableau au-dessus du lit représentait un"
+jackpot = "iceberg"
 
 [[sentence]]
-text = "Sous mon lit, j'ai trouvé des"
-jackpot = "yeux"
+text = "Dans le minibar, il n'y avait que des"
+jackpot = "concombres"
 
 [[sentence]]
-text = "L'oreiller sentait la"
-jackpot = "fraise"
+text = "Notre voisin de chambre était un"
+jackpot = "junkie"
 
 [[sentence]]
-text = "Le groom de l'hôtel est déguisé en"
-jackpot = "gorille"
-
-[[sentence]]
-text = "Dans le minibar, j'ai trouvé une"
-jackpot = "seringue"
-
-[[sentence]]
-text = "Le restaurant de l'hôtel ne sert que des"
-jackpot = "crustacés"
-
-[[sentence]]
-text = "Le room service m'a apporté des"
-jackpot = "crevettes"
-
-[[sentence]]
-text = "La vue de ma chambre donne sur une"
-jackpot = "cathédrale"
+text = "Au petit-déjeuner, on nous a servi des"
+jackpot = "glaçons"

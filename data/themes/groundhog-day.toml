@@ -1,43 +1,44 @@
 name = "The groundhog has had enough"
 model = "unsloth/Qwen3-8B-Base-bnb-4bit"
 model_name = "Qwen3 8B"
+intro = "The groundhog is tired of predicting the weather."
 
 [[sentence]]
-text = "The groundhog came out of his hole holding a"
-jackpot = "flashlight"
+text = "This year, he came out of his hole holding a"
+jackpot = "towel"
 
 [[sentence]]
-text = "Every day, I wake up to the same"
-jackpot = "sound"
+text = "He was wearing a tiny"
+jackpot = "bikini"
 
 [[sentence]]
-text = "The town replaced the groundhog with a"
-jackpot = "moose"
+text = "He bit the mayor on the"
+jackpot = "tongue"
 
 [[sentence]]
-text = "He refuses to come out without his"
-jackpot = "umbrella"
+text = "He told the crowd that he wanted to become a"
+jackpot = "detective"
 
 [[sentence]]
-text = "The groundhog bit the"
-jackpot = "carpet"
+text = "The crowd threw"
+jackpot = "popcorn"
 
 [[sentence]]
 text = "His burrow is full of stolen"
-jackpot = "honey"
+jackpot = "underwear"
 
 [[sentence]]
-text = "His wife left him for a"
-jackpot = "boxer"
+text = "He refuses to work without his"
+jackpot = "calculator"
 
 [[sentence]]
-text = "The groundhog quit his job to become a"
-jackpot = "mermaid"
+text = "He escaped in a"
+jackpot = "taxi"
 
 [[sentence]]
-text = "The mayor dressed up as a"
-jackpot = "beggar"
+text = "He now lives in Florida with a"
+jackpot = "flamingo"
 
 [[sentence]]
-text = "The groundhog escaped in a"
-jackpot = "bucket"
+text = "Every night, he dreams of a giant"
+jackpot = "cheeseburger"

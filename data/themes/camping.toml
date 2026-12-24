@@ -2,43 +2,44 @@ name = "Vacances au camping"
 language = "fr"
 model = "unsloth/Meta-Llama-3.1-8B-bnb-4bit"
 model_name = "Llama 3.1 8B"
+intro = "On a passé les pires vacances de notre vie au camping."
 
 [[sentence]]
-text = "Cette année, on a planté la tente à côté d'un"
-jackpot = "supermarché"
+text = "On a planté la tente à côté d'un"
+jackpot = "cimetière"
+
+[[sentence]]
+text = "Papa avait oublié les sardines, alors on a utilisé des"
+jackpot = "concombres"
 
 [[sentence]]
 text = "Dans la tente, ça sentait le"
-jackpot = "fromage"
+jackpot = "putois"
 
 [[sentence]]
-text = "Le voisin de camping se promène toujours en"
-jackpot = "smoking"
+text = "Dans les douches, j'ai croisé un"
+jackpot = "gorille"
 
 [[sentence]]
-text = "La nuit, tonton ronfle comme un"
-jackpot = "phoque"
+text = "Au fond de la piscine, il y avait une"
+jackpot = "bouée"
 
 [[sentence]]
-text = "Dans les douches du camping, j'ai croisé un"
-jackpot = "nudiste"
+text = "Papa a fait cuire sur le barbecue un"
+jackpot = "canapé"
 
 [[sentence]]
-text = "Papa a essayé de faire cuire un"
-jackpot = "dinosaure"
+text = "Au karaoké, tonton était déguisé en"
+jackpot = "crocodile"
 
 [[sentence]]
-text = "Au fond de la piscine, il y avait un"
-jackpot = "hippopotame"
+text = "Le gardien du camping élève en secret des"
+jackpot = "dauphins"
 
 [[sentence]]
-text = "Au karaoké, tonton s'est déguisé en"
-jackpot = "poulpe"
-
-[[sentence]]
-text = "Maman a échangé la voiture contre un"
+text = "Un sanglier s'est enfui avec notre"
 jackpot = "poney"
 
 [[sentence]]
-text = "En partant, on a oublié mon"
-jackpot = "slip"
+text = "En partant, on a oublié ma"
+jackpot = "trottinette"

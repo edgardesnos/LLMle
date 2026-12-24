@@ -1,43 +1,44 @@
 name = "The unluckiest pirates"
 model = "unsloth/Meta-Llama-3.1-8B-bnb-4bit"
 model_name = "Llama 3.1 8B"
+intro = "We are the unluckiest pirates on the seven seas."
 
 [[sentence]]
 text = "Instead of a parrot, our captain has a"
 jackpot = "chihuahua"
 
 [[sentence]]
-text = "Our cook puts rum in his"
-jackpot = "pancakes"
+text = "His wooden leg is made from an old"
+jackpot = "lamppost"
 
 [[sentence]]
-text = "The map led us straight to a"
-jackpot = "bakery"
+text = "Our flag has a picture of a"
+jackpot = "moose"
 
 [[sentence]]
-text = "On the desert island, we found a"
-jackpot = "piano"
-
-[[sentence]]
-text = "The treasure chest was full of"
-jackpot = "bones"
-
-[[sentence]]
-text = "We were attacked by a giant"
-jackpot = "lobster"
+text = "The cook puts rum in his"
+jackpot = "lemonade"
 
 [[sentence]]
 text = "The mermaid turned out to be a"
-jackpot = "manatee"
+jackpot = "spy"
 
 [[sentence]]
 text = "The sea monster only wanted a"
-jackpot = "nap"
+jackpot = "cookie"
 
 [[sentence]]
-text = "The crew voted to replace the captain with a"
-jackpot = "puppet"
+text = "Our map was actually a drawing of a"
+jackpot = "potato"
 
 [[sentence]]
-text = "We traded the ship for a"
-jackpot = "camel"
+text = "The treasure chest was full of"
+jackpot = "bananas"
+
+[[sentence]]
+text = "We voted to replace the captain with a"
+jackpot = "goldfish"
+
+[[sentence]]
+text = "In the end, we traded the ship for a"
+jackpot = "hat"

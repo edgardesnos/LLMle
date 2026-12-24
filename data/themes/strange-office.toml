@@ -1,43 +1,44 @@
 name = "The strangest office"
 model = "unsloth/Meta-Llama-3.1-8B-bnb-4bit"
 model_name = "Llama 3.1 8B"
+intro = "I just started a new job at a very strange company."
 
 [[sentence]]
-text = "The boss comes to work on a"
-jackpot = "moped"
+text = "On my first day, the boss arrived on a"
+jackpot = "tricycle"
 
 [[sentence]]
-text = "The boss has a drawer full of"
-jackpot = "marbles"
-
-[[sentence]]
-text = "Somebody in the office stole my"
-jackpot = "yogurt"
-
-[[sentence]]
-text = "Our company secretly sells"
-jackpot = "electricity"
-
-[[sentence]]
-text = "The new intern is afraid of"
-jackpot = "germs"
-
-[[sentence]]
-text = "The printer only prints pictures of"
-jackpot = "mountains"
+text = "The receptionist is a retired"
+jackpot = "ballerina"
 
 [[sentence]]
 text = "Our company makes shoes for"
 jackpot = "astronauts"
 
 [[sentence]]
+text = "In the meeting room, there is a life-size statue of a"
+jackpot = "penguin"
+
+[[sentence]]
 text = "My colleague keeps a pet"
-jackpot = "cockroach"
+jackpot = "octopus"
+
+[[sentence]]
+text = "Somebody keeps stealing my"
+jackpot = "keyboard"
+
+[[sentence]]
+text = "Every Friday, we all have to dress up as"
+jackpot = "cavemen"
+
+[[sentence]]
+text = "The boss is terrified of"
+jackpot = "germs"
+
+[[sentence]]
+text = "We don't get paid in money, we get paid in"
+jackpot = "hugs"
 
 [[sentence]]
 text = "For my birthday, my colleagues gave me a"
-jackpot = "calendar"
-
-[[sentence]]
-text = "The basement of the building is full of"
-jackpot = "graffiti"
+jackpot = "goldfish"

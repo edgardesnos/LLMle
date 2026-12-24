@@ -1,43 +1,44 @@
 name = "A night at the movies"
 model = "unsloth/Meta-Llama-3.1-8B-bnb-4bit"
 model_name = "Llama 3.1 8B"
-
-[[sentence]]
-text = "The man in front of me was wearing a giant"
-jackpot = "diaper"
-
-[[sentence]]
-text = "Someone in the back row was eating a whole"
-jackpot = "pomegranate"
+intro = "Last night, I went to see the worst movie ever made."
 
 [[sentence]]
 text = "The popcorn tasted like"
-jackpot = "gunpowder"
+jackpot = "socks"
 
 [[sentence]]
-text = "The movie was filmed entirely in"
-jackpot = "Hawaii"
+text = "The hero of the movie was a talking"
+jackpot = "pineapple"
 
 [[sentence]]
-text = "My seat was covered in"
-jackpot = "sand"
+text = "The villain wanted to destroy all the"
+jackpot = "chocolate"
 
 [[sentence]]
-text = "The villain's secret weapon was a"
-jackpot = "clock"
+text = "His secret weapon was a"
+jackpot = "stapler"
+
+[[sentence]]
+text = "Somebody in the back row was loudly eating a"
+jackpot = "pomegranate"
+
+[[sentence]]
+text = "The special effects were made with"
+jackpot = "toothpicks"
+
+[[sentence]]
+text = "The big car chase was filmed with"
+jackpot = "helicopters"
+
+[[sentence]]
+text = "In the saddest scene, the hero says goodbye to his"
+jackpot = "horse"
 
 [[sentence]]
 text = "The hero defeats the villain with a"
-jackpot = "slingshot"
+jackpot = "corkscrew"
 
 [[sentence]]
-text = "The only survivor at the end is the"
-jackpot = "fox"
-
-[[sentence]]
-text = "Instead of popcorn, they were selling"
-jackpot = "lollipops"
-
-[[sentence]]
-text = "In the sequel, he comes back as a"
-jackpot = "policeman"
+text = "The director was sitting next to me, dressed as a"
+jackpot = "leprechaun"

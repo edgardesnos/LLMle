@@ -1,43 +1,44 @@
 name = "The last party of the year"
 model = "unsloth/Qwen3-8B-Base-bnb-4bit"
 model_name = "Qwen3 8B"
-
-[[sentence]]
-text = "At midnight, everyone kissed a"
-jackpot = "vampire"
+intro = "Our New Year's Eve party got completely out of control."
 
 [[sentence]]
 text = "The host was wearing a suit made of"
-jackpot = "vegetables"
+jackpot = "marshmallows"
 
 [[sentence]]
-text = "Instead of champagne, they served"
-jackpot = "juice"
+text = "Someone brought a live"
+jackpot = "llama"
 
 [[sentence]]
-text = "The DJ was replaced by a"
-jackpot = "politician"
+text = "Instead of champagne, we drank"
+jackpot = "antifreeze"
 
 [[sentence]]
-text = "The fireworks landed on the neighbour's"
-jackpot = "boat"
+text = "My aunt danced all night with a"
+jackpot = "walrus"
 
 [[sentence]]
-text = "My dance partner turned out to be a"
-jackpot = "lawyer"
+text = "Two guests were fighting over a"
+jackpot = "burrito"
 
 [[sentence]]
-text = "We counted down to midnight and then the"
-jackpot = "alarm"
+text = "The neighbours came to complain, dressed as"
+jackpot = "elves"
 
 [[sentence]]
-text = "On the balcony, two men were fighting over a"
-jackpot = "blanket"
-
-[[sentence]]
-text = "The party ended when somebody brought out the"
-jackpot = "saxophone"
+text = "By one in the morning, the bathtub was full of"
+jackpot = "garbage"
 
 [[sentence]]
 text = "I woke up the next morning next to a"
-jackpot = "goat"
+jackpot = "mannequin"
+
+[[sentence]]
+text = "My left shoe was full of"
+jackpot = "toothpaste"
+
+[[sentence]]
+text = "We will never be invited back because of the"
+jackpot = "stench"

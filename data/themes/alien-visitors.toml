@@ -1,43 +1,44 @@
 name = "Alien visitors"
 model = "unsloth/Qwen3-8B-Base-bnb-4bit"
 model_name = "Qwen3 8B"
+intro = "Last Tuesday, aliens landed in the middle of our village."
 
 [[sentence]]
-text = "The spaceship was shaped like a giant"
-jackpot = "hamburger"
-
-[[sentence]]
-text = "The aliens landed in the middle of a"
-jackpot = "picnic"
+text = "Their spaceship was shaped like a giant"
+jackpot = "turnip"
 
 [[sentence]]
 text = "They looked just like us, except for their"
 jackpot = "antlers"
 
 [[sentence]]
-text = "The aliens smelled faintly of"
+text = "They smelled faintly of"
 jackpot = "popcorn"
 
 [[sentence]]
-text = "They thought our leader was a"
-jackpot = "wizard"
+text = "They thought our mayor was a"
+jackpot = "werewolf"
 
 [[sentence]]
-text = "One of them fell in love with a"
-jackpot = "frog"
+text = "To celebrate, we baked them a cake made of"
+jackpot = "stardust"
 
 [[sentence]]
 text = "They traded their technology for a lifetime supply of"
-jackpot = "cheese"
+jackpot = "lasagna"
 
 [[sentence]]
-text = "They had crossed the galaxy just to steal our"
-jackpot = "socks"
+text = "They were terrified of our"
+jackpot = "toilets"
 
 [[sentence]]
-text = "The aliens abducted my"
-jackpot = "hamster"
+text = "They abducted my"
+jackpot = "teacher"
 
 [[sentence]]
-text = "Scientists now believe the aliens were actually"
-jackpot = "penguins"
+text = "Before leaving, they asked for our recipe for"
+jackpot = "crumpets"
+
+[[sentence]]
+text = "It turns out they had crossed the galaxy just to steal our"
+jackpot = "bicycles"

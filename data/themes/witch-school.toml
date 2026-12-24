@@ -1,43 +1,44 @@
 name = "The school for witches"
 model = "unsloth/Qwen3-8B-Base-bnb-4bit"
 model_name = "Qwen3 8B"
+intro = "I am the worst student at the school for witches."
 
 [[sentence]]
-text = "The headmistress turned the new boy into a"
-jackpot = "statue"
+text = "On the first day, I turned my teacher into a"
+jackpot = "tomato"
 
 [[sentence]]
-text = "On the first day, every student gets a magic"
-jackpot = "crayon"
+text = "My magic wand is actually a"
+jackpot = "flashlight"
 
 [[sentence]]
 text = "My broomstick was replaced by a"
-jackpot = "skateboard"
+jackpot = "toaster"
+
+[[sentence]]
+text = "All the other girls have a cat, but I have a"
+jackpot = "badger"
 
 [[sentence]]
 text = "The school lunch is always boiled"
-jackpot = "cauliflower"
+jackpot = "turnips"
 
 [[sentence]]
-text = "Our teacher keeps a jar of"
-jackpot = "buttons"
+text = "Now my best friend has the head of a"
+jackpot = "hyena"
 
 [[sentence]]
-text = "I failed my exam because my frog turned into a"
-jackpot = "weasel"
-
-[[sentence]]
-text = "The potion exploded and covered everyone in"
-jackpot = "vinegar"
-
-[[sentence]]
-text = "Her familiar isn't a cat but a"
-jackpot = "monkey"
+text = "I failed the exam because my frog turned into a"
+jackpot = "donkey"
 
 [[sentence]]
 text = "The magic mirror told me I looked like a"
-jackpot = "raccoon"
+jackpot = "goblin"
 
 [[sentence]]
-text = "The school song is about a"
-jackpot = "river"
+text = "As a punishment, I have to clean the"
+jackpot = "sewers"
+
+[[sentence]]
+text = "For the final exam, I accidentally summoned a"
+jackpot = "volcano"

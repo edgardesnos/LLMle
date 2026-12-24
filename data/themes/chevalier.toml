@@ -2,43 +2,44 @@ name = "Le chevalier maladroit"
 language = "fr"
 model = "unsloth/Qwen3-8B-Base-bnb-4bit"
 model_name = "Qwen3 8B"
+intro = "Le chevalier le plus maladroit du royaume part à l'aventure."
 
 [[sentence]]
 text = "Son armure est faite en"
-jackpot = "cire"
+jackpot = "chocolat"
 
 [[sentence]]
 text = "Il monte au combat sur une"
-jackpot = "mule"
-
-[[sentence]]
-text = "Le chevalier a perdu son"
-jackpot = "équilibre"
-
-[[sentence]]
-text = "Le dragon est allergique aux"
-jackpot = "parfums"
+jackpot = "girafe"
 
 [[sentence]]
 text = "Il a échangé son épée contre une"
-jackpot = "flûte"
+jackpot = "trompette"
 
 [[sentence]]
-text = "Le chevalier a une peur panique des"
-jackpot = "corbeaux"
+text = "En chemin, il a perdu son"
+jackpot = "caleçon"
 
 [[sentence]]
-text = "Au banquet, il a renversé la"
-jackpot = "soupière"
-
-[[sentence]]
-text = "La princesse l'a repoussé à cause de ses"
-jackpot = "lunettes"
+text = "Il a affronté une armée de"
+jackpot = "robots"
 
 [[sentence]]
 text = "La sorcière l'a transformé en"
-jackpot = "hérisson"
+jackpot = "écureuil"
+
+[[sentence]]
+text = "Le dragon est allergique aux"
+jackpot = "citrouilles"
+
+[[sentence]]
+text = "La princesse l'a repoussé à cause de ses"
+jackpot = "moustaches"
 
 [[sentence]]
 text = "À la place du Graal, il a rapporté une"
-jackpot = "patate"
+jackpot = "omelette"
+
+[[sentence]]
+text = "Il s'est finalement marié avec une"
+jackpot = "chèvre"

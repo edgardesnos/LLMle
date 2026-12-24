@@ -1,43 +1,44 @@
 name = "The dinosaurs are back"
 model = "unsloth/Meta-Llama-3.1-8B-bnb-4bit"
 model_name = "Llama 3.1 8B"
+intro = "The dinosaurs came back last summer, and nobody was ready."
 
 [[sentence]]
-text = "The dinosaur's favourite food is"
-jackpot = "broccoli"
+text = "The first one was found sleeping in a"
+jackpot = "hammock"
 
 [[sentence]]
-text = "The dinosaur ate my"
-jackpot = "pajamas"
+text = "It ate my"
+jackpot = "homework"
 
 [[sentence]]
-text = "The dinosaur sat on the"
-jackpot = "fence"
+text = "Scientists tried to stop them with"
+jackpot = "pesticides"
 
 [[sentence]]
-text = "My neighbour uses his dinosaur as a"
-jackpot = "wheelbarrow"
+text = "The T-rex turned out to be afraid of"
+jackpot = "butterflies"
 
 [[sentence]]
-text = "The dinosaur is allergic to"
-jackpot = "wool"
+text = "My neighbour uses his triceratops as a"
+jackpot = "surfboard"
 
 [[sentence]]
-text = "The raptor was wearing my"
-jackpot = "earrings"
+text = "A raptor got a job as a"
+jackpot = "therapist"
 
 [[sentence]]
-text = "Scientists tried to stop the dinosaurs with"
-jackpot = "salt"
+text = "My daughter keeps a baby dinosaur in the"
+jackpot = "sandbox"
 
 [[sentence]]
-text = "The T-rex can't reach his"
-jackpot = "hat"
+text = "We finally made peace by giving them our"
+jackpot = "lawn"
 
 [[sentence]]
-text = "We tried to hide from it in a"
-jackpot = "supermarket"
+text = "The biggest one now lives in the"
+jackpot = "Louvre"
 
 [[sentence]]
-text = "The dinosaurs died out because of"
-jackpot = "methane"
+text = "This time, they will go extinct because of"
+jackpot = "boredom"
