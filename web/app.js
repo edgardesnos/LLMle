@@ -452,6 +452,8 @@ function listAnswers(round, index, count) {
   }
   rows.forEach((row, i) => row.style.setProperty("--i", i)); // they appear one by one
   list.append(...rows);
+  // Ranks from 1000 on need a wider column, in every row so that the words line up.
+  list.toggleAttribute("data-deep", Math.max(count, (index ?? 0) + 1) >= 1000);
   $("more-words").hidden = count >= round.answers.length;
 }
 

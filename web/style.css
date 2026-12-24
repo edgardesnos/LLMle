@@ -1042,12 +1042,17 @@ html[data-hurry] #clock {
 #words li {
   position: relative;
   display: grid;
-  grid-template-columns: 1.85rem minmax(0, 1fr) 3.1rem 2.8rem;
+  grid-template-columns: var(--rank, 1.85rem) minmax(0, 1fr) 3.1rem 2.8rem;
   align-items: baseline;
   column-gap: 0.5rem;
   padding: 0.58rem 0.65rem 0.72rem;
   margin: 0 -0.65rem;
   border-radius: 3px;
+}
+
+/* Room for a rank of four digits */
+#words[data-deep] {
+  --rank: 2.35rem;
 }
 
 /* Full hairline baseline + proportional score bar underneath each answer */
@@ -1107,6 +1112,7 @@ html[data-hurry] #clock {
 }
 
 #words .rank {
+  white-space: nowrap;
   font-size: 0.88rem;
   font-weight: 600;
   color: var(--muted);
