@@ -162,8 +162,13 @@ let places = new Map(); // what moves down when answers are added, and where it 
 let listed = 0; // answers in the list before that
 let indent = 0; // where its words started
 
-/** Left edge of the words, which moves when the ranks get a fourth digit. */
-const wordsLeft = () => document.querySelector("#words .word").getBoundingClientRect().left;
+/** Where the words start in the list, which changes when the ranks get a fourth digit. */
+function wordsIndent() {
+  const list = document.getElementById("words");
+  const word = list.querySelector(".word");
+  // From the list, because a scrollbar that appears moves the whole page.
+  return word.getBoundingClientRect().left - list.getBoundingClientRect().left;
+}
 
 /** Tops of the player's row and what is below the list, measured from the list. */
 function measurePlaces() {
@@ -184,7 +189,7 @@ function measurePlaces() {
 document.addEventListener("lengthen", () => {
   places = measurePlaces(); // halfway through a slide, this is where things are now
   listed = document.querySelectorAll("#words li:not(.gap)").length;
-  indent = wordsLeft();
+  indent = wordsIndent();
 });
 
 /** Slide them down to their new places, while each new answer fades in once passed. */
@@ -207,18 +212,17 @@ document.addEventListener("lengthened", () => {
     slides.push(slide);
   }
 
-  const shift = indent - wordsLeft();
+  const shift = indent - wordsIndent();
   if (Math.abs(shift) >= 1) {
-    // Only the rows on screen: there are a thousand by now.
+    // Only the rows on screen: there are a thousand by now. This happens once in a list,
+    // so another press lets it finish.
     for (const word of document.querySelectorAll("#words .word")) {
       const { top, bottom } = word.getBoundingClientRect();
       if (bottom < 0 || top > innerHeight) continue;
-      slides.push(
-        word.animate([{ translate: `${shift}px 0` }, { translate: "0 0" }], {
-          duration: 350,
-          easing: "cubic-bezier(0.33, 1, 0.68, 1)",
-        }),
-      );
+      word.animate([{ translate: `${shift}px 0` }, { translate: "0 0" }], {
+        duration: 350,
+        easing: "cubic-bezier(0.33, 1, 0.68, 1)",
+      });
     }
   }
 
