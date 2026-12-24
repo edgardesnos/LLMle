@@ -52,7 +52,7 @@ export function untilTomorrow(now = new Date()) {
 export function midnightHere(locale, now = new Date()) {
   const next = new Date((calendarDay(now) + 1) * DAY);
   if (next.getHours() === 0 && next.getMinutes() === 0) return "";
-  return next.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" });
+  return next.toLocaleTimeString(locale, { timeStyle: "short" });
 }
 
 /** The streak after playing the puzzle of `day` on that day: { last, days }. */

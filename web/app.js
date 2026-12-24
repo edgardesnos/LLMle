@@ -282,6 +282,10 @@ function drawHow() {
   $("start").toggleAttribute("data-new", isNew);
 }
 
+/** The player's own variety of the language, as some have a 12-hour clock. */
+const clockStyle = () =>
+  navigator.languages.find((code) => code.slice(0, 2) === language) ?? text.locale;
+
 function showStart() {
   const done = results().length;
   const total = puzzle.rounds.length;
@@ -289,7 +293,7 @@ function showStart() {
   $("date").textContent = dateText(schedule.start, number, text.locale, { weekday: true });
   $("theme").textContent = curly(puzzle.theme);
   const reads = puzzle.intro ? text.readsIntro : text.readsSentence;
-  $("made").textContent = `${reads} ${text.made} ${text.daily(midnightHere(text.locale))}`;
+  $("made").textContent = `${reads} ${text.made} ${text.daily(midnightHere(clockStyle()))}`;
   $("opponent").textContent =
     isToday(number) ? text.today(model()) : text.earlier(model());
   drawHow();
@@ -633,7 +637,12 @@ async function share() {
 
 // ---- Wiring ---------------------------------------------------------------
 
-$("play").addEventListener("click", playNext);
+$("play").addEventListener("click", () => {
+  // The page may have been open since before a new puzzle came out.
+  const isOld = onTime && !results().length && dayNumber(schedule.start) !== openedOn;
+  if (isOld) loadNewDay();
+  else playNext();
+});
 $("next").addEventListener("click", playNext);
 $("more-words").addEventListener("click", showMoreAnswers);
 document.addEventListener("keydown", (event) => {

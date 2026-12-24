@@ -11,7 +11,7 @@ import hashlib
 import json
 import sys
 import tomllib
-from datetime import date, timedelta
+from datetime import UTC, date, datetime, timedelta
 from itertools import zip_longest
 from pathlib import Path
 
@@ -82,6 +82,7 @@ def as_lines(entries: list[dict[str, str]], indent: str) -> str:
 
 
 def main() -> None:
+    today = datetime.now(UTC).date()  # days change at midnight UTC, as in web/schedule.js
     sys.stdout.reconfigure(encoding="utf-8")
     calendar = tomllib.loads(CALENDAR.read_text("utf-8"))
     start = calendar["start"]
@@ -107,14 +108,14 @@ def main() -> None:
             if language not in entry:
                 continue
             if not entry[language]:
-                if date.today() <= entry["date"] <= end + timedelta(days=60):
+                if today <= entry["date"] <= end + timedelta(days=60):
                     print(f"   needs a puzzle: {entry['date']} {entry['day']}")
             elif entry["date"] > end:
                 print(f"   ready, but the puzzles run out before {entry['date']} {entry['day']}")
 
     target = PUZZLES / "schedule.json"
     if target.exists():
-        check_history(json.loads(target.read_text("utf-8")), schedule, date.today())
+        check_history(json.loads(target.read_text("utf-8")), schedule, today)
     lists = [f'  "{code}": {as_lines(schedule[code], "  ")}' for code in LANGUAGES]
     waiting = [f'    "{code}": {as_lines(later[code], "    ")}' for code in LANGUAGES]
     lists.append('  "later": {\n' + ",\n".join(waiting) + "\n  }")
