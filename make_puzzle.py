@@ -5,7 +5,9 @@
 
 A theme names a model and lists sentences without their last word. Give each one a
 `jackpot` from the candidates that --preview shows, or leave it out to get a random
-candidate. A French theme also has `language = "fr"`. Puzzles go to
+candidate. A French theme also has `language = "fr"`, and its sentences may end in a choice
+of articles, as in "Il cache {un/une}". Then words of both genders count, each as likely as
+its article times the word after it. Puzzles go to
 web/puzzles/<language>/<theme file name>.json. To give one a day, add it to
 data/calendar.toml and run make_schedule.py.
 """
@@ -14,6 +16,7 @@ import argparse
 import hashlib
 import json
 import random
+import re
 import sys
 import tomllib
 from pathlib import Path
@@ -29,6 +32,8 @@ CACHE = ROOT / "data" / "cache"
 
 # A deep search: a word that is missing from the ranking scores zero in the game.
 SEARCH = {"min_prob": 1e-5, "max_branches": 1000}
+# Several times faster and good enough to choose between drafts.
+QUICK_SEARCH = {"min_prob": 3e-4, "max_branches": 190, "max_pieces": 4}
 
 # Places (after merging) where a jackpot is unlikely but still findable.
 JACKPOT_RANKS = range(14, 40)
@@ -47,30 +52,75 @@ MIN_SECOND = 55  # points for the runner-up, or only the top answer pays well
 class CachedRanker:
     """Ranks sentences, loading the model only if one isn't in the cache."""
 
-    def __init__(self, model: str):
+    def __init__(self, model: str, search: dict = SEARCH):
         self.model = model
+        self.search = search
         self.ranker = None
 
-    def rank(self, sentence: str) -> tuple[list[tuple[str, float]], float]:
-        key = json.dumps([self.model, sentence, SEARCH])
+    def _load(self):
+        if self.ranker is None:
+            from word_ranker import WordRanker  # slow to import
+
+            self.ranker = WordRanker(self.model)
+        return self.ranker
+
+    def _cached(self, key: list, compute):
+        key = json.dumps(key)
         path = CACHE / f"{hashlib.sha256(key.encode()).hexdigest()[:16]}.json"
         if not path.exists():
-            if self.ranker is None:
-                from word_ranker import WordRanker  # slow to import
-
-                self.ranker = WordRanker(self.model)
-            ranking = self.ranker.rank(sentence, **SEARCH)
+            found = compute()
             CACHE.mkdir(parents=True, exist_ok=True)
-            words = [[w.word, w.prob] for w in ranking.words]
             # Written in two steps, so stopping halfway can't leave a broken file.
             partial = path.with_suffix(".tmp")
-            partial.write_text(json.dumps([words, ranking.one_word_mass]), "utf-8")
+            partial.write_text(json.dumps(found), "utf-8")
             partial.replace(path)
-        words, mass = json.loads(path.read_text("utf-8"))
+        return json.loads(path.read_text("utf-8"))
+
+    def rank(self, sentence: str) -> tuple[list[tuple[str, float]], float]:
+        def compute():
+            ranking = self._load().rank(sentence, **self.search)
+            return [[[w.word, w.prob] for w in ranking.words], ranking.one_word_mass]
+
+        words, mass = self._cached([self.model, sentence, self.search], compute)
         return [(word, prob) for word, prob in words], mass
 
+    def endings_probs(self, stem: str, endings: list[str]) -> list[float]:
+        key = [self.model, "endings", stem, endings]
+        return self._cached(key, lambda: self._load().endings_probs(stem, endings))
 
-def clean(words: list[tuple[str, float]], language: str = "en") -> list[Answer]:
+
+def split_choice(text: str) -> tuple[str, list[str]]:
+    """ "Il cache {un/une}" gives "Il cache " and both articles. Most sentences have none."""
+    if not (found := re.fullmatch(r"(.*)\{(.+/.+)\}", text)):
+        return text, []
+    return found[1], found[2].split("/")
+
+
+def combine(
+    parts: list[tuple[float, list[tuple[str, float]], float]],
+) -> tuple[list[tuple[str, float]], float, dict[str, int]]:
+    """Join the rankings after each article: (its chance, its words, its one-word mass).
+
+    Also gives the article that suits each word best, as its place in `parts`. The article's
+    own chance doesn't count there, or a likely "un" would give "un hyène".
+    """
+    total = sum(chance * mass for chance, _, mass in parts)
+    probs: dict[str, float] = {}
+    best: dict[str, tuple[float, int]] = {}
+    for which, (chance, words, mass) in enumerate(parts):
+        for word, prob in words:
+            share = chance * mass * prob / total
+            probs[word] = probs.get(word, 0.0) + share
+            fit = mass * prob
+            if fit > best.get(word, (0.0, which))[0]:
+                best[word] = (fit, which)
+    words = sorted(probs.items(), key=lambda item: item[1], reverse=True)
+    return words, total / sum(p[0] for p in parts), {w: which for w, (_, which) in best.items()}
+
+
+def clean(
+    words: list[tuple[str, float]], language: str = "en", genders: bool = False
+) -> list[Answer]:
     """Drop junk, join word forms and keep answers worth at least one point."""
     kept = []
     for word, prob in words:
@@ -83,12 +133,12 @@ def clean(words: list[tuple[str, float]], language: str = "en") -> list[Answer]:
             kept.append((word, prob))
     # Rescaled, so the shares of the answers that remain still add up to 100%.
     total = sum(prob for _, prob in kept)
-    answers = merge_forms(((word, prob / total) for word, prob in kept), language)
+    answers = merge_forms(((word, prob / total) for word, prob in kept), language, genders)
     if not answers:
         return []
     top = answers[0].prob
     answers = [a for i, a in enumerate(answers) if points_for(i, a.prob, top) >= 1]
-    return add_inflections(answers, language)
+    return add_inflections(answers, language, genders)
 
 
 def jackpot_candidates(answers: list[Answer]) -> list[str]:
@@ -150,31 +200,41 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("theme", type=Path, help="theme file (.toml)")
     parser.add_argument("--preview", action="store_true", help="show answers, write nothing")
+    parser.add_argument("--quick", action="store_true", help="faster preview, for drafts")
     args = parser.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
 
     theme = tomllib.loads(args.theme.read_text("utf-8"))
     language = theme.get("language", "en")
     intro = theme.get("intro")  # a line the model reads before every sentence
-    ranker = CachedRanker(theme["model"])
+    if args.quick and not args.preview:
+        parser.error("--quick is only for --preview")
+    ranker = CachedRanker(theme["model"], QUICK_SEARCH if args.quick else SEARCH)
     rounds = []
     for entry in theme["sentence"]:
-        words, mass = ranker.rank(prompt(entry["text"], intro))
-        answers = clean(words, language)
+        stem, endings = split_choice(entry["text"])
+        text = stem + "/".join(endings)  # what the page shows before the blank
+        if endings:
+            chances = ranker.endings_probs(prompt(stem, intro), endings)
+            ranked = [ranker.rank(prompt(stem + ending, intro)) for ending in endings]
+            words, mass, which = combine([(p, *r) for p, r in zip(chances, ranked)])
+        else:
+            words, mass = ranker.rank(prompt(text, intro))
+        answers = clean(words, language, genders=bool(endings))
         if args.preview:
-            preview(entry["text"], mass, answers)
+            preview(text, mass, answers)
             continue
         if warnings := problems(mass, answers):
-            print(f"Weak: {entry['text']} ___ ({', '.join(warnings)})")
-        rounds.append(
-            {
-                "sentence": entry["text"],
-                "jackpot": choose_jackpot(
-                    entry["text"], entry.get("jackpot"), answers, language
-                ),
-                "answers": [[a.word, list(a.forms), round(a.prob, 10)] for a in answers],
-            }
-        )
+            print(f"Weak: {text} ___ ({', '.join(warnings)})")
+        data = {
+            "sentence": text,
+            "jackpot": choose_jackpot(text, entry.get("jackpot"), answers, language),
+            "answers": [[a.word, list(a.forms), round(a.prob, 10)] for a in answers],
+        }
+        if endings:  # so the page can finish the sentence with each word's own article
+            data |= {"stem": stem, "endings": endings}
+            data["which"] = [which[a.word] for a in answers]
+        rounds.append(data)
     if args.preview:
         return
 

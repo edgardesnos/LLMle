@@ -87,6 +87,15 @@ class WordRanker:
         self.end_mask = self.end_mask.cuda()
         self.mark_mask = self.mark_mask.cuda()
 
+    def _tokens(self, text: str) -> list[int]:
+        # Models without a start token (Qwen) get a line break. Don't use their
+        # end-of-text token: it wrecks Qwen 8B ("Curiosity killed the author").
+        if self.tokenizer.bos_token_id is not None:
+            start = [self.tokenizer.bos_token_id]
+        else:
+            start = self.tokenizer.encode("\n", add_special_tokens=False)
+        return start + self.tokenizer.encode(text, add_special_tokens=False)
+
     def _logits(self, hidden: torch.Tensor, chunk: int = 16384) -> torch.Tensor:
         """Output scores in 32-bit.
 
@@ -98,12 +107,13 @@ class WordRanker:
         return torch.cat([hidden @ part.float().T for part in weight.split(chunk)], dim=-1)
 
     @torch.inference_mode()
-    def _expand(self, context_cache, branches, allowed, max_branches, batch_size=200):
+    def _expand(self, context_cache, branches, allowed, max_branches, batch_size=50):
         """Score one more token after each branch.
 
         Returns each branch's chance of ending the sentence, and the best
         continuations as (branch index, token, probability). Works batch by batch
-        and drops each probability table, to stay within 8 GB of GPU memory.
+        and drops each probability table, to stay within 8 GB of GPU memory. Bigger
+        batches are barely faster, and ten times slower once other programs use some of it.
         """
         ends, best = [], []
         for start in range(0, len(branches), batch_size):
@@ -135,13 +145,7 @@ class WordRanker:
         max_pieces: int = 6,
     ) -> Ranking:
         sentence = sentence.rstrip()  # the words searched for bring their own space
-        # Models without a start token (Qwen) get a line break. Don't use their
-        # end-of-text token: it wrecks Qwen 8B ("Curiosity killed the author").
-        if self.tokenizer.bos_token_id is not None:
-            context = [self.tokenizer.bos_token_id]
-        else:
-            context = self.tokenizer.encode("\n", add_special_tokens=False)
-        context += self.tokenizer.encode(sentence, add_special_tokens=False)
+        context = self._tokens(sentence)
 
         # The sentence is computed once and reused. Its last token is fed again
         # with every branch, so the first step needs no special case.
@@ -178,6 +182,25 @@ class WordRanker:
         ]
         words.sort(key=lambda w: w.prob, reverse=True)
         return Ranking(sentence, words, mass)
+
+    @torch.inference_mode()
+    def endings_probs(self, stem: str, endings: list[str]) -> list[float]:
+        """How likely the model is to continue the stem with each ending, such as "un"."""
+        # The endings may change how the stem's last letters are cut into tokens, as in
+        # "d'un", so compare from the first token that differs.
+        options = [self._tokens(stem + ending) for ending in endings]
+        shared = 0
+        shortest = min(map(len, options))
+        while shared < shortest - 1 and len({tokens[shared] for tokens in options}) == 1:
+            shared += 1
+        probs = []
+        for tokens in options:
+            ids = torch.tensor([tokens], device="cuda")
+            hidden = self.model.model(input_ids=ids).last_hidden_state[0]
+            scores = self._logits(hidden[shared - 1 : -1]).log_softmax(-1)
+            wanted = torch.tensor(tokens[shared:], device="cuda")
+            probs.append(scores.gather(1, wanted[:, None]).sum().exp().item())
+        return probs
 
 
 def main() -> None:

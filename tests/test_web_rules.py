@@ -172,6 +172,27 @@ def test_countdown_and_months():
     assert run_node(script) == ["5:42:10", "0:00:01", 1, "Janvier 2027", "December"]
 
 
+def test_sentences_with_a_choice_of_article():
+    script = """
+    import { articleOf, upTo, withoutArticle } from "./web/rules.js";
+    const smell = {
+      sentence: "Ça sent le/la", stem: "Ça sent ", endings: ["le", "la"], which: [0, 1],
+    };
+    const plain = { sentence: "Il cache des" };
+    console.log(JSON.stringify([
+      upTo(smell, 0), upTo(smell, 1), upTo(smell, null), upTo(plain, 0),
+      articleOf(smell, 0), articleOf(plain, 0),
+      withoutArticle("La mort", smell), withoutArticle("lard", smell), withoutArticle("la", smell),
+      withoutArticle("son ", smell), withoutArticle("à la menthe", smell),
+      withoutArticle("des os", plain), withoutArticle("une odeur", smell),
+    ]));
+    """
+    assert run_node(script) == [
+        "Ça sent le", "Ça sent la", "Ça sent le/la", "Il cache des", "le", "",
+        "mort", "lard", "la", "son ", "menthe", "des os", "odeur",
+    ]  # fmt: skip
+
+
 def test_all_days_puts_waiting_puzzles_on_their_date():
     script = """
     import { allDays } from "./web/schedule.js";

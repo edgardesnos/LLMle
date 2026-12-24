@@ -1,4 +1,6 @@
-import { isWord, match, normalise, score, titleFor, unpack } from "./rules.js";
+import {
+  articleOf, isWord, match, normalise, score, titleFor, unpack, upTo, withoutArticle,
+} from "./rules.js"; // prettier-ignore
 import {
   allDays, calendarDay, dateText, dayNumber, extendStreak, monthText, streakDays, todaysNumber,
   untilTomorrow,
@@ -353,7 +355,7 @@ function stopClock() {
 const isFiller = (word) => puzzle.fillers?.includes(normalise(word, language));
 
 function finish(timeUp) {
-  tidyWord();
+  tidyWord(true);
   const typed = $("word").value;
   const round = puzzle.rounds[results().length];
   const guess = match(typed, round, words, language);
@@ -392,7 +394,13 @@ function finish(timeUp) {
 function sentenceWith(round, result) {
   const word = element("span", curly(result.word), `yours word-in ${result.word ? "" : "empty"}`);
   if (!result.word) word.append(element("span", text.noWord, "unseen"));
-  return [`${curly(round.sentence)} `, element("span", [word, "."], "keep")];
+  return [`${curly(upTo(round, result.index))} `, element("span", [word, "."], "keep")];
+}
+
+/** The article before a listed answer, where the sentence leaves it open. */
+function article(round, index) {
+  const text = articleOf(round, index);
+  return text ? element("span", `${text} `, "article") : "";
 }
 
 function remark(result, round, timeUp) {
@@ -433,7 +441,7 @@ function showReveal(round, result, timeUp) {
   $("words").replaceChildren(
     ...ranks.map((rank, i) => {
       const [word, , prob] = answers[rank];
-      const label = element("span", curly(word), "word");
+      const label = element("span", [article(round, rank), curly(word)], "word");
       const worth = score({ index: rank }, round);
       const row = element("li", [
         element("span", `${rank + 1}`, "rank"),
@@ -453,7 +461,7 @@ function showReveal(round, result, timeUp) {
       return row;
     }),
   );
-  $("jackpot").replaceChildren(`${text.jackpotWas} `, element("b", curly(answers[jackpot][0])));
+  $("jackpot").replaceChildren(`${text.jackpotWas} `, element("b", [article(round, jackpot), curly(answers[jackpot][0])]));
   $("total").replaceChildren(`${text.total} `, element("b", `${sum(results())}`));
   $("next").textContent = done < total ? text.next : text.finish;
 
@@ -490,7 +498,8 @@ function drawStory() {
       word = element("span", [typed, seen, heard], "told-word");
       word.dataset.tier = tier;
     }
-    parts.push(`${curly(round.sentence)} `, word, ". ");
+    const index = version === "yours" ? result.index : 0;
+    parts.push(`${curly(upTo(round, index))} `, word, ". ");
   });
   $("story").replaceChildren(...parts);
 }
@@ -591,11 +600,17 @@ $("guess").addEventListener("submit", (event) => {
   event.preventDefault();
   finish(false);
 });
-/** Keep only what a word can contain, with the cursor where it was. */
-function tidyWord() {
+/**
+ * Keep only what a word can contain, with the cursor where it was. After "un/une" people
+ * may type the article too, so it can stay until the word is `done`.
+ */
+function tidyWord(done = false) {
   const input = $("word");
+  const round = puzzle.rounds[results().length] ?? {};
+  if (done) input.value = withoutArticle(input.value, round);
+  const unwanted = round.endings && !done ? /[^\p{L}\p{M}'’ -]/gu : /[^\p{L}\p{M}'’-]/gu;
   // One character per accented letter, whichever way the keyboard sends it.
-  const clean = (part) => part.normalize("NFC").replace(/[^\p{L}\p{M}'’-]/gu, "");
+  const clean = (part) => part.normalize("NFC").replace(unwanted, "");
   if (clean(input.value) !== input.value) {
     const cursor = clean(input.value.slice(0, input.selectionStart)).length;
     input.value = clean(input.value);
@@ -609,7 +624,7 @@ $("word").addEventListener("input", (event) => {
   else tidyWord();
   $("note").textContent = "";
 });
-$("word").addEventListener("compositionend", tidyWord);
+$("word").addEventListener("compositionend", () => tidyWord());
 $("languages").addEventListener("click", (event) => {
   const code = event.target.dataset.language;
   if (!code || code === language) return;

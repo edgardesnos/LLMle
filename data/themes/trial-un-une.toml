@@ -1,0 +1,45 @@
+name = "Mon voisin est louche"
+language = "fr"
+model = "unsloth/Qwen3-8B-Base-bnb-4bit"
+model_name = "Qwen3 8B"
+intro = "Mon voisin est vraiment très louche."
+
+[[sentence]]
+text = "Il ne sort jamais sans {son/sa}"
+jackpot = "perruque"
+
+[[sentence]]
+text = "Son chien ressemble à {un/une}"
+jackpot = "chèvre"
+
+[[sentence]]
+text = "Hier, il est venu m'emprunter {un/une}"
+jackpot = "cuillère"
+
+[[sentence]]
+text = "Sur le toit de sa voiture, il a attaché {un/une}"
+jackpot = "canapé"
+
+[[sentence]]
+text = "Son salon sent {le/la}"
+jackpot = "jambon"
+
+[[sentence]]
+text = "Dans sa baignoire vit {un/une}"
+jackpot = "sorcière"
+
+[[sentence]]
+text = "Son congélateur est rempli de"
+jackpot = "bonbons"
+
+[[sentence]]
+text = "Par la fenêtre, je l'ai vu danser avec {un/une}"
+jackpot = "balai"
+
+[[sentence]]
+text = "La police a trouvé chez lui {un/une}"
+jackpot = "violon"
+
+[[sentence]]
+text = "En déménageant, il m'a laissé {son/sa}"
+jackpot = "baignoire"

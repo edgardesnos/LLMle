@@ -1,6 +1,6 @@
 // A page for checking puzzles ahead of time. Nothing in the game links to it.
 
-import { pointsFor } from "./rules.js";
+import { articleOf, pointsFor } from "./rules.js";
 import { allDays, dateText, dayNumber } from "./schedule.js";
 
 const WORDS = 12; // shown for each sentence
@@ -45,16 +45,17 @@ function problems(answers) {
 
 const percent = (prob) => `${(prob * 100).toFixed(prob < 0.1 ? 1 : 0)}%`;
 
-function roundItem({ sentence, answers, jackpot }) {
+function roundItem(round) {
+  const { sentence, answers, jackpot } = round;
+  const full = (i) => `${articleOf(round, i)} ${answers[i][0]}`.trim();
   const word = (i) => {
-    const [text, , prob] = answers[i];
-    return [`${text} `, element("small", `${pointsFor(i, prob, answers[0][2])}`)];
+    return [`${full(i)} `, element("small", `${pointsFor(i, answers[i][2], answers[0][2])}`)];
   };
   const top = [...answers.slice(0, WORDS).keys()].flatMap((i) => [i ? ", " : "", ...word(i)]);
   const parts = [
     element("p", `${sentence} …`, "text"),
     element("p", top, "words"),
-    element("p", ["Jackpot: ", element("b", answers[jackpot][0]), `, number ${jackpot + 1} of ${answers.length}`], "words"),
+    element("p", ["Jackpot: ", element("b", full(jackpot)), `, number ${jackpot + 1} of ${answers.length}`], "words"),
   ];
   for (const text of problems(answers)) parts.push(element("p", text, "warning"));
   return element("li", parts);

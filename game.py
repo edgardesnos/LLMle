@@ -8,7 +8,7 @@ import math
 from collections.abc import Iterable
 from dataclasses import dataclass, replace
 
-from languages import is_word, normalise, plurals, singulars, words
+from languages import feminines, is_word, normalise, other_genders, plurals, singulars, words
 
 JACKPOT_POINTS = 150
 # Typos are only corrected towards answers worth at least this much. With hundreds
@@ -42,12 +42,16 @@ TIERS = [
 ]
 
 
-def merge_forms(ranking: Iterable[tuple[str, float]], language: str = "en") -> list[Answer]:
+def merge_forms(
+    ranking: Iterable[tuple[str, float]], language: str = "en", genders: bool = False
+) -> list[Answer]:
     """Join singular, plural and hyphenated forms, most likely answer first.
 
     Without this, "lion" and "lions" split their points and can both lose to a
-    word the model likes less.
+    word the model likes less. `genders` also joins "rival" and "rivale", for French
+    sentences that can end in either.
     """
+    pairs = feminines() if genders else {}
     ranking = [(word, normalise(word, language), prob) for word, prob in ranking]
     known: dict[str, float] = {}
     for _, form, prob in ranking:
@@ -57,7 +61,7 @@ def merge_forms(ranking: Iterable[tuple[str, float]], language: str = "en") -> l
         # "lives" could be "life" or "live": take the likelier. Repeat for chains
         # such as peoples, people, person.
         key = form
-        while options := singulars(key, language) & known.keys():
+        while options := (singulars(key, language) | {pairs.get(key)}) & known.keys():
             key = max(options, key=lambda option: (known[option], option))
         groups.setdefault(key, []).append((word, form, prob))
     answers = []
@@ -68,8 +72,10 @@ def merge_forms(ranking: Iterable[tuple[str, float]], language: str = "en") -> l
     return sorted(answers, key=lambda a: a.prob, reverse=True)
 
 
-def add_inflections(answers: list[Answer], language: str = "en") -> list[Answer]:
-    """Accept a singular or plural that the model itself didn't come up with.
+def add_inflections(
+    answers: list[Answer], language: str = "en", genders: bool = False
+) -> list[Answer]:
+    """Accept a singular, plural or other gender that the model itself didn't come up with.
 
     A form that fits two answers goes to the likelier one.
     """
@@ -77,7 +83,13 @@ def add_inflections(answers: list[Answer], language: str = "en") -> list[Answer]
     completed = []
     for answer in answers:
         extra = set()
-        for form in answer.forms:
+        forms = set(answer.forms)
+        if genders:  # first the other gender, so that it gets its plural below
+            for form in answer.forms:
+                forms |= singulars(form, language) & words(language)
+            forms |= set().union(*map(other_genders, forms))
+            extra = forms - set(answer.forms)
+        for form in forms:
             extra |= set(plurals(language).get(form, ()))
             extra |= singulars(form, language) & words(language)
         extra -= taken

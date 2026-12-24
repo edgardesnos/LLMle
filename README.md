@@ -32,6 +32,8 @@ Needs an NVIDIA GPU with about 8 GB of memory.
 
 For a French puzzle, add `language = "fr"` to the theme file. Write sentences that end just before the noun without le, la, de or que, because French shortens those before a vowel ("l'avion") and the blank would give that away.
 
+A French sentence can also end in a choice of articles, such as `"Il cache {un/une}"`. Then words of both genders count, and "voisin" and "voisine" are the same answer. To rank many drafts, add `--quick` to `--preview`.
+
 ## Put it online
 
 `web/` is a complete static site. It goes to Cloudflare Pages, which is free and needs [Node.js](https://nodejs.org/).
@@ -65,7 +67,7 @@ The answers are in the puzzle files, so a curious player can look them up, even 
 | `main.py` | The terminal game |
 | `game.py` | Rules: matching, typos and points |
 | `languages.py` | Plurals, spelling and filler words in English and French |
-| `make_words.py` | Builds the lists of real words in `web/words/` |
+| `make_words.py` | Builds the lists of real words in `web/words/` and of French feminines in `data/feminines.txt` |
 | `make_puzzle.py` | Turns a theme into a puzzle |
 | `make_schedule.py` | Decides which puzzle appears on which day, from `data/calendar.toml` |
 | `word_ranker.py` | Gets whole-word probabilities from a model |

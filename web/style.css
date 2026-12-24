@@ -1589,6 +1589,12 @@ html[data-hurry] #clock {
   vertical-align: bottom;
 }
 
+/* The article before an answer, in sentences that end in "un/une" */
+.article {
+  font-weight: 450;
+  color: var(--muted);
+}
+
 /* ---- Problem Screen ------------------------------------------------------ */
 
 #problem {

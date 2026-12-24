@@ -12,6 +12,8 @@ from pathlib import Path
 
 WORDS = Path(__file__).parent / "web" / "words"  # made by make_words.py
 
+FEMININES = Path(__file__).parent / "data" / "feminines.txt"  # also made by make_words.py
+
 # French short forms: "l'amour" and "amour" are the same answer.
 # web/rules.js has a copy of this; a test checks that they agree.
 ELISION = re.compile(r"^(?:l|d|j|m|t|s|n|c|qu|jusqu|lorsqu|puisqu|quoiqu)'(?=.)")
@@ -200,6 +202,27 @@ def _english_singulars(word: str) -> set[str]:
     elif word.endswith("ses") and word[:-1] not in words("en"):
         found.add(word[:-2])  # buses, but not teases, which would give "teas"
     return found
+
+
+@cache
+def feminines() -> dict[str, str]:
+    """French feminine forms and their masculine, normalised: "voisine" gives "voisin"."""
+    return dict(line.split(" ") for line in FEMININES.read_text("utf-8").split("\n"))
+
+
+@cache
+def masculines() -> dict[str, list[str]]:
+    """The other direction: "voisin" gives "voisine" and "voisines"."""
+    found: dict[str, list[str]] = {}
+    for feminine, masculine in feminines().items():
+        found.setdefault(masculine, []).append(feminine)
+    return found
+
+
+def other_genders(form: str) -> set[str]:
+    """French forms of the same noun in the other gender, normalised."""
+    masculine = feminines().get(form)
+    return {masculine} if masculine else set(masculines().get(form, ()))
 
 
 FRENCH_IRREGULAR = {

@@ -136,6 +136,28 @@ export function titleFor(total, best) {
   return TITLES.filter((from) => total >= from * best).length;
 }
 
+/**
+ * The article for answer `index`, where a sentence can end in several, such as "un/une".
+ * Empty for other sentences and for words the AI didn't think of.
+ */
+export function articleOf(round, index) {
+  return round.endings && index !== null ? round.endings[round.which[index]] : "";
+}
+
+/** The sentence up to answer `index`, with the article that goes with it. */
+export function upTo(round, index) {
+  const article = articleOf(round, index);
+  return article ? round.stem + article : round.sentence;
+}
+
+// Only with a word after it: "son" is also a noun, and phones add a space behind it.
+const TYPED_ARTICLE = /^\s*(?:une?|(?:de |à )?la|le|[mts](?:on|a)|du|au)\s+(?=\S)/i;
+
+/** Without an article typed before the word, where the sentence already has a choice of them. */
+export function withoutArticle(typed, round) {
+  return round.endings ? typed.replace(TYPED_ARTICLE, "") : typed;
+}
+
 export function score(guess, round) {
   if (guess.index === null) return { points: 0, tier: "miss" };
   if (guess.index === round.jackpot) return { points: JACKPOT_POINTS, tier: "jackpot" };
