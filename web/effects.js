@@ -320,8 +320,11 @@ function startClimb({ total, best, draw }) {
     const time = now - start;
     const before = shown.textContent;
     if (time < duration) {
-      // Picks up speed quickly, then takes its time near the end.
-      draw((along * (1 - Math.cos(Math.PI * (time / duration) ** 0.75))) / 2);
+      // Speeds up, then slows down into the score. On its way past the end it only
+      // speeds up, and hits the end of the line at full speed.
+      const t = time / duration;
+      const slowing = !leap && t > 0.5;
+      draw(along * (leap ? t ** 2 : slowing ? 1 - 2 * (1 - t) ** 2 : 2 * t ** 2));
     } else if (leap && time < duration + wait) {
       draw(along);
     } else if (leap && time < duration + wait + leap) {
