@@ -179,6 +179,7 @@
               <span data-text="chance"></span><span data-text="worth"></span>
             </p>
             <ol id="words" role="list"></ol>
+            <button type="button" id="more-words" data-text="moreWords"></button>
             <p id="jackpot"></p>
           </div>
 
@@ -192,8 +193,10 @@
           <div class="lead">
             <h1 id="outcome" tabindex="-1">
               <span id="end-theme"></span>
-              <span id="title"></span>
-              <span id="versus"></span>
+              <!-- The visible parts count up, so screen readers get the result on its own. -->
+              <span id="heard" class="unseen"></span>
+              <span id="title" aria-hidden="true"><span id="title-now"></span></span>
+              <span id="versus" aria-hidden="true"><b id="count"></b> <span id="against"></span></span>
             </h1>
             <div id="scale" aria-hidden="true">
               <div class="line"><span class="marker"></span></div>
@@ -212,7 +215,10 @@
               <button type="button" data-version="yours" data-text="yourStory"></button>
               <button type="button" data-version="machines" data-text="machineStory"></button>
             </div>
-            <p id="story"></p>
+            <div class="story">
+              <p id="story"></p>
+              <div id="about" role="tooltip" hidden></div>
+            </div>
             <div id="onwards">
               <p>
                 <span id="countdown"><span data-text="nextIn"></span> <b id="until"></b></span>

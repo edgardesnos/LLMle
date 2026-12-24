@@ -1,5 +1,6 @@
 // Tactile reveal effects for LLMle (editorial foil burst on jackpot,
-// crisp spark on bullseye, and snappy point roll-up).
+// crisp spark on bullseye, snappy point roll-up, and the climb from human
+// to machine on the final screen).
 // Purely cosmetic: the game works identically without this script, and
 // all effects stand down when prefers-reduced-motion is enabled.
 
@@ -20,9 +21,10 @@ function stopEffects() {
   }
 }
 
-/** Animate the numeric lead text node of #points without disturbing <small>. */
-function countUpPoints(target, duration, shouldPop) {
+/** Animate the numeric lead text node of #points without disturbing <small>, and the total. */
+function countUpPoints(target, total, duration, shouldPop) {
   const el = document.getElementById("points");
+  const sum = document.querySelector("#total b");
   if (!el || target <= 0) return;
   const textNode = el.firstChild;
   if (!textNode || textNode.nodeType !== Node.TEXT_NODE) return;
@@ -33,7 +35,9 @@ function countUpPoints(target, duration, shouldPop) {
   function step(now) {
     const t = Math.min(1, (now - start) / duration);
     const eased = 1 - Math.pow(1 - t, 3);
-    textNode.nodeValue = String(Math.round(target * eased));
+    const reached = Math.round(target * eased);
+    textNode.nodeValue = String(reached);
+    sum.textContent = String(total - target + reached);
     if (t < 1) {
       countFrame = requestAnimationFrame(step);
     } else {
@@ -48,8 +52,8 @@ function countUpPoints(target, duration, shouldPop) {
   countFrame = requestAnimationFrame(step);
 }
 
-/** Launch a short geometric foil burst anchored to the verdict plaque. */
-function launchBurst(tier) {
+/** Launch a short geometric foil burst anchored to the verdict plaque, or to `anchor`. */
+function launchBurst(tier, anchor = ".verdict-card") {
   if (!canvas || !ctx) return;
 
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -59,7 +63,7 @@ function launchBurst(tier) {
   canvas.height = Math.round(h * dpr);
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-  const card = document.querySelector(".verdict-card");
+  const card = document.querySelector(anchor);
   const rect = card ? card.getBoundingClientRect() : { left: w * 0.2, width: w * 0.6, top: h * 0.25, height: 120 };
   const originX = rect.left + rect.width * 0.45;
   const originY = rect.top + Math.min(rect.height * 0.45, 90);
@@ -144,24 +148,143 @@ function launchBurst(tier) {
   burstFrame = requestAnimationFrame(frame);
 }
 
+// ---- The final climb ------------------------------------------------------
+
+let climb = null; // { frame, skip } while the marker is moving
+
+function stopClimb() {
+  if (!climb) return;
+  cancelAnimationFrame(climb.frame);
+  climb.skip.abort();
+  climb = null;
+  document.getElementById("title").style.minHeight = "";
+  document.getElementById("count").style.minWidth = "";
+}
+
+/** Height of the tallest title on the way, so that the page below never moves. */
+function tallestTitle(total, draw) {
+  const title = document.getElementById("title");
+  let tallest = 0;
+  for (let i = 0; i <= 50; i++) {
+    const before = title.textContent;
+    draw((total * i) / 50);
+    if (title.textContent !== before || i === 0) {
+      tallest = Math.max(tallest, title.offsetHeight);
+    }
+  }
+  return tallest;
+}
+
+function land(total, draw) {
+  const title = document.getElementById("title");
+  const reserved = title.offsetHeight;
+  stopClimb();
+  draw(total);
+  const settled = title.offsetHeight;
+  if (reserved > settled) {
+    title.animate([{ minHeight: `${reserved}px` }, { minHeight: `${settled}px` }], {
+      duration: 260,
+      easing: "ease-out",
+    });
+  }
+  const marker = document.querySelector("#scale .marker");
+  const color = getComputedStyle(marker).backgroundColor;
+  marker.animate(
+    [
+      { scale: 1, boxShadow: `0 0 0 1.5px ${color}` },
+      { scale: 1.35, boxShadow: `0 0 0 7px ${color}`, offset: 0.35 },
+      { scale: 1, boxShadow: "0 0 0 16px transparent" },
+    ],
+    { duration: 520, easing: "ease-out" },
+  );
+  document
+    .getElementById("count")
+    .animate([{ scale: 1 }, { scale: 1.16, offset: 0.4 }, { scale: 1 }], {
+      duration: 320,
+      easing: "ease-out",
+    });
+}
+
+/**
+ * Move the marker from 0 to the total. `draw` shows any number of points with its
+ * title, so all three stay together. Past the best score without jackpots, the marker
+ * waits at the end of the line and then jumps off it.
+ */
+function startClimb({ total, best, draw }) {
+  stopClimb();
+  if (total <= 0) return;
+  const shown = document.getElementById("title-now");
+  const along = Math.min(total, best);
+  const duration = 1000 + 2200 * (along / best);
+  const wait = 380;
+  const leap = total > best ? 450 : 0;
+
+  document.getElementById("title").style.minHeight = `${tallestTitle(total, draw)}px`;
+  const count = document.getElementById("count");
+  count.style.minWidth = `${count.offsetWidth}px`; // or the text beside it moves
+  draw(0);
+  const skip = new AbortController();
+  climb = { frame: 0, skip };
+  let start = null;
+  let burst = false;
+
+  function step(now) {
+    start ??= now;
+    const time = now - start;
+    const before = shown.textContent;
+    if (time < duration) {
+      // Picks up speed quickly, then takes its time near the end.
+      draw((along * (1 - Math.cos(Math.PI * (time / duration) ** 0.75))) / 2);
+    } else if (leap && time < duration + wait) {
+      draw(along);
+    } else if (leap && time < duration + wait + leap) {
+      if (!burst) launchBurst("jackpot", "#scale .marker");
+      burst = true;
+      const t = (time - duration - wait) / leap;
+      draw(along + (total - along) * Math.max(1 - (1 - t) ** 3, 0.001));
+    } else {
+      return land(total, draw);
+    }
+    if (shown.textContent !== before) {
+      shown.animate([{ opacity: 0, translate: "0 0.22em" }, { opacity: 1, translate: "0 0" }], {
+        duration: 190,
+        easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+      });
+    }
+    climb.frame = requestAnimationFrame(step);
+  }
+  climb.frame = requestAnimationFrame(step);
+
+  // A tap or key skips to the result.
+  const finish = (event) => event.repeat || land(total, draw);
+  document.addEventListener("pointerdown", finish, { signal: skip.signal });
+  document.addEventListener("keydown", finish, { signal: skip.signal });
+}
+
+document.addEventListener("end", (event) => {
+  if (!reducedMotion.matches) startClimb(event.detail);
+});
+
 document.addEventListener("reveal", (event) => {
   stopEffects();
   if (reducedMotion.matches) return;
 
-  const { tier, points } = event.detail ?? {};
+  const { tier, points, total } = event.detail;
   if (tier === "jackpot") {
-    countUpPoints(points, 500, true);
+    countUpPoints(points, total, 500, true);
     launchBurst("jackpot");
   } else if (tier === "bullseye") {
-    countUpPoints(points, 340, true);
+    countUpPoints(points, total, 340, true);
     launchBurst("bullseye");
   } else if (points > 0) {
-    countUpPoints(points, 240, false);
+    countUpPoints(points, total, 240, false);
   }
 });
 
-// Clear canvas cleanly if the user navigates away from reveal quickly
+// Clear canvas cleanly if the user navigates away quickly
 const observer = new MutationObserver(() => {
-  if (document.body.dataset.screen !== "reveal") stopEffects();
+  const { screen } = document.body.dataset;
+  if (screen !== "reveal") stopEffects();
+  if (screen !== "end") stopClimb();
 });
 observer.observe(document.body, { attributes: true, attributeFilter: ["data-screen"] });

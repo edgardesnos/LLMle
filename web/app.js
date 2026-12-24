@@ -415,6 +415,58 @@ function remark(result, round, timeUp) {
   return parts.join(" ");
 }
 
+const TOP = 5; // answers shown after each sentence
+const MORE = 10; // answers added by each press of the button below them
+
+/** One of the AI's answers: its place, the word, its chance and its points. */
+function answerRow(round, rank, isYours) {
+  const [word, , prob] = round.answers[rank];
+  const label = element("span", [article(round, rank), curly(word)], "word");
+  const worth = score({ index: rank }, round);
+  const row = element("li", [
+    element("span", `${rank + 1}`, "rank"),
+    label,
+    element("span", percent(prob), "chance"),
+    element("span", `${worth.points}`, "worth"),
+  ]);
+  row.dataset.tier = worth.tier;
+  row.style.setProperty("--score", worth.points / 100);
+  if (isYours) {
+    row.classList.add("yours");
+    const mark = (sign) => element("span", sign, "unseen"); // for screen readers
+    label.append(" ", element("span", [mark("("), text.you, mark(")")], "you"));
+  }
+  return row;
+}
+
+/** Lengthen the list to `count` answers. The player's own comes last if it is further down. */
+function listAnswers(round, index, count) {
+  const list = $("words");
+  list.querySelector(".gap")?.remove();
+  const ranks = [...round.answers.keys()].slice(list.children.length, count);
+  const rows = ranks.map((rank) => answerRow(round, rank, rank === index));
+  if (index !== null && index >= count) {
+    const own = answerRow(round, index, true);
+    own.classList.add("gap");
+    rows.push(own);
+  }
+  rows.forEach((row, i) => row.style.setProperty("--i", i)); // they appear one by one
+  list.append(...rows);
+  // Far down the list, words are worth nothing.
+  $("more-words").hidden =
+    count >= round.answers.length || !score({ index: count }, round).points;
+}
+
+function showMoreAnswers(event) {
+  const played = results();
+  const count = $("words").querySelectorAll("li:not(.gap)").length + MORE;
+  listAnswers(puzzle.rounds[played.length - 1], played.at(-1).index, count);
+  const shown = $("words").querySelectorAll("li:not(.gap)").length;
+  $("announce").textContent = text.nowShown(shown);
+  // After a click, Enter should go on to the next sentence, not press this again.
+  if (event.detail) event.currentTarget.blur();
+}
+
 function showReveal(round, result, timeUp) {
   const { answers, jackpot } = round;
   const { index, points, tier } = result;
@@ -436,31 +488,8 @@ function showReveal(round, result, timeUp) {
   $("finished").replaceChildren(...sentenceWith(round, result));
   $("remark").textContent = remark(result, round, timeUp);
 
-  const ranks = [...answers.slice(0, 5).keys()];
-  if (index !== null && index >= 5) ranks.push(index);
-  $("words").replaceChildren(
-    ...ranks.map((rank, i) => {
-      const [word, , prob] = answers[rank];
-      const label = element("span", [article(round, rank), curly(word)], "word");
-      const worth = score({ index: rank }, round);
-      const row = element("li", [
-        element("span", `${rank + 1}`, "rank"),
-        label,
-        element("span", percent(prob), "chance"),
-        element("span", `${worth.points}`, "worth"),
-      ]);
-      row.dataset.tier = worth.tier;
-      row.style.setProperty("--score", worth.points / 100);
-      row.style.setProperty("--i", i);
-      if (rank === index) {
-        row.classList.add("yours");
-        const mark = (sign) => element("span", sign, "unseen"); // for screen readers
-        label.append(" ", element("span", [mark("("), text.you, mark(")")], "you"));
-      }
-      if (rank >= 5) row.classList.add("gap");
-      return row;
-    }),
-  );
+  $("words").replaceChildren();
+  listAnswers(round, index, TOP);
   $("jackpot").replaceChildren(`${text.jackpotWas} `, element("b", [article(round, jackpot), curly(answers[jackpot][0])]));
   $("total").replaceChildren(`${text.total} `, element("b", `${sum(results())}`));
   $("next").textContent = done < total ? text.next : text.finish;
@@ -470,18 +499,71 @@ function showReveal(round, result, timeUp) {
   void screen.offsetWidth; // restarts the animations
   screen.classList.add("arrive");
   $("result").focus({ preventScroll: true }); // screen readers start reading here
-  document.dispatchEvent(new CustomEvent("reveal", { detail: { tier, points, index } }));
+  document.dispatchEvent(new CustomEvent("reveal", { detail: { tier, points, total: sum(results()) } }));
 }
 
 // ---- The end --------------------------------------------------------------
 
 const best = () => 100 * puzzle.rounds.length;
-const title = () => text.titles[titleFor(sum(results()), best())];
+const titleAt = (points) => text.titles[titleFor(points, best())];
 
 let version = "yours"; // whose words the story shows
 
+/** What the card says about the word that ends sentence `i`. */
+function aboutWord(i) {
+  const round = puzzle.rounds[i];
+  const { answers } = round;
+  const result = results()[i];
+  const { index, points, tier } = result;
+  const worth = `${points} ${text.points(points)}`;
+  const place = (rank) =>
+    `${text.standing(rank + 1, answers.length)} (${percent(answers[rank][2])})`;
+  if (version === "machines") {
+    const word = result.word ? [article(round, index), curly(result.word)] : text.noWord;
+    return [
+      element("b", place(0)),
+      element("span", [`${text.yourWord} `, element("i", word), `, ${worth}`]),
+    ];
+  }
+  const lines = [element("b", `${text.tiers[tier]}, ${worth}`)];
+  lines.push(element("span", index === null ? remark(result, round, false) : place(index)));
+  if (index !== 0) {
+    const first = element("i", [article(round, 0), curly(answers[0][0])]);
+    lines.push(element("span", [`${text.aiFirst} `, first]));
+  }
+  return lines;
+}
+
+/** Highlight a word of the story and show its card, or nothing for null. */
+function pick(word) {
+  const card = $("about");
+  const before = $("story").querySelector(".picked");
+  if (word && word === before) return;
+  before?.classList.remove("picked");
+  before?.removeAttribute("aria-describedby");
+  $("steps").querySelector(".picked")?.classList.remove("picked");
+  card.hidden = !word;
+  if (!word) return;
+  word.classList.add("picked");
+  word.setAttribute("aria-describedby", "about");
+  $("steps").children[word.dataset.sentence]?.classList.add("picked");
+  card.replaceChildren(...aboutWord(Number(word.dataset.sentence)));
+
+  // Above the word, or below if the window has no room there.
+  const frame = card.parentElement.getBoundingClientRect();
+  const lines = word.getClientRects(); // two when the word is split over lines
+  const line = lines[0];
+  const above = line.top - card.offsetHeight - 12;
+  const top = above >= 0 ? above : lines[lines.length - 1].bottom + 12;
+  const middle = line.left + line.width / 2 - frame.left;
+  const left = Math.min(middle - card.offsetWidth / 2, frame.width - card.offsetWidth);
+  card.style.left = `${Math.max(left, 0)}px`;
+  card.style.top = `${top - frame.top}px`;
+}
+
 /** The ten sentences as one text, ending in the player's words or the AI's. */
 function drawStory() {
+  pick(null);
   for (const button of $("versions").children) {
     button.setAttribute("aria-pressed", button.dataset.version === version);
   }
@@ -498,6 +580,10 @@ function drawStory() {
       word = element("span", [typed, seen, heard], "told-word");
       word.dataset.tier = tier;
     }
+    word.dataset.sentence = i;
+    word.style.setProperty("--i", i);
+    word.tabIndex = 0;
+    word.setAttribute("role", "button");
     const index = version === "yours" ? result.index : 0;
     parts.push(`${curly(upTo(round, index))} `, word, ". ");
   });
@@ -511,24 +597,34 @@ function tickCountdown() {
   $("until").textContent = untilTomorrow();
 }
 
-function showEnd() {
+/** The title, number and marker for a total, or for a point on the way to it. */
+function drawTotal(points) {
+  const title = titleAt(points);
+  if ($("title-now").textContent !== title) {
+    $("title-now").textContent = title;
+    $("title").toggleAttribute("data-long", title.length > 15);
+  }
+  $("count").textContent = Math.round(points);
+  $("scale").style.setProperty("--at", Math.min(points / best(), 1));
+  $("scale").toggleAttribute("data-over", points > best());
+}
+
+/** `arriving` is false when the player only comes back from another page. */
+function showEnd(arriving = true) {
   const total = sum(results());
-  const pause = () => element("span", ". ", "unseen"); // for screen readers
-  $("end-theme").replaceChildren(curly(puzzle.theme), pause());
-  $("title").replaceChildren(title(), pause());
-  $("title").toggleAttribute("data-long", title().length > 15);
-  $("versus").replaceChildren(
-    element("b", `${total}`),
-    ` ${text.outOf(best())} ${text.against(model())}`,
-  );
-  $("scale").style.setProperty("--at", Math.min(total / best(), 1));
-  $("scale").toggleAttribute("data-over", total > best());
+  const against = `${text.outOf(best())} ${text.against(model())}`;
+  $("end-theme").replaceChildren(curly(puzzle.theme), element("span", ". ", "unseen"));
+  $("heard").textContent = `${titleAt(total)}. ${total} ${against}`;
+  $("against").textContent = against;
+  $("scale").toggleAttribute("data-beyond", total > best()); // room past the end
+  drawTotal(total);
   $("shared").textContent = "";
   $("share-text").hidden = true;
   $("back").hidden = !isPreview && (number === today() || !isToday(today()));
   $("versions").setAttribute("aria-label", text.story);
   version = "yours";
   drawStory();
+  $("story").classList.remove("swapped");
   drawSteps();
 
   const more = schedule[language].length > openedOn; // a puzzle tomorrow
@@ -545,13 +641,17 @@ function showEnd() {
     $("countdown").hidden = $("fresh").hidden = true;
   }
   $("outcome").focus({ preventScroll: true });
+  if (arriving) {
+    const detail = { total, best: best(), draw: drawTotal };
+    document.dispatchEvent(new CustomEvent("end", { detail }));
+  }
 }
 
 function shareText() {
   const list = results();
   const lines = [
     `LLMle ${language.toUpperCase()} ${trial ? "trial" : `#${number}`}: ${puzzle.theme}`,
-    `${title()}, ${sum(list)}/${best()}`,
+    `${titleAt(sum(list))}, ${sum(list)}/${best()}`,
     list.map(({ tier }) => SHARE_MARKS[tier]).join(""),
   ];
   if (location.protocol === "https:") {
@@ -586,6 +686,7 @@ async function share() {
 
 $("play").addEventListener("click", playNext);
 $("next").addEventListener("click", playNext);
+$("more-words").addEventListener("click", showMoreAnswers);
 document.addEventListener("keydown", (event) => {
   // Enter goes on to the next sentence. `repeat` is the press that sent the last
   // word, still held down. A focused button already handles Enter itself.
@@ -656,14 +757,38 @@ addEventListener("popstate", () => {
   }
   const n = wantedNumber();
   if (n !== number || !puzzle) open(n);
-  else if (leftFrom === "end" && saved.finished[key()]) showEnd();
+  else if (leftFrom === "end" && saved.finished[key()]) showEnd(false);
   else showStart();
 });
 $("versions").addEventListener("click", (event) => {
   if (!event.target.dataset.version) return;
+  if (event.target.dataset.version === version) return;
   version = event.target.dataset.version;
   drawStory();
+  $("story").classList.add("swapped"); // the new words appear one by one
 });
+// The words of the story can be hovered, tapped or reached with Tab.
+const toldWord = (event) => event.target.closest?.(".told-word") ?? null;
+$("story").addEventListener("pointerover", (event) => {
+  if (event.pointerType === "mouse") pick(toldWord(event));
+});
+$("story").addEventListener("pointerleave", (event) => {
+  if (event.pointerType === "mouse") pick($("story").querySelector(":focus-visible"));
+});
+$("story").addEventListener("focusin", (event) => pick(toldWord(event)));
+$("story").addEventListener("focusout", () => pick(null));
+$("story").addEventListener("click", (event) => pick(toldWord(event)));
+$("story").addEventListener("keydown", (event) => {
+  if (event.key === "Escape") pick(null);
+  else if (event.key === "Enter" || event.key === " ") {
+    event.preventDefault(); // Space would scroll
+    pick(toldWord(event));
+  }
+});
+document.addEventListener("pointerdown", (event) => {
+  if (!toldWord(event)) pick(null); // a tap elsewhere closes the card
+});
+addEventListener("resize", () => pick(null));
 $("again").addEventListener("click", () => {
   delete saved.results[key()];
   delete saved.finished[key()];

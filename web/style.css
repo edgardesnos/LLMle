@@ -242,7 +242,7 @@ html[data-hurry] #timer-bar {
   height: 3px;
   border-radius: 1.5px;
   background: var(--rule);
-  transition: height 0.25s ease, background-color 0.2s ease;
+  transition: opacity 0.15s ease;
 }
 
 #steps li.now {
@@ -297,6 +297,11 @@ html[data-hurry] #timer-bar {
   height: 6px;
   background: var(--obsidian);
   transform: translateX(-50%) rotate(45deg);
+}
+
+/* The sentence whose word is picked in the story */
+#steps:has(.picked) li:not(.picked) {
+  opacity: 0.3;
 }
 
 /* ---- Buttons & Focus ----------------------------------------------------- */
@@ -1174,6 +1179,13 @@ html[data-hurry] #clock {
   white-space: nowrap;
 }
 
+#words li[data-tier="jackpot"]::after { background: var(--tier-jackpot-bar); }
+
+#more-words {
+  margin-top: 0.5rem;
+  font-size: 0.94rem;
+}
+
 /* Jackpot reveal strip below Top 5 */
 #jackpot {
   display: flex;
@@ -1286,7 +1298,13 @@ html[data-hurry] #clock {
   margin-top: 0.55rem;
 }
 
+#title-now {
+  display: block;
+}
+
 #versus b {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
   font-family: var(--serif);
   font-weight: 800;
   font-size: 1.5rem;
@@ -1310,7 +1328,7 @@ html[data-hurry] #clock {
   background: linear-gradient(var(--ink) 0 0) 0 / calc(var(--at) * 100%) no-repeat var(--rule);
 }
 
-#scale[data-over] .line {
+#scale[data-beyond] .line {
   margin-right: 2.2rem;
 }
 
@@ -1330,6 +1348,7 @@ html[data-hurry] #clock {
 #scale[data-over] .marker {
   left: calc(100% + 1.4rem);
   background: var(--tier-jackpot-bar);
+  transition: left 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 #scale p {
@@ -1417,10 +1436,14 @@ html[data-hurry] #clock {
   color: var(--muted);
 }
 
+/* A picked word fills up from its underline. The tier inks are dark enough for light text. */
 .told-word {
   font-weight: 750;
   padding: 0 0.18em;
-  background: var(--paper);
+  cursor: default;
+  -webkit-tap-highlight-color: transparent;
+  background: linear-gradient(var(--fill, var(--ink)) 0 0) 0 100% / 100% 0 no-repeat var(--paper);
+  transition: background-size 0.2s cubic-bezier(0.22, 1, 0.36, 1), color 0.12s ease;
   border-bottom: 3px solid var(--told, #bdb6a8);
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
@@ -1432,6 +1455,16 @@ html[data-hurry] #clock {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
   color: var(--muted);
+  transition: color 0.12s ease;
+}
+
+.told-word.picked {
+  background-size: 100% 100%;
+  color: var(--paper);
+}
+
+.told-word.picked sup {
+  color: inherit;
 }
 
 .told-word .none {
@@ -1439,18 +1472,63 @@ html[data-hurry] #clock {
   font-weight: 500;
 }
 
-.told-word[data-tier="miss"]     { --told: var(--tier-miss-bar); }
-.told-word[data-tier="longshot"] { --told: var(--tier-longshot-bar); }
-.told-word[data-tier="close"]    { --told: var(--tier-close-bar); }
-.told-word[data-tier="good"]     { --told: var(--tier-good-bar); }
-.told-word[data-tier="great"]    { --told: var(--tier-great-bar); }
-.told-word[data-tier="bullseye"] { --told: var(--tier-bullseye); }
-.told-word[data-tier="jackpot"]  { --told: var(--tier-jackpot-bar); }
+.told-word[data-tier="miss"]     { --told: var(--tier-miss-bar); --fill: var(--tier-miss); }
+.told-word[data-tier="longshot"] { --told: var(--tier-longshot-bar); --fill: var(--tier-longshot); }
+.told-word[data-tier="close"]    { --told: var(--tier-close-bar); --fill: var(--tier-close); }
+.told-word[data-tier="good"]     { --told: var(--tier-good-bar); --fill: var(--tier-good); }
+.told-word[data-tier="great"]    { --told: var(--tier-great-bar); --fill: var(--tier-great); }
+.told-word[data-tier="bullseye"] { --told: var(--tier-bullseye); --fill: var(--tier-bullseye); }
+.told-word[data-tier="jackpot"]  { --told: var(--tier-jackpot-bar); --fill: var(--tier-jackpot-gold); }
 
-.told-word[data-tier="jackpot"],
-.told-word[data-tier="jackpot"] sup {
-  background: var(--obsidian);
+.told-word[data-tier="jackpot"] {
+  background-color: var(--obsidian);
   color: var(--tier-jackpot-gold);
+}
+
+.told-word[data-tier="jackpot"] sup {
+  color: inherit;
+}
+
+.told-word[data-tier="jackpot"].picked {
+  color: var(--obsidian);
+}
+
+/* The card about a picked word. The mouse passes through it to the words below. */
+.story {
+  position: relative;
+}
+
+#about {
+  position: absolute;
+  z-index: 20;
+  display: grid;
+  gap: 0.1rem;
+  width: max-content;
+  max-width: min(100%, 21rem);
+  padding: 0.6rem 0.8rem 0.65rem;
+  background: var(--ink);
+  color: #d8d2c6;
+  border-radius: 4px;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  pointer-events: none;
+}
+
+#about b {
+  font-family: var(--serif);
+  font-size: 1.02rem;
+  font-weight: 750;
+  color: var(--paper);
+}
+
+#about i {
+  font-family: var(--serif);
+  font-weight: 650;
+  color: var(--paper);
+}
+
+#about .article {
+  color: inherit;
 }
 
 #onwards {
@@ -1797,6 +1875,41 @@ html[data-hurry] #clock {
     animation: row-in 0.3s ease-out 0.34s backwards;
   }
 
+  #about {
+    animation: row-in 0.16s ease-out;
+  }
+
+  #story.swapped .told-word {
+    animation: miss-settle 0.24s ease-out backwards;
+    animation-delay: calc(var(--i, 0) * 28ms);
+  }
+
+  /* The strip on top: the next mark draws itself, and a played one grows to its height. */
+  [data-screen="round"] #steps li.now {
+    animation: gauge-fill 0.4s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    transform-origin: left center;
+  }
+
+  [data-screen="reveal"] #steps li.now {
+    animation: mark-up 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s backwards;
+    transform-origin: center bottom;
+  }
+
+  /* Only a fade: the clock is running and phones have the keyboard open. */
+  #sentence {
+    animation: miss-settle 0.2s ease-out;
+  }
+
+  #start .lead > *,
+  #start .actions {
+    animation: row-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  #start .lead > :nth-child(2) { animation-delay: 0.05s; }
+  #start .lead > :nth-child(3) { animation-delay: 0.12s; }
+  #start .lead > :nth-child(4) { animation-delay: 0.18s; }
+  #start .actions { animation-delay: 0.24s; }
+
   #points.pop {
     animation: score-pop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
   }
@@ -1849,6 +1962,11 @@ html[data-hurry] #clock {
   @keyframes row-in {
     from { opacity: 0; transform: translateY(5px); }
     to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes mark-up {
+    from { transform: scaleY(0.2); }
+    to { transform: scaleY(1); }
   }
 
   @keyframes score-pop {
