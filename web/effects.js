@@ -148,6 +148,62 @@ function launchBurst(tier, anchor = ".verdict-card") {
   burstFrame = requestAnimationFrame(frame);
 }
 
+// ---- A longer list of answers ---------------------------------------------
+
+const SLIDE = 650;
+let places = new Map(); // what moves down when answers are added, and where it was
+let listed = 0; // answers in the list before that
+
+/** Tops of the player's row and what is below the list, measured from the list. */
+function measurePlaces() {
+  const list = document.getElementById("words");
+  const from = list.getBoundingClientRect().top;
+  const moving = {
+    own: list.querySelector(".yours"),
+    button: document.getElementById("more-words"),
+    jackpot: document.getElementById("jackpot"),
+  };
+  return new Map(
+    Object.entries(moving)
+      .filter(([, node]) => node && !node.hidden)
+      .map(([name, node]) => [name, { node, top: node.getBoundingClientRect().top - from }]),
+  );
+}
+
+document.addEventListener("lengthen", () => {
+  places = measurePlaces(); // halfway through a slide, this is where things are now
+  listed = document.querySelectorAll("#words li:not(.gap)").length;
+});
+
+/** Slide them down to their new places, while each new answer fades in once passed. */
+document.addEventListener("lengthened", () => {
+  if (reducedMotion.matches) return;
+  const now = measurePlaces();
+  for (const [name, { node, top }] of now) {
+    const before = places.get(name)?.top ?? top;
+    if (Math.abs(before - top) < 1) continue;
+    if (name === "own") node.classList.add("moved");
+    node.animate(
+      [
+        { translate: `0 ${before - top}px`, zIndex: 1 },
+        { translate: "0 0", zIndex: 1 },
+      ],
+      { duration: SLIDE, easing: "cubic-bezier(0.33, 1, 0.68, 1)" }, // 1 - (1 - t)³
+    );
+  }
+
+  const edge = now.has("button") ? "button" : "jackpot";
+  const start = places.get(edge).top;
+  const distance = now.get(edge).top - start;
+  const list = document.getElementById("words");
+  const from = list.getBoundingClientRect().top;
+  for (const row of [...list.children].slice(listed)) {
+    const passed = (row.getBoundingClientRect().bottom - from - start) / distance;
+    const share = Math.min(Math.max(passed, 0), 1);
+    row.style.setProperty("--wait", `${Math.round(SLIDE * (1 - Math.cbrt(1 - share)))}ms`);
+  }
+});
+
 // ---- The final climb ------------------------------------------------------
 
 let climb = null; // { frame, skip } while the marker is moving

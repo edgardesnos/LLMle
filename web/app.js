@@ -460,7 +460,9 @@ function listAnswers(round, index, count) {
 function showMoreAnswers(event) {
   const played = results();
   const count = $("words").querySelectorAll("li:not(.gap)").length + MORE;
+  document.dispatchEvent(new CustomEvent("lengthen")); // effects.js notes where things are
   listAnswers(puzzle.rounds[played.length - 1], played.at(-1).index, count);
+  document.dispatchEvent(new CustomEvent("lengthened"));
   const shown = $("words").querySelectorAll("li:not(.gap)").length;
   $("announce").textContent = text.nowShown(shown);
   // After a click, Enter should go on to the next sentence, not press this again.

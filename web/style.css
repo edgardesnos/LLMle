@@ -1824,12 +1824,18 @@ html[data-hurry] #clock {
 
   .arrive #words li {
     animation: row-in 0.28s ease-out backwards;
-    animation-delay: calc(var(--i, 0) * 45ms + 70ms);
+    animation-delay: calc(var(--wait, var(--i, 0) * 45ms) + 70ms);
   }
 
   .arrive #words li::after {
     animation: gauge-fill 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-    animation-delay: calc(var(--i, 0) * 45ms + 140ms);
+    animation-delay: calc(var(--wait, var(--i, 0) * 45ms) + 140ms);
+  }
+
+  /* The player's row slides to its new place in a longer list, see effects.js. */
+  .arrive #words li.moved,
+  .arrive #words li.moved::after {
+    animation: none;
   }
 
   .arrive #jackpot {
