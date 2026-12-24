@@ -58,7 +58,7 @@ export const TEXT = {
     draw: "Let the AI pick",
     aiSimplified: "This is a game, and a gross oversimplification.",
     tokens: ["marsh", "mallow"], // how Llama 3.1 really splits it
-    aiReally: (tokens) => ["Real AIs pick tokens, often just pieces of words (", tokens, "), and have many other ways to choose, some looking several tokens ahead."],
+    aiReally: (tokens) => ["In reality, AIs pick tokens, often just pieces of words (", tokens, "), and there are many other ways to choose, some looking several tokens ahead."],
     play: "Play",
     resume: (n) => `Continue at sentence ${n}`,
     seeResult: "See your result",
@@ -182,7 +182,7 @@ export const TEXT = {
     draw: "Laisser l’IA choisir",
     aiSimplified: "C’est un jeu, et c’est extrêmement simplifié.",
     tokens: ["cro", "issant"],
-    aiReally: (tokens) => ["Les vraies IA choisissent des tokens, souvent des bouts de mots (", tokens, "), et il existe bien d’autres méthodes, dont certaines regardent plusieurs tokens à l’avance."],
+    aiReally: (tokens) => ["En réalité, les IA choisissent des tokens, souvent des bouts de mots (", tokens, "), et il existe bien d’autres méthodes, dont certaines regardent plusieurs tokens à l’avance."],
     play: "Jouer",
     resume: (n) => `Reprendre à la phrase ${n}`,
     seeResult: "Voir ton résultat",
