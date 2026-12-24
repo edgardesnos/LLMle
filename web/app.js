@@ -452,9 +452,7 @@ function listAnswers(round, index, count) {
   }
   rows.forEach((row, i) => row.style.setProperty("--i", i)); // they appear one by one
   list.append(...rows);
-  // Far down the list, words are worth nothing.
-  $("more-words").hidden =
-    count >= round.answers.length || !score({ index: count }, round).points;
+  $("more-words").hidden = count >= round.answers.length;
 }
 
 function showMoreAnswers(event) {
