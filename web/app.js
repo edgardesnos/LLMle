@@ -269,6 +269,7 @@ function bar(word, rank, points, tier) {
     element("span", text.rank(rank), "rank"),
     " ",
     element("b", word),
+    element("span", tier === "jackpot" ? `, ${text.tiers.jackpot},` : "", "unseen"),
     element("span", "", "track"),
     " ",
     element("span", [`${points}`, element("span", ` ${text.points(points)}`, "unseen")], "worth"),
@@ -286,7 +287,6 @@ function drawSquares() {
       square.dataset.word = word;
       square.dataset.chance = chance;
       if (i < 3) square.dataset.place = i + 1; // these have their own colour
-      square.classList.toggle("odd", i % 2 === 1); // tells it from the next word
       return square;
     }),
   );
@@ -315,8 +315,9 @@ function drawWord() {
   $("squares").classList.add("done");
   $("ai").querySelector(".gap").textContent = word;
   const rounded = chance >= 0.95 ? text.percent(Math.round(chance)) : percent(chance / 100);
-  $("drawn").replaceChildren(element("b", word), ` ${rounded}`);
+  $("drawn").textContent = rounded;
   document.dispatchEvent(new CustomEvent("draw", { detail: { word } })); // see effects.js
+  return `${word}, ${rounded}`;
 }
 
 /** Newcomers see an example before the Play button. Later it folds away below it. */
@@ -324,7 +325,8 @@ function drawHow() {
   const isNew = !saved.started && !Object.keys(saved.results).length;
   const { sentence, words, jackpot } = text.example;
   for (const node of document.querySelectorAll(".example")) {
-    node.replaceChildren(`${sentence} `, element("span", element("span", text.missing, "unseen"), "gap"), ".");
+    const gap = element("span", element("span", text.missing, "unseen"), "gap");
+    node.replaceChildren(`${sentence} `, element("span", [gap, "."], "keep"));
   }
   $("bars").replaceChildren(
     ...words.map(([word, rank, points]) => bar(word, rank, points, tierFor(points))),
@@ -778,7 +780,9 @@ $("versions").addEventListener("click", (event) => {
   drawStory();
   $("story").classList.add("swapped"); // its sentences appear one by one
 });
-$("draw").addEventListener("click", drawWord);
+$("draw").addEventListener("click", () => {
+  $("announce").textContent = drawWord(); // for screen readers
+});
 // The first word comes by itself, to show what the button does.
 $("ai").addEventListener("toggle", () => {
   if ($("ai").open && !$("squares").classList.contains("done")) drawWord();

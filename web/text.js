@@ -166,7 +166,7 @@ export const TEXT = {
     aiSimplified: "C’est extrêmement simplifié.",
     pieces: ["can", "ap", "é"],
     aiPieces: "L’IA choisit des morceaux de mots, pas des mots entiers.",
-    aiNumbers: "nombres servent à choisir chaque morceau.",
+    aiNumbers: "Autant de nombres servent à choisir chaque morceau.",
     aiUnknown: "Même les chercheurs n’en comprennent qu’une partie.",
     aiRaw: "Les IA du jeu ne sont pas des chatbots. Elles continuent simplement le texte, sans connaître le thème.",
     play: "Jouer",

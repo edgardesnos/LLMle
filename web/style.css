@@ -540,6 +540,7 @@ main > section {
 }
 
 #bars .rank {
+  white-space: nowrap;
   font-size: 0.85rem;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
@@ -596,9 +597,6 @@ main > section {
 #start [data-place="2"] { --square: var(--tier-good-bar); }
 #start [data-place="3"] { --square: var(--tier-longshot-bar); }
 
-#squares .odd:not([data-place]) {
-  opacity: 0.62;
-}
 
 #squares.done i:not(.won) {
   opacity: 0.25;
@@ -664,14 +662,16 @@ main > section {
 
 #start #drawn {
   margin-top: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  white-space: nowrap;
 }
 
 .drawing #drawn {
   opacity: 0;
 }
 
-#shares b,
-#drawn b {
+#shares b {
   font-family: var(--serif);
 }
 

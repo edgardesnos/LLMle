@@ -194,28 +194,30 @@ for (const details of document.querySelectorAll("#start details")) {
 // ---- The AI picks a word ---------------------------------------------------
 
 let hops = 0; // the timer of the next hop
+let settle = () => {}; // puts the word that was drawn in the sentence
 
 function stopDraw() {
   clearTimeout(hops);
+  settle();
+  settle = () => {};
   document.getElementById("ai").classList.remove("drawing");
   document.querySelector("#squares .hop")?.classList.remove("hop");
 }
 
 /** Hop over the squares, slower and slower, before showing the word that was drawn. */
 document.addEventListener("draw", ({ detail: { word } }) => {
+  settle = () => {}; // the last word is no longer the one
   stopDraw();
   if (reducedMotion.matches) return;
   const squares = [...document.getElementById("squares").children];
   const gap = document.querySelector("#ai .gap");
   document.getElementById("ai").classList.add("drawing");
+  settle = () => (gap.textContent = word);
   let wait = 45;
   const hop = () => {
     if (!squares[0].isConnected) return stopDraw(); // the page was drawn again
     document.querySelector("#squares .hop")?.classList.remove("hop");
-    if (wait > 210) {
-      gap.textContent = word;
-      return stopDraw();
-    }
+    if (wait > 210) return stopDraw();
     const square = squares[Math.floor(Math.random() * squares.length)];
     square.classList.add("hop");
     gap.textContent = square.dataset.word;
@@ -455,6 +457,7 @@ const observer = new MutationObserver(() => {
   const { screen } = document.body.dataset;
   if (screen !== "reveal") stopEffects();
   if (screen !== "end") stopClimb();
+  if (screen !== "start") stopDraw();
   if (screen !== "start") for (const details of [...folds.keys()]) stopFolding(details);
 });
 observer.observe(document.body, { attributes: true, attributeFilter: ["data-screen"] });
