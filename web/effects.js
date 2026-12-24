@@ -255,10 +255,15 @@ function startClimb({ total, best, draw }) {
   }
   climb.frame = requestAnimationFrame(step);
 
-  // A tap or key skips to the result.
-  const finish = (event) => event.repeat || land(total, draw);
-  document.addEventListener("pointerdown", finish, { signal: skip.signal });
-  document.addEventListener("keydown", finish, { signal: skip.signal });
+  // A tap or key skips to the result, but not the one that opened this screen. On
+  // release, because the buttons may move up and a press must still hit them.
+  const finish = () => start !== null && land(total, draw);
+  document.addEventListener("pointerup", finish, { signal: skip.signal });
+  document.addEventListener(
+    "keydown",
+    ({ key, repeat }) => !repeat && ["Enter", " ", "Escape"].includes(key) && finish(),
+    { signal: skip.signal },
+  );
 }
 
 document.addEventListener("end", (event) => {

@@ -465,6 +465,7 @@ function showMoreAnswers(event) {
   $("announce").textContent = text.nowShown(shown);
   // After a click, Enter should go on to the next sentence, not press this again.
   if (event.detail) event.currentTarget.blur();
+  else if ($("more-words").hidden) $("next").focus(); // or the keyboard loses its place
 }
 
 function showReveal(round, result, timeUp) {
@@ -552,9 +553,9 @@ function pick(word) {
   // Above the word, or below if the window has no room there.
   const frame = card.parentElement.getBoundingClientRect();
   const lines = word.getClientRects(); // two when the word is split over lines
-  const line = lines[0];
-  const above = line.top - card.offsetHeight - 12;
-  const top = above >= 0 ? above : lines[lines.length - 1].bottom + 12;
+  const above = lines[0].top - card.offsetHeight - 12;
+  const line = above >= 0 ? lines[0] : lines[lines.length - 1];
+  const top = above >= 0 ? above : line.bottom + 12;
   const middle = line.left + line.width / 2 - frame.left;
   const left = Math.min(middle - card.offsetWidth / 2, frame.width - card.offsetWidth);
   card.style.left = `${Math.max(left, 0)}px`;
@@ -769,11 +770,12 @@ $("versions").addEventListener("click", (event) => {
 });
 // The words of the story can be hovered, tapped or reached with Tab.
 const toldWord = (event) => event.target.closest?.(".told-word") ?? null;
+const tabbedWord = () => $("story").querySelector(":focus-visible");
 $("story").addEventListener("pointerover", (event) => {
-  if (event.pointerType === "mouse") pick(toldWord(event));
+  if (event.pointerType === "mouse") pick(toldWord(event) ?? tabbedWord());
 });
 $("story").addEventListener("pointerleave", (event) => {
-  if (event.pointerType === "mouse") pick($("story").querySelector(":focus-visible"));
+  if (event.pointerType === "mouse") pick(tabbedWord());
 });
 $("story").addEventListener("focusin", (event) => pick(toldWord(event)));
 $("story").addEventListener("focusout", () => pick(null));
@@ -783,6 +785,8 @@ $("story").addEventListener("keydown", (event) => {
   else if (event.key === "Enter" || event.key === " ") {
     event.preventDefault(); // Space would scroll
     pick(toldWord(event));
+    // Screen readers may have read the word before its card was there.
+    $("announce").textContent = [...$("about").children].map((line) => line.textContent).join(". ");
   }
 });
 document.addEventListener("pointerdown", (event) => {
