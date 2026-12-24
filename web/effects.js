@@ -155,6 +155,36 @@ function launchBurst(tier, anchor = ".verdict-card") {
   burstFrame = requestAnimationFrame(frame);
 }
 
+// ---- Unfolding the explanations -------------------------------------------
+
+/** Browsers show and hide the text of a <details> at once. This moves its height. */
+for (const details of document.querySelectorAll("#start details")) {
+  const summary = details.querySelector("summary");
+  let folding = null;
+  summary.addEventListener("click", (event) => {
+    if (reducedMotion.matches) return;
+    event.preventDefault();
+    const from = details.offsetHeight; // halfway, if it is still moving
+    const opening = !details.open || details.classList.contains("closing");
+    folding?.cancel();
+    details.classList.toggle("closing", !opening);
+    details.open = true; // its text must stay visible until it is folded
+    const folded = summary.offsetHeight + details.offsetHeight - details.clientHeight;
+    const to = opening ? details.offsetHeight : folded;
+    folding = details.animate(
+      [
+        { height: `${from}px`, overflow: "hidden" },
+        { height: `${to}px`, overflow: "hidden" },
+      ],
+      { duration: 320, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
+    );
+    folding.onfinish = () => {
+      details.open = opening;
+      details.classList.remove("closing");
+    };
+  });
+}
+
 // ---- A longer list of answers ---------------------------------------------
 
 const SLIDE = 650;

@@ -279,6 +279,7 @@ function drawHow() {
     ),
   );
   $("how").open = isNew;
+  $("ai").open = false;
   $("start").toggleAttribute("data-new", isNew);
 }
 
@@ -293,7 +294,8 @@ function showStart() {
   $("date").textContent = dateText(schedule.start, number, text.locale, { weekday: true });
   $("theme").textContent = curly(puzzle.theme);
   const reads = puzzle.intro ? text.readsIntro : text.readsSentence;
-  $("made").textContent = `${reads} ${text.made} ${text.daily(midnightHere(clockStyle()))}`;
+  $("made").textContent = `${reads} ${text.made}`;
+  $("daily").textContent = text.daily(midnightHere(clockStyle()));
   $("opponent").textContent =
     isToday(number) ? text.today(model()) : text.earlier(model());
   drawHow();
