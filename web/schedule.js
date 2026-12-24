@@ -16,6 +16,24 @@ export function dayNumber(start, now = new Date()) {
   return calendarDay(now) - startDay(start) + 1;
 }
 
+/** The day of puzzle `n` as in an address, such as "2026-12-24". */
+export const dayText = (start, n) => dateOf(start, n).toISOString().slice(0, 10);
+
+/**
+ * The puzzle that the end of an address asks for, or null. Links have a day, so they
+ * still work if puzzles are added before the first one. The first links had a number.
+ */
+export function askedNumber(start, search) {
+  const asked = new URLSearchParams(search);
+  const day = asked.get("day");
+  if (/^\d{4}-\d\d-\d\d$/.test(day ?? "")) {
+    const n = startDay(day) - startDay(start) + 1;
+    return dayText(start, n) === day ? n : null; // no 45 November
+  }
+  const n = Number(asked.get("n"));
+  return Number.isInteger(n) && n >= 1 ? n + startDay("2026-12-23") - startDay(start) : null;
+}
+
 const dateOf = (start, n) => new Date((startDay(start) + n - 1) * DAY);
 
 /** The date of puzzle `n`, written out. The year only appears if it isn't this one. */

@@ -1,0 +1,45 @@
+name = "Les voisins sont des vampires"
+language = "fr"
+model = "unsloth/Qwen3-8B-Base-bnb-4bit"
+model_name = "Qwen3 8B"
+intro = "Une famille de vampires a emménagé en face de chez nous."
+
+[[sentence]]
+text = "Ils sont arrivés à minuit dans {un/une}"
+jackpot = "caddie"
+
+[[sentence]]
+text = "À la place d'un chien, ils ont {un/une}"
+jackpot = "moustique"
+
+[[sentence]]
+text = "Dans leur jardin, ils font pousser des"
+jackpot = "aubergines"
+
+[[sentence]]
+text = "Ils sont venus nous emprunter {un/une}"
+jackpot = "tondeuse"
+
+[[sentence]]
+text = "La grand-mère a trois cents ans et fait encore {du/de la}"
+jackpot = "skateboard"
+
+[[sentence]]
+text = "Au dîner, ils nous ont servi des"
+jackpot = "glaçons"
+
+[[sentence]]
+text = "Ils boivent du sang avec {un/une}"
+jackpot = "tétine"
+
+[[sentence]]
+text = "Ils sont allergiques aux"
+jackpot = "aspirateurs"
+
+[[sentence]]
+text = "Le facteur est entré et il est ressorti avec {un/une}"
+jackpot = "barbe"
+
+[[sentence]]
+text = "Papa se protège avec {un/une}"
+jackpot = "parasol"

@@ -1,0 +1,45 @@
+name = "La pire compagnie aérienne"
+language = "fr"
+model = "unsloth/mistral-7b-v0.3-bnb-4bit"
+model_name = "Mistral 7B"
+intro = "La semaine dernière, j'ai voyagé avec la pire compagnie aérienne du monde."
+
+[[sentence]]
+text = "À la sécurité, on m'a confisqué {mon/ma}"
+jackpot = "déodorant"
+
+[[sentence]]
+text = "J'étais assis à côté d'{un/une}"
+jackpot = "singe"
+
+[[sentence]]
+text = "Mon voisin ronflait comme {un/une}"
+jackpot = "buffle"
+
+[[sentence]]
+text = "Le repas était composé de"
+jackpot = "croquettes"
+
+[[sentence]]
+text = "En plein vol, on a perdu {un/une}"
+jackpot = "porte"
+
+[[sentence]]
+text = "Les toilettes étaient occupées par {un/une}"
+jackpot = "perroquet"
+
+[[sentence]]
+text = "Un des moteurs a été remplacé par {un/une}"
+jackpot = "vélo"
+
+[[sentence]]
+text = "Pour alléger l'avion, on a jeté les"
+jackpot = "armoires"
+
+[[sentence]]
+text = "Le copilote était en fait {un/une}"
+jackpot = "chimpanzé"
+
+[[sentence]]
+text = "Ma valise est revenue remplie de"
+jackpot = "neige"

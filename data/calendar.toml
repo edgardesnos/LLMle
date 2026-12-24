@@ -2,8 +2,12 @@
 #
 # Add new everyday puzzles at the end of their list and give special days only future
 # dates. Then puzzles that are already out never move.
+#
+# The game went online on 23 December 2026. The ten days before that were added later, so
+# that there are past puzzles to play. To add more of them, move `start` back and put as
+# many puzzles at the front of both lists.
 
-start = 2026-12-23
+start = 2026-12-13
 
 # Special days. `en` and `fr` name the puzzle. Leave a language out if it doesn't
 # celebrate the day, and use "" for a puzzle that still has to be made: until then an
@@ -44,6 +48,16 @@ special = [
 # Every other day takes the next one from here.
 [everyday]
 en = [
+  "submarine",
+  "goat-mayor",
+  "fake-doctor",
+  "pet-dragon",
+  "cooking-contest",
+  "desert-island",
+  "worst-detective",
+  "vampire-neighbours",
+  "worst-airline",
+  "garden-gnomes",
   "strange-office",
   "alien-visitors",
   "worst-superhero",
@@ -69,6 +83,16 @@ en = [
   "road-trip",
 ]
 fr = [
+  "papa-bricole",
+  "ile-deserte",
+  "anniversaire-rate",
+  "concours-de-cuisine",
+  "nains-de-jardin",
+  "pire-compagnie-aerienne",
+  "chevre-maire",
+  "faux-medecin",
+  "voisins-vampires",
+  "dragon-de-compagnie",
   "ski",
   "extraterrestres",
   "vie-secrete-de-mamie",

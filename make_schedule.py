@@ -12,7 +12,6 @@ import json
 import sys
 import tomllib
 from datetime import UTC, date, datetime, timedelta
-from itertools import zip_longest
 from pathlib import Path
 
 ROOT = Path(__file__).parent
@@ -58,16 +57,18 @@ def check(everyday: list[str], special: dict[date, str], start: date) -> None:
         raise SystemExit(f"Special days before the start: {', '.join(early)}")
 
 
+def by_date(schedule: dict, language: str) -> dict[date, str]:
+    start = date.fromisoformat(schedule["start"])
+    return {start + timedelta(days=i): e["name"] for i, e in enumerate(schedule[language])}
+
+
 def check_history(old: dict, new: dict, today: date) -> None:
     """Refuse a plan that changes a puzzle that is already out. Links and scores use it."""
-    if old["start"] != new["start"]:
-        return  # a new start is a deliberate reset
-    out = (today - date.fromisoformat(new["start"])).days + 1
     for language in LANGUAGES:
-        names = [[entry["name"] for entry in plan[language][: max(out, 0)]] for plan in (old, new)]
-        for day, (before, after) in enumerate(zip_longest(*names), 1):
-            if before is not None and before != after:
-                raise SystemExit(f"{language} day {day} is already out as {before}, not {after}")
+        before, after = by_date(old, language), by_date(new, language)
+        for day, name in before.items():
+            if day <= today and after.get(day) != name:
+                raise SystemExit(f"{language} {day} is already out as {name}, not {after.get(day)}")
 
 
 def entry_for(language: str, name: str) -> dict[str, str]:

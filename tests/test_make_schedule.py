@@ -29,13 +29,17 @@ def test_adding_everyday_puzzles_never_moves_earlier_ones():
 
 
 def test_puzzles_that_are_out_cannot_move():
-    def schedule(*names):
-        return {"start": "2026-12-24", "en": [{"name": n} for n in names], "fr": []}
+    def schedule(*names, start="2026-12-24"):
+        return {"start": start, "en": [{"name": n} for n in names], "fr": []}
 
     old = schedule("a", "b", "c")
     check_history(old, schedule("a", "b", "x", "c"), date(2026, 12, 25))
-    with pytest.raises(SystemExit, match="day 2 is already out as b"):
+    with pytest.raises(SystemExit, match="2026-12-25 is already out as b"):
         check_history(old, schedule("a", "x", "b"), date(2026, 12, 25))
+    # Earlier days may be added, as long as every date keeps its puzzle.
+    check_history(old, schedule("y", "z", "a", "b", start="2026-12-22"), date(2026, 12, 25))
+    with pytest.raises(SystemExit, match="2026-12-24 is already out as a"):
+        check_history(old, schedule("y", "a", "b", start="2026-12-22"), date(2026, 12, 25))
 
 
 def test_two_special_days_on_one_date_are_refused():

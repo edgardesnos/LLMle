@@ -1,0 +1,45 @@
+name = "Le concours de cuisine"
+language = "fr"
+model = "unsloth/Meta-Llama-3.1-8B-bnb-4bit"
+model_name = "Llama 3.1 8B"
+intro = "Le concours de cuisine du village a viré au cauchemar."
+
+[[sentence]]
+text = "Ma tante a fait un gâteau en forme de"
+jackpot = "pentagone"
+
+[[sentence]]
+text = "Le curé a rempli sa tarte de"
+jackpot = "pétards"
+
+[[sentence]]
+text = "Quelqu'un avait remplacé le sucre par {du/de la}"
+jackpot = "dynamite"
+
+[[sentence]]
+text = "La soupe avait un goût de"
+jackpot = "goudron"
+
+[[sentence]]
+text = "Un juge a trouvé dans son assiette {un/une}"
+jackpot = "punaise"
+
+[[sentence]]
+text = "Un autre juge s'est étouffé avec {un/une}"
+jackpot = "éponge"
+
+[[sentence]]
+text = "Le soufflé a explosé et a recouvert le public de"
+jackpot = "plumes"
+
+[[sentence]]
+text = "Le maire a reçu en pleine figure {un/une}"
+jackpot = "pastèque"
+
+[[sentence]]
+text = "Le trophée a été volé par {un/une}"
+jackpot = "sirène"
+
+[[sentence]]
+text = "Finalement, le gagnant était {un/une}"
+jackpot = "crabe"

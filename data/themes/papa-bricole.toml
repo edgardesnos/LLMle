@@ -1,0 +1,45 @@
+name = "Papa bricole"
+language = "fr"
+model = "unsloth/Meta-Llama-3.1-8B-bnb-4bit"
+model_name = "Llama 3.1 8B"
+intro = "Papa a décidé de rénover la maison tout seul."
+
+[[sentence]]
+text = "Il a commencé par démolir {le/la}"
+jackpot = "baignoire"
+
+[[sentence]]
+text = "Il a bouché le trou avec {un/une}"
+jackpot = "matelas"
+
+[[sentence]]
+text = "Il s'est cloué la main à {un/une}"
+jackpot = "placard"
+
+[[sentence]]
+text = "Dans le mur, il a trouvé {un/une}"
+jackpot = "cadavre"
+
+[[sentence]]
+text = "Derrière le papier peint, il y avait {un/une}"
+jackpot = "monstre"
+
+[[sentence]]
+text = "Il a installé les toilettes dans {le/la}"
+jackpot = "véranda"
+
+[[sentence]]
+text = "Quand on allume la lumière, on entend {un/une}"
+jackpot = "ronflement"
+
+[[sentence]]
+text = "Maintenant, du robinet, il coule {du/de la}"
+jackpot = "champagne"
+
+[[sentence]]
+text = "Maman lui a jeté à la figure {un/une}"
+jackpot = "serpillière"
+
+[[sentence]]
+text = "Maman est partie vivre avec {un/une}"
+jackpot = "hippie"

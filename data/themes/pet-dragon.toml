@@ -1,0 +1,44 @@
+name = "My pet dragon"
+model = "unsloth/Qwen3-8B-Base-bnb-4bit"
+model_name = "Qwen3 8B"
+intro = "I accidentally adopted a dragon."
+
+[[sentence]]
+text = "The man at the market told me it was a"
+jackpot = "gargoyle"
+
+[[sentence]]
+text = "He hatched from an egg in my"
+jackpot = "shoe"
+
+[[sentence]]
+text = "I named him after my"
+jackpot = "hometown"
+
+[[sentence]]
+text = "He sleeps on a pile of"
+jackpot = "kittens"
+
+[[sentence]]
+text = "He refuses to eat anything except"
+jackpot = "pickles"
+
+[[sentence]]
+text = "I tried to hide him under a"
+jackpot = "trashcan"
+
+[[sentence]]
+text = "I told the neighbors that he was a"
+jackpot = "chipmunk"
+
+[[sentence]]
+text = "He is too big now and lives in the"
+jackpot = "dungeon"
+
+[[sentence]]
+text = "He fell in love with a"
+jackpot = "squirrel"
+
+[[sentence]]
+text = "We chased the knight away with a"
+jackpot = "vase"

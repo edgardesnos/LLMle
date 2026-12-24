@@ -1,0 +1,44 @@
+name = "The worst detective"
+model = "unsloth/Qwen3-8B-Base-bnb-4bit"
+model_name = "Qwen3 8B"
+intro = "The worst detective in the country is investigating a murder."
+
+[[sentence]]
+text = "He arrived at the crime scene on a"
+jackpot = "mule"
+
+[[sentence]]
+text = "He slipped on the"
+jackpot = "cheese"
+
+[[sentence]]
+text = "He forgot his magnifying glass, so he used a"
+jackpot = "teapot"
+
+[[sentence]]
+text = "In the victim's pocket, he found a"
+jackpot = "receipt"
+
+[[sentence]]
+text = "He questioned a parrot, a butler, and a"
+jackpot = "violinist"
+
+[[sentence]]
+text = "He disguised himself as a"
+jackpot = "corpse"
+
+[[sentence]]
+text = "He followed the wrong man to a"
+jackpot = "disco"
+
+[[sentence]]
+text = "He interrogated the suspect with a"
+jackpot = "candlestick"
+
+[[sentence]]
+text = "According to him, the murderer is a"
+jackpot = "vegetarian"
+
+[[sentence]]
+text = "In the end, the murderer confessed to a"
+jackpot = "fish"

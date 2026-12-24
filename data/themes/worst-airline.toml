@@ -1,0 +1,44 @@
+name = "The worst airline in the world"
+model = "unsloth/Meta-Llama-3.1-8B-bnb-4bit"
+model_name = "Llama 3.1 8B"
+intro = "Last week, I flew with the worst airline in the world."
+
+[[sentence]]
+text = "My ticket was printed on a"
+jackpot = "scroll"
+
+[[sentence]]
+text = "The security guard confiscated my"
+jackpot = "lipstick"
+
+[[sentence]]
+text = "I had to sit next to a"
+jackpot = "clown"
+
+[[sentence]]
+text = "The pilot was wearing a"
+jackpot = "tutu"
+
+[[sentence]]
+text = "There was no seat belt, so they gave me a"
+jackpot = "whistle"
+
+[[sentence]]
+text = "The only movie on board was about"
+jackpot = "cockroaches"
+
+[[sentence]]
+text = "One of the engines was replaced by a"
+jackpot = "turkey"
+
+[[sentence]]
+text = "The pilot asked the passengers if anyone had a"
+jackpot = "map"
+
+[[sentence]]
+text = "We were supposed to land in Paris, but we landed in"
+jackpot = "Minsk"
+
+[[sentence]]
+text = "As an apology, they sent me a"
+jackpot = "fruitcake"
