@@ -9,12 +9,8 @@ text = "À la sécurité, on m'a confisqué {mon/ma}"
 jackpot = "déodorant"
 
 [[sentence]]
-text = "Le pilote portait {un/une}"
-jackpot = "jupe"
-
-[[sentence]]
 text = "J'étais assis à côté d'{un/une}"
-jackpot = "vache"
+jackpot = "singe"
 
 [[sentence]]
 text = "Mon voisin ronflait comme {un/une}"
@@ -25,12 +21,16 @@ text = "Le repas était composé de"
 jackpot = "croquettes"
 
 [[sentence]]
+text = "En plein vol, on a perdu {un/une}"
+jackpot = "porte"
+
+[[sentence]]
 text = "Les toilettes étaient occupées par {un/une}"
-jackpot = "dauphin"
+jackpot = "perroquet"
 
 [[sentence]]
 text = "Un des moteurs a été remplacé par {un/une}"
-jackpot = "grenouille"
+jackpot = "vélo"
 
 [[sentence]]
 text = "Pour alléger l'avion, on a jeté les"
@@ -42,4 +42,4 @@ jackpot = "chimpanzé"
 
 [[sentence]]
 text = "Ma valise est revenue remplie de"
-jackpot = "crabes"
+jackpot = "neige"

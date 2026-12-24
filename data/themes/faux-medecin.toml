@@ -9,12 +9,12 @@ text = "Sa salle d'attente est remplie de"
 jackpot = "serpents"
 
 [[sentence]]
-text = "Il m'a dit que j'avais avalé {un/une}"
-jackpot = "papillon"
+text = "Il range ses instruments dans {un/une}"
+jackpot = "tasse"
 
 [[sentence]]
-text = "Pour mon mal de tête, il m'a donné {un/une}"
-jackpot = "bière"
+text = "Il m'a dit que j'avais avalé {un/une}"
+jackpot = "papillon"
 
 [[sentence]]
 text = "Il m'a interdit de manger des"
@@ -30,7 +30,7 @@ jackpot = "mouton"
 
 [[sentence]]
 text = "Son infirmière est en fait {un/une}"
-jackpot = "clown"
+jackpot = "prêtre"
 
 [[sentence]]
 text = "Il opère ses patients avec {un/une}"

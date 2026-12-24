@@ -18,11 +18,11 @@ jackpot = "épingles"
 
 [[sentence]]
 text = "De son chapeau, le magicien a sorti {un/une}"
-jackpot = "cigare"
+jackpot = "fouet"
 
 [[sentence]]
 text = "Un enfant a avalé {un/une}"
-jackpot = "pétard"
+jackpot = "briquet"
 
 [[sentence]]
 text = "Le poney a mangé tous les"

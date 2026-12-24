@@ -10,7 +10,7 @@ jackpot = "vaisselle"
 
 [[sentence]]
 text = "Notre seul outil est {un/une}"
-jackpot = "ananas"
+jackpot = "ballon"
 
 [[sentence]]
 text = "On a écrit dans le sable qu'on voulait {un/une}"
@@ -18,11 +18,11 @@ jackpot = "steak"
 
 [[sentence]]
 text = "Les singes ont volé nos"
-jackpot = "passeports"
+jackpot = "lunettes"
 
 [[sentence]]
 text = "La nuit, on est attaqués par des"
-jackpot = "phoques"
+jackpot = "pingouins"
 
 [[sentence]]
 text = "Hier, la mer nous a apporté {un/une}"

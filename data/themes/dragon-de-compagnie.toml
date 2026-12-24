@@ -18,7 +18,7 @@ jackpot = "cookies"
 
 [[sentence]]
 text = "Au petit déjeuner, il a avalé {mon/ma}"
-jackpot = "cendrier"
+jackpot = "journal"
 
 [[sentence]]
 text = "Pour les voisins, c'est juste {un/une}"
@@ -30,7 +30,7 @@ jackpot = "horloges"
 
 [[sentence]]
 text = "Chez le vétérinaire, il a mordu {un/une}"
-jackpot = "pigeon"
+jackpot = "nourrisson"
 
 [[sentence]]
 text = "Il a fait griller nos"

@@ -18,7 +18,7 @@ jackpot = "placard"
 
 [[sentence]]
 text = "Dans le mur, il a trouvé {un/une}"
-jackpot = "horloge"
+jackpot = "cadavre"
 
 [[sentence]]
 text = "Derrière le papier peint, il y avait {un/une}"
@@ -26,7 +26,7 @@ jackpot = "monstre"
 
 [[sentence]]
 text = "Il a installé les toilettes dans {le/la}"
-jackpot = "poulailler"
+jackpot = "véranda"
 
 [[sentence]]
 text = "Quand on allume la lumière, on entend {un/une}"

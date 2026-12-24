@@ -38,8 +38,8 @@ jackpot = "pastèque"
 
 [[sentence]]
 text = "Le trophée a été volé par {un/une}"
-jackpot = "gorille"
+jackpot = "sirène"
 
 [[sentence]]
 text = "Finalement, le gagnant était {un/une}"
-jackpot = "caniche"
+jackpot = "crabe"

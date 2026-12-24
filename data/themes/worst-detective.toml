@@ -17,7 +17,7 @@ jackpot = "teapot"
 
 [[sentence]]
 text = "In the victim's pocket, he found a"
-jackpot = "sock"
+jackpot = "receipt"
 
 [[sentence]]
 text = "He questioned a parrot, a butler, and a"
@@ -25,7 +25,7 @@ jackpot = "violinist"
 
 [[sentence]]
 text = "He disguised himself as a"
-jackpot = "nun"
+jackpot = "corpse"
 
 [[sentence]]
 text = "He followed the wrong man to a"

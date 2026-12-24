@@ -14,11 +14,11 @@ jackpot = "hamster"
 
 [[sentence]]
 text = "Ils sont armés de"
-jackpot = "fourchettes"
+jackpot = "ciseaux"
 
 [[sentence]]
 text = "Ils ont déclaré la guerre aux"
-jackpot = "mouettes"
+jackpot = "asticots"
 
 [[sentence]]
 text = "Ils ont construit {un/une}"
@@ -34,11 +34,11 @@ jackpot = "allumettes"
 
 [[sentence]]
 text = "Le samedi, ils dansent autour d'{un/une}"
-jackpot = "poubelle"
+jackpot = "girafe"
 
 [[sentence]]
 text = "Ils nous ont laissé une lettre pour demander des"
-jackpot = "chaussettes"
+jackpot = "renforts"
 
 [[sentence]]
 text = "Pour faire la paix, on leur a offert {un/une}"
