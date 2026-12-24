@@ -345,8 +345,8 @@ function drawHow() {
   mode = "usual";
   drawSquares();
   $("modes").setAttribute("aria-label", text.ai);
-  $("tokens").replaceChildren(...text.tokens.map((token) => element("span", token)));
-  $("at-once").replaceChildren(...text.atOnce.map((token) => element("span", token)));
+  const tokens = element("span", text.tokens.map((token) => element("span", token)), "tokens");
+  $("really").replaceChildren(...text.aiReally(tokens));
   $("how").open = isNew;
   $("ai").open = false;
   $("start").toggleAttribute("data-new", isNew);

@@ -680,59 +680,26 @@ main > section {
   font-size: 1.05rem;
 }
 
-#behind {
-  margin-top: 0.4rem;
-  padding: 0;
-  list-style: none;
-}
-
-#behind li {
-  display: grid;
-  grid-template-columns: 8.4rem minmax(0, 1fr);
-  align-items: center;
-  column-gap: 0.8rem;
-  padding: 0.5rem 0;
-  border-top: 1px solid var(--rule-soft);
-  font-size: 0.92rem;
-  line-height: 1.4;
-}
-
-#behind b {
-  font-family: var(--serif);
-  font-size: 1rem;
-  line-height: 1.2;
-  white-space: nowrap;
-}
-
-#behind svg {
-  width: 7.2rem;
-  fill: none;
-  stroke: #bdb6a8;
-  stroke-width: 2;
-  stroke-linejoin: round;
-}
-
-#behind .kept {
-  stroke: var(--ink);
-  stroke-width: 3;
-}
-
-#behind .ends {
-  stroke-width: 8;
-  stroke-linecap: round;
+#start #really {
+  margin-top: 0.3rem;
 }
 
 .tokens {
-  display: flex;
-  gap: 3px;
+  white-space: nowrap;
 }
 
 .tokens span {
-  padding: 0.1em 0.3em;
+  padding: 0 0.25em;
   background: var(--paper);
   border: 1px solid var(--rule);
-  border-bottom: 2.5px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
   border-radius: 2px;
+  font-family: var(--serif);
+  font-weight: 600;
+}
+
+.tokens span + span {
+  margin-left: 2px;
 }
 
 .answers h2 {
