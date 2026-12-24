@@ -9,16 +9,16 @@ text = "Son armure est faite en"
 jackpot = "chocolat"
 
 [[sentence]]
-text = "Il monte au combat sur une"
-jackpot = "girafe"
+text = "Il monte au combat sur {un/une}"
+jackpot = "corbillard"
 
 [[sentence]]
-text = "Il a échangé son épée contre une"
-jackpot = "trompette"
+text = "Il a échangé son épée contre {un/une}"
+jackpot = "harpe"
 
 [[sentence]]
-text = "En chemin, il a perdu son"
-jackpot = "caleçon"
+text = "En chemin, il a perdu {son/sa}"
+jackpot = "portefeuille"
 
 [[sentence]]
 text = "Il a affronté une armée de"
@@ -34,12 +34,12 @@ jackpot = "citrouilles"
 
 [[sentence]]
 text = "La princesse l'a repoussé à cause de ses"
-jackpot = "moustaches"
+jackpot = "farces"
 
 [[sentence]]
-text = "À la place du Graal, il a rapporté une"
-jackpot = "omelette"
+text = "À la place du Graal, il a rapporté {un/une}"
+jackpot = "caillou"
 
 [[sentence]]
-text = "Il s'est finalement marié avec une"
-jackpot = "chèvre"
+text = "Il s'est finalement marié avec {un/une}"
+jackpot = "brebis"

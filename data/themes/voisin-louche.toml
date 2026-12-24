@@ -5,41 +5,41 @@ model_name = "Qwen3 8B"
 intro = "Mon voisin est vraiment très louche."
 
 [[sentence]]
-text = "Il prétend être un ancien"
-jackpot = "scout"
+text = "Il ne sort jamais sans {son/sa}"
+jackpot = "perruque"
 
 [[sentence]]
-text = "Son chien ressemble à un"
-jackpot = "requin"
+text = "Son chien ressemble à {un/une}"
+jackpot = "chèvre"
 
 [[sentence]]
-text = "Il ne sort jamais sans sa"
-jackpot = "pelle"
+text = "Hier, il est venu m'emprunter {un/une}"
+jackpot = "cuillère"
 
 [[sentence]]
-text = "Hier, il est venu m'emprunter une"
-jackpot = "guitare"
+text = "Sur le toit de sa voiture, il a attaché {un/une}"
+jackpot = "canapé"
 
 [[sentence]]
-text = "Sur le toit de sa voiture, il a attaché un"
-jackpot = "hérisson"
+text = "Son salon sent {le/la}"
+jackpot = "jambon"
 
 [[sentence]]
-text = "Dans son jardin, il a enterré une"
-jackpot = "mallette"
+text = "Dans sa baignoire vit {un/une}"
+jackpot = "girafe"
 
 [[sentence]]
 text = "Son congélateur est rempli de"
 jackpot = "bonbons"
 
 [[sentence]]
-text = "Par la fenêtre, je l'ai vu danser avec une"
-jackpot = "moufette"
+text = "Par la fenêtre, je l'ai vu danser avec {un/une}"
+jackpot = "balai"
 
 [[sentence]]
-text = "Il m'a offert un gâteau aux"
-jackpot = "yeux"
+text = "La police a trouvé chez lui {un/une}"
+jackpot = "violon"
 
 [[sentence]]
-text = "En déménageant, il m'a laissé son"
-jackpot = "tapis"
+text = "En déménageant, il m'a laissé {son/sa}"
+jackpot = "baignoire"

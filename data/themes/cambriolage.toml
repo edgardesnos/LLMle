@@ -17,29 +17,29 @@ text = "On a creusé un tunnel avec des"
 jackpot = "pailles"
 
 [[sentence]]
-text = "Le chien de garde était en fait un"
+text = "Le chien de garde était en fait {un/une}"
 jackpot = "hamster"
 
 [[sentence]]
-text = "On a assommé le gardien avec une"
-jackpot = "casserole"
+text = "On a distrait le gardien avec {un/une}"
+jackpot = "chaton"
 
 [[sentence]]
 text = "Dans le coffre, il n'y avait que des"
 jackpot = "bananes"
 
 [[sentence]]
-text = "L'alarme faisait le bruit d'un"
-jackpot = "éléphant"
+text = "L'alarme faisait le bruit d'{un/une}"
+jackpot = "ronflement"
 
 [[sentence]]
-text = "À la place du tableau, on a volé une"
-jackpot = "bicyclette"
+text = "À la place du tableau, on a volé {un/une}"
+jackpot = "guitare"
 
 [[sentence]]
-text = "On s'est enfuis sur un"
-jackpot = "chameau"
+text = "On s'est enfuis sur {un/une}"
+jackpot = "fusée"
 
 [[sentence]]
-text = "En prison, je partage ma cellule avec un"
-jackpot = "vampire"
+text = "En prison, je partage ma cellule avec {un/une}"
+jackpot = "gorille"

@@ -6,11 +6,11 @@ intro = "Cette année, je vais devenir une nouvelle personne."
 
 [[sentence]]
 text = "Tous les matins, je mangerai des"
-jackpot = "escargots"
+jackpot = "fleurs"
 
 [[sentence]]
-text = "J'ai remplacé mon lit par une"
-jackpot = "barque"
+text = "J'ai remplacé mon lit par {un/une}"
+jackpot = "trampoline"
 
 [[sentence]]
 text = "Je me suis inscrit à un club de"
@@ -21,8 +21,8 @@ text = "Mon nouveau coach est un ancien"
 jackpot = "catcheur"
 
 [[sentence]]
-text = "Je vais arrêter de mentir à mon"
-jackpot = "cheval"
+text = "Je vais arrêter de mentir à {mon/ma}"
+jackpot = "avocat"
 
 [[sentence]]
 text = "Je vais apprendre à parler aux"
@@ -37,8 +37,8 @@ text = "En décembre, je serai le roi des"
 jackpot = "clowns"
 
 [[sentence]]
-text = "Pour l'instant, j'ai seulement acheté une"
-jackpot = "banane"
+text = "Pour l'instant, j'ai seulement acheté {un/une}"
+jackpot = "planeur"
 
 [[sentence]]
 text = "Et pourtant, je regrette déjà mes"

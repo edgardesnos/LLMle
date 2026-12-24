@@ -17,29 +17,29 @@ text = "Au lieu de confettis, les enfants lançaient des"
 jackpot = "piments"
 
 [[sentence]]
-text = "Les beignets étaient fourrés à la"
-jackpot = "moutarde"
+text = "Dans mon beignet, j'ai trouvé {un/une}"
+jackpot = "doigt"
 
 [[sentence]]
-text = "Le clown pleurait à cause de sa"
-jackpot = "montgolfière"
+text = "Le clown pleurait à cause de {son/sa}"
+jackpot = "mouton"
 
 [[sentence]]
-text = "Le dragon du défilé avait avalé une"
-jackpot = "moufette"
+text = "Le dragon du défilé avait avalé {un/une}"
+jackpot = "garagiste"
 
 [[sentence]]
 text = "Le défilé a été interrompu par des"
 jackpot = "éboueurs"
 
 [[sentence]]
-text = "Le curé dansait avec une"
-jackpot = "mule"
+text = "Le curé dansait avec {un/une}"
+jackpot = "diable"
 
 [[sentence]]
-text = "On a brûlé sur la place une immense"
-jackpot = "Joconde"
+text = "On a brûlé sur la place {un/une}"
+jackpot = "concombre"
 
 [[sentence]]
-text = "Le concours du meilleur costume a été gagné par un"
-jackpot = "mime"
+text = "Le concours du meilleur costume a été gagné par {un/une}"
+jackpot = "concierge"

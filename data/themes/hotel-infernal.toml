@@ -9,35 +9,35 @@ text = "Le réceptionniste était déguisé en"
 jackpot = "squelette"
 
 [[sentence]]
-text = "À la place de la clé, on nous a donné une"
-jackpot = "raclette"
+text = "À la place de la clé, on nous a donné {un/une}"
+jackpot = "éponge"
 
 [[sentence]]
 text = "L'ascenseur était rempli de"
-jackpot = "scorpions"
+jackpot = "cafards"
 
 [[sentence]]
-text = "Notre chambre sentait la"
-jackpot = "moquette"
+text = "Notre chambre sentait {le/la}"
+jackpot = "cambouis"
 
 [[sentence]]
 text = "Les oreillers étaient remplis de"
-jackpot = "miettes"
+jackpot = "guêpes"
 
 [[sentence]]
-text = "Dans la douche, il y avait une"
-jackpot = "sirène"
+text = "Dans la douche, il y avait {un/une}"
+jackpot = "moustique"
 
 [[sentence]]
-text = "Le tableau au-dessus du lit représentait un"
-jackpot = "iceberg"
+text = "Le tableau au-dessus du lit représentait {un/une}"
+jackpot = "taureau"
 
 [[sentence]]
 text = "Dans le minibar, il n'y avait que des"
-jackpot = "concombres"
+jackpot = "cendriers"
 
 [[sentence]]
-text = "Notre voisin de chambre était un"
+text = "Notre voisin de chambre était {un/une}"
 jackpot = "junkie"
 
 [[sentence]]

@@ -6,27 +6,27 @@ intro = "Cette année, Noël a tourné à la catastrophe."
 
 [[sentence]]
 text = "Mamie nous a tricoté des"
-jackpot = "cagoules"
+jackpot = "slips"
 
 [[sentence]]
 text = "Tonton a offert à tout le monde des"
 jackpot = "cailloux"
 
 [[sentence]]
-text = "Ma sœur voulait un téléphone, elle a reçu une"
-jackpot = "passoire"
+text = "Ma sœur voulait un téléphone, elle a reçu {un/une}"
+jackpot = "mégaphone"
 
 [[sentence]]
 text = "La dinde avait un goût de"
-jackpot = "chaussette"
+jackpot = "chewing-gum"
 
 [[sentence]]
 text = "On s'est battus à coups de"
 jackpot = "patates"
 
 [[sentence]]
-text = "Le sapin est tombé sur la"
-jackpot = "voisine"
+text = "Le sapin est tombé sur {le/la}"
+jackpot = "maire"
 
 [[sentence]]
 text = "La grande étoile du sapin a mis le feu aux"
@@ -41,5 +41,5 @@ text = "Finalement, on a mangé des"
 jackpot = "crevettes"
 
 [[sentence]]
-text = "L'année prochaine, on fêtera Noël dans une"
-jackpot = "baignoire"
+text = "L'année prochaine, on fêtera Noël dans {un/une}"
+jackpot = "bocal"

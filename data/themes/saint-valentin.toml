@@ -5,16 +5,16 @@ model_name = "Llama 3.1 8B"
 intro = "Cette année, ma Saint-Valentin a été un désastre."
 
 [[sentence]]
-text = "Il est venu me chercher dans une"
-jackpot = "poussette"
+text = "Il est venu me chercher dans {un/une}"
+jackpot = "barque"
 
 [[sentence]]
 text = "Au lieu des roses, il m'a offert des"
 jackpot = "champignons"
 
 [[sentence]]
-text = "Les chocolats étaient fourrés à la"
-jackpot = "sardine"
+text = "Les chocolats étaient fourrés {au/à la}"
+jackpot = "thon"
 
 [[sentence]]
 text = "Il a comparé mes yeux à des"
@@ -25,20 +25,20 @@ text = "Il m'a écrit un poème sur ses"
 jackpot = "chaussettes"
 
 [[sentence]]
-text = "Le dîner aux chandelles était servi dans une"
+text = "Le dîner aux chandelles était servi dans {un/une}"
 jackpot = "crypte"
 
 [[sentence]]
-text = "Cupidon s'est trompé et a touché une"
-jackpot = "grenouille"
+text = "Cupidon s'est trompé et a touché {un/une}"
+jackpot = "fesse"
 
 [[sentence]]
-text = "À genoux, il a sorti de sa poche une"
-jackpot = "serpillière"
+text = "À genoux, il a sorti de sa poche {un/une}"
+jackpot = "seringue"
 
 [[sentence]]
-text = "On a fini la soirée dans une"
-jackpot = "boucherie"
+text = "On a fini la soirée dans {un/une}"
+jackpot = "clinique"
 
 [[sentence]]
 text = "L'année prochaine, je fêterai ça avec mes"

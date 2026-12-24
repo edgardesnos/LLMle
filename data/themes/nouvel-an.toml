@@ -17,24 +17,24 @@ text = "À la place du champagne, on a bu du"
 jackpot = "ketchup"
 
 [[sentence]]
-text = "Ma tante a dansé toute la soirée avec un"
+text = "Ma tante a dansé toute la soirée avec {un/une}"
 jackpot = "crabe"
 
 [[sentence]]
-text = "Deux invités se sont battus pour une"
-jackpot = "télécommande"
+text = "Deux invités se sont battus pour {un/une}"
+jackpot = "omelette"
 
 [[sentence]]
-text = "Le voisin est venu se plaindre avec une"
-jackpot = "hache"
+text = "Le voisin est venu se plaindre avec {un/une}"
+jackpot = "mitraillette"
 
 [[sentence]]
-text = "À minuit, tout le monde a embrassé une"
-jackpot = "perruche"
+text = "À minuit, mamie a embrassé {un/une}"
+jackpot = "gorille"
 
 [[sentence]]
-text = "Les feux d'artifice ont détruit la"
-jackpot = "cheminée"
+text = "Les feux d'artifice ont détruit {le/la}"
+jackpot = "lune"
 
 [[sentence]]
 text = "Dans la baignoire, il y avait des"

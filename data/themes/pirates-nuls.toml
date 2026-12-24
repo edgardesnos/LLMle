@@ -9,16 +9,16 @@ text = "Notre capitaine a un perroquet qui ne parle que de"
 jackpot = "mathématiques"
 
 [[sentence]]
-text = "Sous son bandeau, il cache une"
-jackpot = "montre"
+text = "Sous son bandeau, il cache {un/une}"
+jackpot = "moustache"
 
 [[sentence]]
-text = "Sa jambe de bois est en fait une"
-jackpot = "cuillère"
+text = "Sa jambe de bois est en fait {un/une}"
+jackpot = "catapulte"
 
 [[sentence]]
-text = "Sur notre drapeau, on a dessiné une"
-jackpot = "mouette"
+text = "Sur notre drapeau, on a dessiné {un/une}"
+jackpot = "zèbre"
 
 [[sentence]]
 text = "On n'avait plus de boulets, alors on a tiré des"
@@ -33,13 +33,13 @@ text = "On a attaqué un bateau rempli de"
 jackpot = "dinosaures"
 
 [[sentence]]
-text = "Sur l'île déserte, on a trouvé une"
-jackpot = "armoire"
+text = "Sur l'île déserte, on a été attaqués par {un/une}"
+jackpot = "dauphin"
 
 [[sentence]]
-text = "On a échangé notre trésor contre un"
-jackpot = "bidet"
+text = "On a échangé notre trésor contre {un/une}"
+jackpot = "diplôme"
 
 [[sentence]]
-text = "Notre prisonnier s'est échappé avec une"
-jackpot = "lanterne"
+text = "Notre prisonnier s'est échappé avec {un/une}"
+jackpot = "ananas"

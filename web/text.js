@@ -117,7 +117,7 @@ export const TEXT = {
         ["trampoline", "drôle, mais peu probable", 3],
       ],
     },
-    rule: "Plus un mot est probable, plus il rapporte. Chaque phrase cache aussi un mot jackpot, peu probable, qui vaut 150 points.",
+    rule: "Plus un mot est probable, plus il rapporte. Chaque phrase cache aussi un mot jackpot, peu probable, qui vaut 150 points. Après «\u00a0un/une\u00a0», masculin et féminin comptent tous les deux.",
     play: "Jouer",
     resume: (n) => `Reprendre à la phrase ${n}`,
     seeResult: "Voir ton résultat",

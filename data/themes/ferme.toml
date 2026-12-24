@@ -5,41 +5,41 @@ model_name = "Llama 3.1 8B"
 intro = "À la ferme, les animaux ont pris le pouvoir."
 
 [[sentence]]
-text = "Le cochon a mis le fermier dans la"
-jackpot = "benne"
+text = "Le cochon a mis le fermier dans {le/la}"
+jackpot = "pétrin"
 
 [[sentence]]
-text = "Le coq se prend pour un"
-jackpot = "pigeon"
+text = "Le coq se prend pour {un/une}"
+jackpot = "pharaon"
 
 [[sentence]]
-text = "L'épouvantail porte maintenant une"
-jackpot = "culotte"
+text = "L'épouvantail porte maintenant {un/une}"
+jackpot = "monocle"
 
 [[sentence]]
-text = "La chèvre a avalé ma"
-jackpot = "casquette"
+text = "La chèvre a avalé {mon/ma}"
+jackpot = "grand-père"
 
 [[sentence]]
 text = "Les canards ont mangé toutes les"
 jackpot = "omelettes"
 
 [[sentence]]
-text = "Le cheval dort dans une"
-jackpot = "péniche"
+text = "Le cheval dort dans {un/une}"
+jackpot = "botte"
 
 [[sentence]]
-text = "Dans la grange, on a découvert une"
-jackpot = "pyramide"
+text = "Dans la grange, on a découvert {un/une}"
+jackpot = "ovni"
 
 [[sentence]]
-text = "Le chien s'est enfui avec une"
+text = "Le chien s'est enfui avec {un/une}"
 jackpot = "dinde"
 
 [[sentence]]
-text = "Le tracteur a été remplacé par une"
+text = "Le tracteur a été remplacé par {un/une}"
 jackpot = "trottinette"
 
 [[sentence]]
-text = "Les moutons ont voté pour une"
-jackpot = "guillotine"
+text = "Les moutons ont voté pour {un/une}"
+jackpot = "syndicat"

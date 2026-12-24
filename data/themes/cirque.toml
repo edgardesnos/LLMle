@@ -9,7 +9,7 @@ text = "Le jongleur jongle avec des"
 jackpot = "chaises"
 
 [[sentence]]
-text = "Le clown s'est marié avec une"
+text = "Le clown s'est marié avec {un/une}"
 jackpot = "baleine"
 
 [[sentence]]
@@ -17,28 +17,28 @@ text = "Le lion a peur des"
 jackpot = "nuages"
 
 [[sentence]]
-text = "Le singe a volé ma"
-jackpot = "ceinture"
+text = "Le singe a volé {mon/ma}"
+jackpot = "dentier"
 
 [[sentence]]
 text = "Le magicien a transformé sa femme en"
 jackpot = "choucroute"
 
 [[sentence]]
-text = "Les otaries jouent au ballon avec une"
-jackpot = "pastèque"
+text = "Les otaries jouent au ballon avec {un/une}"
+jackpot = "cactus"
 
 [[sentence]]
-text = "La femme à barbe est tombée amoureuse d'une"
-jackpot = "licorne"
+text = "La femme à barbe est tombée amoureuse d'{un/une}"
+jackpot = "moustachu"
 
 [[sentence]]
-text = "L'homme-canon a atterri dans une"
-jackpot = "épicerie"
+text = "L'homme-canon a atterri dans {un/une}"
+jackpot = "péniche"
 
 [[sentence]]
-text = "À la place du pop-corn, ils vendaient des"
-jackpot = "oreilles"
+text = "À l'entracte, ils vendaient des"
+jackpot = "enfants"
 
 [[sentence]]
 text = "On est sortis avant la fin à cause des"

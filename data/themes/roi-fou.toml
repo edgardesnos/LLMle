@@ -5,8 +5,8 @@ model_name = "Llama 3.1 8B"
 intro = "Notre roi a complètement perdu la tête."
 
 [[sentence]]
-text = "Il a remplacé sa couronne par une"
-jackpot = "cagoule"
+text = "Il a remplacé son trône par {un/une}"
+jackpot = "tricycle"
 
 [[sentence]]
 text = "Il prend son bain dans du"
@@ -17,23 +17,23 @@ text = "Tous les matins, il parle à ses"
 jackpot = "chaussettes"
 
 [[sentence]]
-text = "Il part au combat sur une"
-jackpot = "fusée"
+text = "Il part au combat sur {un/une}"
+jackpot = "escabeau"
 
 [[sentence]]
-text = "Le bouffon a été jeté en prison pour avoir volé une"
-jackpot = "perruque"
+text = "Il a offert au bouffon {un/une}"
+jackpot = "princesse"
 
 [[sentence]]
 text = "Dans les douves du château, il élève des"
 jackpot = "hippopotames"
 
 [[sentence]]
-text = "La reine s'est enfuie avec un"
+text = "La reine s'est enfuie avec {un/une}"
 jackpot = "coiffeur"
 
 [[sentence]]
-text = "La princesse préfère épouser un"
+text = "La princesse préfère épouser {un/une}"
 jackpot = "mendiant"
 
 [[sentence]]
@@ -41,5 +41,5 @@ text = "Il se fait construire un château en"
 jackpot = "carton"
 
 [[sentence]]
-text = "Hier, il a couronné une"
-jackpot = "girouette"
+text = "Hier, il a couronné {un/une}"
+jackpot = "paon"

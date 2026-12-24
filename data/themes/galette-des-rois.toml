@@ -9,8 +9,8 @@ text = "Le boulanger avait rempli la galette de"
 jackpot = "clous"
 
 [[sentence]]
-text = "Elle avait la forme d'une"
-jackpot = "soucoupe"
+text = "Elle avait la forme d'{un/une}"
+jackpot = "puzzle"
 
 [[sentence]]
 text = "La couronne était faite avec des"
@@ -21,7 +21,7 @@ text = "Sous la table, le petit dernier distribuait des"
 jackpot = "allumettes"
 
 [[sentence]]
-text = "Le roi a choisi pour reine une"
+text = "Le roi a choisi pour reine {un/une}"
 jackpot = "marmotte"
 
 [[sentence]]
@@ -41,5 +41,5 @@ text = "La bataille s'est terminée à coups de"
 jackpot = "torchons"
 
 [[sentence]]
-text = "L'année prochaine, on mangera une"
-jackpot = "madeleine"
+text = "L'année prochaine, on mangera {un/une}"
+jackpot = "chapeau"

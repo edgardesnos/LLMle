@@ -9,37 +9,37 @@ text = "Ce matin, il m'a préparé un sandwich aux"
 jackpot = "huîtres"
 
 [[sentence]]
-text = "Il a mis le bébé dans la"
-jackpot = "bouilloire"
+text = "Il a mis le bébé dans {le/la}"
+jackpot = "grille-pain"
 
 [[sentence]]
-text = "Il prend le chien pour une"
-jackpot = "valise"
+text = "Il a invité à dîner {un/une}"
+jackpot = "fourmi"
 
 [[sentence]]
-text = "Il lave la vaisselle avec de la"
-jackpot = "confiture"
+text = "Il lave la vaisselle avec {du/de la}"
+jackpot = "mayonnaise"
 
 [[sentence]]
-text = "Il a aspiré ma"
-jackpot = "barbe"
+text = "Il a mis au four {mon/ma}"
+jackpot = "oreiller"
 
 [[sentence]]
 text = "Il a repassé les"
 jackpot = "tasses"
 
 [[sentence]]
-text = "Il écrit des lettres d'amour à la"
-jackpot = "chaudière"
+text = "Il a demandé en mariage {le/la}"
+jackpot = "frigo"
 
 [[sentence]]
 text = "La nuit, il fabrique des"
 jackpot = "poèmes"
 
 [[sentence]]
-text = "Il a essayé de débrancher ma"
-jackpot = "cafetière"
+text = "Il a essayé de débrancher {mon/ma}"
+jackpot = "mère"
 
 [[sentence]]
-text = "Il m'a dit qu'un jour il deviendrait un"
+text = "Il m'a dit qu'un jour il deviendrait {un/une}"
 jackpot = "smartphone"

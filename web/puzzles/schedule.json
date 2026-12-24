@@ -33,32 +33,32 @@
   "fr": [
     {"name": "ski", "theme": "Catastrophe au ski", "edition": "c5c2f1"},
     {"name": "reveillon", "theme": "Réveillon en famille", "edition": "027421"},
-    {"name": "noel", "theme": "Noël en catastrophe", "edition": "dde5d8"},
-    {"name": "extraterrestres", "theme": "Les extraterrestres débarquent", "edition": "4baa5b"},
-    {"name": "vie-secrete-de-mamie", "theme": "La vie secrète de mamie", "edition": "98e36f"},
-    {"name": "super-heros-nul", "theme": "Le super-héros le plus nul", "edition": "c7a0ac"},
-    {"name": "camping", "theme": "Vacances au camping", "edition": "90181f"},
-    {"name": "chat-tyran", "theme": "Mon chat commande la maison", "edition": "3cd4f7"},
-    {"name": "nouvel-an", "theme": "La dernière soirée de l'année", "edition": "c2cf48"},
-    {"name": "bonnes-resolutions", "theme": "Mes bonnes résolutions", "edition": "0fd379"},
-    {"name": "ecole-de-sorciers", "theme": "L'école des sorciers", "edition": "334f5b"},
-    {"name": "manoir-hante", "theme": "Le manoir hanté", "edition": "8ff484"},
-    {"name": "robot", "theme": "Le robot est détraqué", "edition": "4bbd88"},
-    {"name": "cantine", "theme": "La cantine de l'horreur", "edition": "a83500"},
-    {"name": "galette-des-rois", "theme": "La galette des rois", "edition": "997506"},
-    {"name": "roi-fou", "theme": "Le roi est devenu fou", "edition": "e59f2c"},
-    {"name": "agent-secret", "theme": "Un agent pas très secret", "edition": "044efc"},
-    {"name": "voisin-louche", "theme": "Mon voisin est louche", "edition": "9f7b4c"},
-    {"name": "cirque", "theme": "Le cirque est en ville", "edition": "54acde"},
-    {"name": "village-bizarre", "theme": "Un village très bizarre", "edition": "fbc063"},
-    {"name": "detective", "theme": "Le détective à moustache", "edition": "8aa806"},
-    {"name": "hotel-infernal", "theme": "L'hôtel de l'enfer", "edition": "b26531"},
-    {"name": "ferme", "theme": "La ferme en folie", "edition": "de87b9"},
-    {"name": "mariage", "theme": "Le mariage de l'année", "edition": "e7fabf"},
-    {"name": "chevalier", "theme": "Le chevalier maladroit", "edition": "591882"},
-    {"name": "cambriolage", "theme": "Le cambriolage raté", "edition": "465a54"},
-    {"name": "pirates-nuls", "theme": "Les pirates les plus nuls", "edition": "173af7"},
-    {"name": "soiree-cinema", "theme": "Soirée cinéma", "edition": "be31c4"}
+    {"name": "noel", "theme": "Noël en catastrophe", "edition": "c644f7"},
+    {"name": "extraterrestres", "theme": "Les extraterrestres débarquent", "edition": "45d348"},
+    {"name": "vie-secrete-de-mamie", "theme": "La vie secrète de mamie", "edition": "01cdd6"},
+    {"name": "super-heros-nul", "theme": "Le super-héros le plus nul", "edition": "0653c0"},
+    {"name": "camping", "theme": "Vacances au camping", "edition": "65115a"},
+    {"name": "chat-tyran", "theme": "Mon chat commande la maison", "edition": "ae5080"},
+    {"name": "nouvel-an", "theme": "La dernière soirée de l'année", "edition": "1ecf14"},
+    {"name": "bonnes-resolutions", "theme": "Mes bonnes résolutions", "edition": "1e6188"},
+    {"name": "ecole-de-sorciers", "theme": "L'école des sorciers", "edition": "35c704"},
+    {"name": "manoir-hante", "theme": "Le manoir hanté", "edition": "7699d3"},
+    {"name": "robot", "theme": "Le robot est détraqué", "edition": "7d5401"},
+    {"name": "cantine", "theme": "La cantine de l'horreur", "edition": "e8be12"},
+    {"name": "galette-des-rois", "theme": "La galette des rois", "edition": "9320c8"},
+    {"name": "roi-fou", "theme": "Le roi est devenu fou", "edition": "ebb77a"},
+    {"name": "agent-secret", "theme": "Un agent pas très secret", "edition": "f643dc"},
+    {"name": "voisin-louche", "theme": "Mon voisin est louche", "edition": "acdefe"},
+    {"name": "cirque", "theme": "Le cirque est en ville", "edition": "3d61d8"},
+    {"name": "village-bizarre", "theme": "Un village très bizarre", "edition": "2d7fa1"},
+    {"name": "detective", "theme": "Le détective à moustache", "edition": "fa87d0"},
+    {"name": "hotel-infernal", "theme": "L'hôtel de l'enfer", "edition": "514c15"},
+    {"name": "ferme", "theme": "La ferme en folie", "edition": "84388e"},
+    {"name": "mariage", "theme": "Le mariage de l'année", "edition": "4c7625"},
+    {"name": "chevalier", "theme": "Le chevalier maladroit", "edition": "7cc368"},
+    {"name": "cambriolage", "theme": "Le cambriolage raté", "edition": "7c1127"},
+    {"name": "pirates-nuls", "theme": "Les pirates les plus nuls", "edition": "f9dc02"},
+    {"name": "soiree-cinema", "theme": "Soirée cinéma", "edition": "f79215"}
   ],
   "later": {
     "en": [
@@ -67,9 +67,9 @@
       {"date": "2027-02-14", "name": "valentines-day", "theme": "The worst Valentine's Day", "edition": "00a383"}
     ],
     "fr": [
-      {"date": "2027-02-02", "name": "chandeleur", "theme": "La guerre des crêpes", "edition": "7b0779"},
-      {"date": "2027-02-09", "name": "mardi-gras", "theme": "Le carnaval", "edition": "2c6303"},
-      {"date": "2027-02-14", "name": "saint-valentin", "theme": "La pire Saint-Valentin", "edition": "083d21"}
+      {"date": "2027-02-02", "name": "chandeleur", "theme": "La guerre des crêpes", "edition": "489743"},
+      {"date": "2027-02-09", "name": "mardi-gras", "theme": "Le carnaval", "edition": "1021a8"},
+      {"date": "2027-02-14", "name": "saint-valentin", "theme": "La pire Saint-Valentin", "edition": "ef1ab7"}
     ]
   }
 }

@@ -13,7 +13,7 @@ text = "La purée a un goût de"
 jackpot = "craie"
 
 [[sentence]]
-text = "Dans ma soupe flottait une"
+text = "Dans ma soupe flottait {un/une}"
 jackpot = "méduse"
 
 [[sentence]]
@@ -25,12 +25,12 @@ text = "Les petits pois sont aussi durs que des"
 jackpot = "bouchons"
 
 [[sentence]]
-text = "Le steak sentait la"
-jackpot = "lessive"
+text = "Le steak sentait {le/la}"
+jackpot = "goudron"
 
 [[sentence]]
-text = "Mon voisin de table a avalé une"
-jackpot = "allumette"
+text = "Mon voisin de table a avalé {un/une}"
+jackpot = "limace"
 
 [[sentence]]
 text = "Le directeur mange en cachette des"

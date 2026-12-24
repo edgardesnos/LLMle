@@ -5,31 +5,31 @@ model_name = "Mistral 7B"
 intro = "Le plus grand détective de France enquête sur un nouveau meurtre."
 
 [[sentence]]
-text = "Le meurtre a eu lieu dans une"
-jackpot = "pâtisserie"
+text = "Le meurtre a eu lieu dans {un/une}"
+jackpot = "couvent"
 
 [[sentence]]
-text = "La victime a été assommée avec une"
-jackpot = "enclume"
+text = "La victime a été assommée avec {un/une}"
+jackpot = "piano"
 
 [[sentence]]
 text = "L'assassin est entré déguisé en"
 jackpot = "plombier"
 
 [[sentence]]
-text = "Pour se déplacer, le détective utilise une"
-jackpot = "poussette"
+text = "Pour se déplacer, le détective utilise {un/une}"
+jackpot = "sous-marin"
 
 [[sentence]]
-text = "Le détective ne se déplace jamais sans sa"
-jackpot = "poupée"
+text = "Le détective parle toujours à {son/sa}"
+jackpot = "fauteuil"
 
 [[sentence]]
 text = "Le détective a peur des"
 jackpot = "vampires"
 
 [[sentence]]
-text = "Le principal témoin est un"
+text = "Le principal témoin est {un/une}"
 jackpot = "perroquet"
 
 [[sentence]]
@@ -37,8 +37,8 @@ text = "Le majordome cachait sous son lit des"
 jackpot = "médailles"
 
 [[sentence]]
-text = "Le suspect se cachait dans une"
-jackpot = "caravane"
+text = "Le suspect se cachait dans {un/une}"
+jackpot = "cercueil"
 
 [[sentence]]
 text = "Pour fêter l'arrestation, le détective a mangé des"

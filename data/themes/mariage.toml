@@ -5,7 +5,7 @@ model_name = "Llama 3.1 8B"
 intro = "Le mariage de mon cousin a tourné au désastre."
 
 [[sentence]]
-text = "La mariée est arrivée sur un"
+text = "La mariée est arrivée sur {un/une}"
 jackpot = "tracteur"
 
 [[sentence]]
@@ -21,24 +21,24 @@ text = "Au lieu du riz, on leur a lancé des"
 jackpot = "crottes"
 
 [[sentence]]
-text = "Au milieu du discours, le témoin a sorti un"
-jackpot = "canapé"
+text = "Au milieu du discours, le témoin a sorti {un/une}"
+jackpot = "grenade"
 
 [[sentence]]
-text = "Le gâteau avait la forme d'un"
-jackpot = "phoque"
+text = "Le gâteau avait la forme d'{un/une}"
+jackpot = "poireau"
 
 [[sentence]]
-text = "Mamie a dansé toute la nuit avec un"
-jackpot = "hippopotame"
+text = "Mamie a dansé toute la nuit avec {un/une}"
+jackpot = "caniche"
 
 [[sentence]]
-text = "Comme cadeau, on leur a offert une"
-jackpot = "poule"
+text = "Comme cadeau, on leur a offert {un/une}"
+jackpot = "accordéon"
 
 [[sentence]]
-text = "Le marié s'est enfui avec un"
-jackpot = "clown"
+text = "Le marié s'est enfui avec {un/une}"
+jackpot = "nonne"
 
 [[sentence]]
 text = "La mariée s'est consolée avec des"

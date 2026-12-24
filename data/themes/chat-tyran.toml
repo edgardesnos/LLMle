@@ -5,16 +5,16 @@ model_name = "Llama 3.1 8B"
 intro = "Mon chat a pris le pouvoir à la maison."
 
 [[sentence]]
-text = "Maintenant, il dort dans mon lit et moi dans la"
-jackpot = "niche"
+text = "Il m'oblige à dormir avec {un/une}"
+jackpot = "litière"
 
 [[sentence]]
 text = "Il a déclaré la guerre aux"
 jackpot = "plantes"
 
 [[sentence]]
-text = "Il me regarde comme si j'étais une"
-jackpot = "saucisse"
+text = "Pour lui, je ne suis qu'{un/une}"
+jackpot = "pantin"
 
 [[sentence]]
 text = "Sous le canapé, il cache des"
@@ -22,24 +22,24 @@ jackpot = "secrets"
 
 [[sentence]]
 text = "Il a une peur bleue des"
-jackpot = "balais"
+jackpot = "mouettes"
 
 [[sentence]]
 text = "La nuit, il organise des réunions avec les"
 jackpot = "cafards"
 
 [[sentence]]
-text = "Il s'est commandé une"
-jackpot = "télé"
+text = "Il s'est commandé {un/une}"
+jackpot = "chiot"
 
 [[sentence]]
-text = "Il porte maintenant une"
-jackpot = "moustache"
+text = "Il porte maintenant {un/une}"
+jackpot = "bandana"
 
 [[sentence]]
 text = "Il a échangé ses croquettes contre des"
 jackpot = "sardines"
 
 [[sentence]]
-text = "Hier, il a essayé de m'échanger contre une"
-jackpot = "croquette"
+text = "Hier, il a essayé de m'échanger contre {un/une}"
+jackpot = "brique"

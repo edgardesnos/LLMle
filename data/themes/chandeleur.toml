@@ -5,16 +5,16 @@ model_name = "Mistral 7B"
 intro = "Chez nous, la Chandeleur finit toujours en catastrophe."
 
 [[sentence]]
-text = "On n'avait plus de farine, alors on a mis de la"
-jackpot = "banane"
+text = "On n'avait plus de farine, alors on a mis {du/de la}"
+jackpot = "sable"
 
 [[sentence]]
-text = "La première crêpe est tombée sur la"
-jackpot = "chaise"
+text = "La première crêpe a atterri dans {le/la}"
+jackpot = "douche"
 
 [[sentence]]
-text = "La deuxième avait la forme d'une"
-jackpot = "crevette"
+text = "La deuxième avait la forme d'{un/une}"
+jackpot = "chandelier"
 
 [[sentence]]
 text = "Papi a garni sa crêpe avec des"
@@ -25,8 +25,8 @@ text = "Ma sœur a mangé quarante"
 jackpot = "nouilles"
 
 [[sentence]]
-text = "Il y a encore une crêpe collée sur ma"
-jackpot = "cravate"
+text = "Il y a encore une crêpe collée sur {mon/ma}"
+jackpot = "front"
 
 [[sentence]]
 text = "L'odeur a attiré des"
@@ -37,9 +37,9 @@ text = "On s'est battus à coups de"
 jackpot = "boudins"
 
 [[sentence]]
-text = "La dernière crêpe a été volée par une"
-jackpot = "marmotte"
+text = "La dernière crêpe a été volée par {un/une}"
+jackpot = "raton-laveur"
 
 [[sentence]]
-text = "Avec les restes, on a fabriqué une"
+text = "Avec les restes, on a fabriqué {un/une}"
 jackpot = "pizza"

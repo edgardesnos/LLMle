@@ -5,41 +5,41 @@ model_name = "Mistral 7B"
 intro = "On a acheté un manoir hanté parce qu'il n'était pas cher."
 
 [[sentence]]
-text = "L'ancien propriétaire était un"
-jackpot = "boucher"
+text = "La nuit, le fantôme joue avec {un/une}"
+jackpot = "mannequin"
 
 [[sentence]]
-text = "Derrière la porte secrète, on a découvert une"
-jackpot = "chapelle"
+text = "Derrière la porte secrète vivait {un/une}"
+jackpot = "sirène"
 
 [[sentence]]
-text = "Le squelette du placard portait encore une"
-jackpot = "jupe"
+text = "Le squelette du placard portait encore {un/une}"
+jackpot = "moustache"
 
 [[sentence]]
-text = "Le tableau du couloir représente un homme avec une"
-jackpot = "baguette"
+text = "Le tableau du couloir représente un homme avec {un/une}"
+jackpot = "parapluie"
 
 [[sentence]]
-text = "Le fantôme était autrefois un"
-jackpot = "chevalier"
+text = "Le fantôme était autrefois {un/une}"
+jackpot = "moine"
 
 [[sentence]]
 text = "Il nous a laissé un mot pour réclamer des"
 jackpot = "loyers"
 
 [[sentence]]
-text = "Il nous en veut d'avoir jeté sa"
-jackpot = "bibliothèque"
+text = "Il nous en veut d'avoir jeté {son/sa}"
+jackpot = "cochon"
 
 [[sentence]]
 text = "Maintenant, il regarde avec nous des"
 jackpot = "touristes"
 
 [[sentence]]
-text = "La momie de la cave s'est mariée avec un"
+text = "La momie de la cave s'est mariée avec {un/une}"
 jackpot = "astronaute"
 
 [[sentence]]
-text = "On pense revendre le manoir à un"
-jackpot = "chat"
+text = "On pense revendre le manoir à {un/une}"
+jackpot = "exorciste"

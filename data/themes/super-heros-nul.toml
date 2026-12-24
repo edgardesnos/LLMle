@@ -5,8 +5,8 @@ model_name = "Mistral 7B"
 intro = "Le super-héros le plus nul du monde habite dans notre ville."
 
 [[sentence]]
-text = "Il a eu ses pouvoirs grâce à une"
-jackpot = "tortue"
+text = "Il a eu ses pouvoirs après avoir embrassé {un/une}"
+jackpot = "radiateur"
 
 [[sentence]]
 text = "Sa cape est faite avec des"
@@ -17,16 +17,16 @@ text = "Son seul pouvoir est de parler aux"
 jackpot = "grenouilles"
 
 [[sentence]]
-text = "Il traverse la ville sur une"
-jackpot = "tondeuse"
+text = "Il traverse la ville sur {un/une}"
+jackpot = "toboggan"
 
 [[sentence]]
-text = "Sa base secrète est cachée sous une"
-jackpot = "crêperie"
+text = "Sa base secrète est cachée sous {un/une}"
+jackpot = "manège"
 
 [[sentence]]
-text = "Il combat le crime avec une"
-jackpot = "trompette"
+text = "Il combat le crime avec {un/une}"
+jackpot = "sifflet"
 
 [[sentence]]
 text = "Sa seule faiblesse, ce sont les"
@@ -34,11 +34,11 @@ jackpot = "hamburgers"
 
 [[sentence]]
 text = "Il a été vaincu par des"
-jackpot = "canards"
+jackpot = "bébés"
 
 [[sentence]]
 text = "Dans la vraie vie, il vend des"
-jackpot = "perruques"
+jackpot = "encyclopédies"
 
 [[sentence]]
 text = "Sa mère lui prépare toujours des"

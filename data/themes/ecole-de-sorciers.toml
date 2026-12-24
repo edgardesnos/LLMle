@@ -9,16 +9,16 @@ text = "Le premier jour, j'ai transformé le directeur en"
 jackpot = "citrouille"
 
 [[sentence]]
-text = "Mon balai a été remplacé par une"
-jackpot = "échelle"
+text = "Mon balai a été remplacé par {un/une}"
+jackpot = "fourchette"
 
 [[sentence]]
 text = "Mon chapeau pointu est rempli de"
 jackpot = "punaises"
 
 [[sentence]]
-text = "Les autres ont une chouette, moi j'ai une"
-jackpot = "girafe"
+text = "À la place d'une chouette, on m'a donné {un/une}"
+jackpot = "panda"
 
 [[sentence]]
 text = "À la cantine, on mange tous les jours des"
@@ -33,12 +33,12 @@ text = "Notre professeur de vol a peur des"
 jackpot = "escaliers"
 
 [[sentence]]
-text = "Le miroir magique m'a dit que je ressemblais à une"
-jackpot = "momie"
+text = "Le miroir magique m'a dit que je ressemblais à {un/une}"
+jackpot = "poire"
 
 [[sentence]]
-text = "À l'examen, j'ai fait apparaître une énorme"
-jackpot = "ratatouille"
+text = "À l'examen, j'ai été battu par {un/une}"
+jackpot = "poussin"
 
 [[sentence]]
 text = "Plus tard, je veux ouvrir une boutique de"

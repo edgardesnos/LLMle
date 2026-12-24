@@ -9,16 +9,16 @@ text = "Nos voisins nous ont accueillis avec des"
 jackpot = "gifles"
 
 [[sentence]]
-text = "Le maire du village est un"
+text = "Le maire du village est {un/une}"
 jackpot = "zombie"
 
 [[sentence]]
-text = "À l'église, on vénère une"
-jackpot = "pieuvre"
+text = "À l'église, on vénère {un/une}"
+jackpot = "légume"
 
 [[sentence]]
-text = "Le curé a été remplacé par un"
-jackpot = "psychiatre"
+text = "Le curé a été remplacé par {un/une}"
+jackpot = "viking"
 
 [[sentence]]
 text = "Le docteur soigne tout avec du"
@@ -33,8 +33,8 @@ text = "Le dimanche, tout le monde se promène en"
 jackpot = "peignoir"
 
 [[sentence]]
-text = "Les enfants jouent au foot avec une"
-jackpot = "éponge"
+text = "Les enfants jouent au foot avec {un/une}"
+jackpot = "pelleteuse"
 
 [[sentence]]
 text = "La nuit, on entend chanter les"

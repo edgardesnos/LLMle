@@ -5,7 +5,7 @@ model_name = "Llama 3.1 8B"
 intro = "On a passé les pires vacances de notre vie au camping."
 
 [[sentence]]
-text = "On a planté la tente à côté d'un"
+text = "On a planté la tente à côté d'{un/une}"
 jackpot = "cimetière"
 
 [[sentence]]
@@ -13,24 +13,24 @@ text = "Papa avait oublié les sardines, alors on a utilisé des"
 jackpot = "concombres"
 
 [[sentence]]
-text = "Dans la tente, ça sentait le"
-jackpot = "putois"
+text = "Dans la tente, ça sentait {le/la}"
+jackpot = "renard"
 
 [[sentence]]
-text = "Dans les douches, j'ai croisé un"
-jackpot = "gorille"
+text = "Dans les douches, j'ai croisé {un/une}"
+jackpot = "chauve-souris"
 
 [[sentence]]
-text = "Au fond de la piscine, il y avait une"
-jackpot = "bouée"
+text = "Au fond de la piscine, il y avait {un/une}"
+jackpot = "lion"
 
 [[sentence]]
-text = "Papa a fait cuire sur le barbecue un"
-jackpot = "canapé"
+text = "Papa a fait cuire sur le barbecue {un/une}"
+jackpot = "éléphant"
 
 [[sentence]]
 text = "Au karaoké, tonton était déguisé en"
-jackpot = "crocodile"
+jackpot = "pingouin"
 
 [[sentence]]
 text = "Le gardien du camping élève en secret des"
@@ -41,5 +41,5 @@ text = "Un sanglier s'est enfui avec notre"
 jackpot = "poney"
 
 [[sentence]]
-text = "En partant, on a oublié ma"
-jackpot = "trottinette"
+text = "En partant, on a oublié {mon/ma}"
+jackpot = "thermomètre"

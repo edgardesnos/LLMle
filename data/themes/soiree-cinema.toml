@@ -9,12 +9,12 @@ text = "Le pop-corn avait un goût de"
 jackpot = "charbon"
 
 [[sentence]]
-text = "Le film raconte l'histoire d'amour entre un boucher et une"
+text = "Le film raconte l'histoire d'amour entre un boucher et {un/une}"
 jackpot = "religieuse"
 
 [[sentence]]
-text = "L'arme secrète du héros est une"
-jackpot = "spatule"
+text = "L'arme secrète du héros est {un/une}"
+jackpot = "calculatrice"
 
 [[sentence]]
 text = "Le méchant veut détruire toutes les"
@@ -25,16 +25,16 @@ text = "Les effets spéciaux étaient faits avec des"
 jackpot = "trompettes"
 
 [[sentence]]
-text = "Pendant la scène d'amour, quelqu'un a sorti une"
-jackpot = "seringue"
+text = "Pendant la scène d'amour, on entendait {un/une}"
+jackpot = "fanfare"
 
 [[sentence]]
 text = "Au dernier rang, quelqu'un mangeait des"
 jackpot = "épinards"
 
 [[sentence]]
-text = "Le méchant est vaincu par une"
-jackpot = "quiche"
+text = "Le méchant est vaincu par {un/une}"
+jackpot = "orage"
 
 [[sentence]]
 text = "Le réalisateur était assis à côté de moi, déguisé en"

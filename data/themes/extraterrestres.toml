@@ -5,27 +5,27 @@ model_name = "Qwen3 8B"
 intro = "Mardi dernier, des extraterrestres ont atterri dans notre village."
 
 [[sentence]]
-text = "Leur vaisseau avait la forme d'une"
-jackpot = "pastèque"
+text = "Leur vaisseau avait la forme d'{un/une}"
+jackpot = "ananas"
 
 [[sentence]]
-text = "Leur peau sentait la"
+text = "Leur peau sentait {le/la}"
 jackpot = "choucroute"
 
 [[sentence]]
-text = "Leur chef parlait comme un"
+text = "Leur chef parlait comme {un/une}"
 jackpot = "canard"
 
 [[sentence]]
-text = "Pour les accueillir, on leur a préparé une"
-jackpot = "raclette"
+text = "Pour les accueillir, on leur a préparé {un/une}"
+jackpot = "bouillabaisse"
 
 [[sentence]]
 text = "Ils ont eu très peur de nos"
 jackpot = "chèvres"
 
 [[sentence]]
-text = "L'un d'eux est tombé amoureux d'une"
+text = "L'un d'eux est tombé amoureux d'{un/une}"
 jackpot = "abeille"
 
 [[sentence]]
@@ -37,8 +37,8 @@ text = "Ils voulaient savoir à quoi servent les"
 jackpot = "poubelles"
 
 [[sentence]]
-text = "En partant, ils ont détruit une"
-jackpot = "pizzeria"
+text = "En partant, ils ont détruit {un/une}"
+jackpot = "boulangerie"
 
 [[sentence]]
 text = "Depuis leur départ, toutes les vaches portent des"
