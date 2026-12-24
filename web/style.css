@@ -1288,11 +1288,9 @@ html[data-hurry] #clock {
   container-type: inline-size;
 }
 
-/* Always one line. The longest, with four digits and "Llama 3.1 8B", is 19 times its font size. */
 #versus {
   display: block;
-  white-space: nowrap;
-  font-size: min(clamp(1rem, 2.4vw, 1.15rem), 100cqi / 19.5);
+  font-size: clamp(1rem, 2.4vw, 1.15rem);
   font-weight: 500;
   color: var(--muted);
   margin-top: 0.55rem;
@@ -1309,6 +1307,14 @@ html[data-hurry] #clock {
   font-weight: 800;
   font-size: 1.3em;
   color: var(--ink);
+}
+
+/* Always one line: smaller if needed. A letter is about half as wide as the font size. */
+@supports (font-size: 1cqi) {
+  #versus {
+    white-space: nowrap;
+    font-size: min(clamp(1rem, 2.4vw, 1.15rem), 100cqi / (var(--length) * 0.53));
+  }
 }
 
 #title[data-long] {
@@ -1457,13 +1463,20 @@ html[data-hurry] #clock {
   transition: color 0.12s ease;
 }
 
-.told-word:hover {
-  background-size: 100% 100%;
-  color: var(--paper);
-}
+/* Not on phones, where a tapped word would stay filled */
+@media (hover: hover) {
+  .told-word:hover {
+    background-size: 100% 100%;
+    color: var(--paper);
+  }
 
-.told-word:hover sup {
-  color: inherit;
+  .told-word:hover sup {
+    color: inherit;
+  }
+
+  .told-word[data-tier="jackpot"]:hover {
+    color: var(--obsidian);
+  }
 }
 
 .told-word .none {
@@ -1486,10 +1499,6 @@ html[data-hurry] #clock {
 
 .told-word[data-tier="jackpot"] sup {
   color: inherit;
-}
-
-.told-word[data-tier="jackpot"]:hover {
-  color: var(--obsidian);
 }
 
 #onwards {

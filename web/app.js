@@ -563,6 +563,7 @@ function showEnd(arriving = true) {
   $("end-theme").replaceChildren(curly(puzzle.theme), element("span", ". ", "unseen"));
   $("heard").textContent = `${titleAt(total)}. ${total} ${against}`;
   $("against").textContent = against;
+  $("versus").style.setProperty("--length", `${total} ${against}`.length); // to fit one line
   $("scale").toggleAttribute("data-beyond", total > best()); // room past the end
   drawTotal(total);
   $("shared").textContent = "";
