@@ -59,5 +59,17 @@
     {"name": "cambriolage", "theme": "Le cambriolage raté", "edition": "465a54"},
     {"name": "pirates-nuls", "theme": "Les pirates les plus nuls", "edition": "173af7"},
     {"name": "soiree-cinema", "theme": "Soirée cinéma", "edition": "be31c4"}
-  ]
+  ],
+  "later": {
+    "en": [
+      {"date": "2027-02-02", "name": "groundhog-day", "theme": "The groundhog has had enough", "edition": "ce02b2"},
+      {"date": "2027-02-09", "name": "pancake-day", "theme": "Pancake chaos", "edition": "85780c"},
+      {"date": "2027-02-14", "name": "valentines-day", "theme": "The worst Valentine's Day", "edition": "00a383"}
+    ],
+    "fr": [
+      {"date": "2027-02-02", "name": "chandeleur", "theme": "La guerre des crêpes", "edition": "7b0779"},
+      {"date": "2027-02-09", "name": "mardi-gras", "theme": "Le carnaval", "edition": "2c6303"},
+      {"date": "2027-02-14", "name": "saint-valentin", "theme": "La pire Saint-Valentin", "edition": "083d21"}
+    ]
+  }
 }

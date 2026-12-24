@@ -12,6 +12,8 @@ uv run serve.py
 
 There is also a terminal version for Windows: `uv run main.py`.
 
+To check puzzles ahead of time, open `http://localhost:8000/all-days.html`. It lists every finished day in both languages, lets you play any of them without touching your real scores, and shows the AI's answers with a warning on weak sentences. Nothing in the game links to it, but it is part of the site, so anyone who knows the address can open it.
+
 To see every kind of result, jackpot included, open `http://localhost:8000/?demo`. It tells you what to type and saves nothing.
 
 - The AI's favourite word scores 100. Other words score `100 × √(chance / favourite's chance)`.
@@ -58,6 +60,7 @@ The answers are in the puzzle files, so a curious player can look them up, even 
 | File | What it does |
 |---|---|
 | `web/` | The web game. `app.js` runs it, `rules.js` holds the rules, `text.js` all wording, `effects.js` the celebrations |
+| `web/all-days.html` | The page for checking every day, with its own `.js` and `.css` |
 | `serve.py` | Runs the web game on your own computer |
 | `main.py` | The terminal game |
 | `game.py` | Rules: matching, typos and points |

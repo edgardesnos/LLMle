@@ -1,6 +1,6 @@
 import { isWord, match, normalise, score, titleFor, unpack } from "./rules.js";
 import {
-  calendarDay, dateText, dayNumber, extendStreak, monthText, streakDays, todaysNumber,
+  allDays, calendarDay, dateText, dayNumber, extendStreak, monthText, streakDays, todaysNumber,
   untilTomorrow,
 } from "./schedule.js"; // prettier-ignore
 import { TEXT } from "./text.js";
@@ -18,13 +18,17 @@ const asked = new URLSearchParams(location.search);
 const isDemo = asked.has("demo"); // a made-up puzzle, so nothing is remembered
 // An experimental puzzle that isn't in the schedule, such as ?lang=en&trial=strange-hotel
 const trial = /^[a-z-]+$/.test(asked.get("trial") ?? "") ? asked.get("trial") : null;
+// Any day, even one that isn't out yet. all-days.html links here. Games are saved
+// apart, so trying a puzzle early doesn't count as having played it.
+const isPreview = asked.has("preview") && !isDemo && !trial;
+const STORE = isPreview ? "llmle-preview" : "llmle";
 const saved = load();
 
 function load() {
   const empty = { results: {}, finished: {} };
   if (isDemo) return empty;
   try {
-    return { ...empty, ...JSON.parse(localStorage.getItem("llmle")) };
+    return { ...empty, ...JSON.parse(localStorage.getItem(STORE)) };
   } catch {
     return empty;
   }
@@ -33,7 +37,7 @@ function load() {
 function save() {
   if (isDemo) return;
   try {
-    localStorage.setItem("llmle", JSON.stringify(saved));
+    localStorage.setItem(STORE, JSON.stringify(saved));
   } catch {
     // Private windows may refuse. The game still works, it just forgets.
   }
@@ -141,7 +145,7 @@ async function wordList(code) {
 
 function setLanguage(code) {
   language = code;
-  text = TEXT[code];
+  text = isPreview ? { ...TEXT[code], back: TEXT[code].allDays } : TEXT[code];
   document.documentElement.lang = code;
   document.title = text.title;
   for (const node of document.querySelectorAll("[data-text]")) {
@@ -158,7 +162,7 @@ async function open(n) {
   const { edition = "" } = schedule[language][n - 1]; // never an old copy
   stopClock();
   number = n;
-  onTime = isToday(n);
+  onTime = isToday(n) && !isPreview;
   puzzle = null;
   $("message").textContent = text.loading;
   $("retry").hidden = true;
@@ -189,6 +193,7 @@ function showProblem(error, again) {
 
 /** Today's puzzle, or another go at loading the schedule if that failed. */
 function openToday() {
+  if (isPreview) return location.assign(`all-days.html?lang=${language}`);
   if (schedule && dayNumber(schedule.start) !== openedOn) return loadNewDay();
   // Leave a shared link behind, so reloading doesn't go back to its puzzle.
   if (!isDemo && !trial) history.replaceState(null, "", location.pathname);
@@ -287,8 +292,8 @@ function showStart() {
   drawHow();
   $("play").textContent =
     done >= total ? text.seeResult : done ? text.resume(done + 1) : text.play;
-  $("to-today").hidden = number === today() || !isToday(today());
-  $("to-past").hidden = !pastNumbers().length;
+  $("to-today").hidden = !isPreview && (number === today() || !isToday(today()));
+  $("to-past").hidden = isPreview || !pastNumbers().length;
   show("start");
 }
 
@@ -511,7 +516,7 @@ function showEnd() {
   $("scale").toggleAttribute("data-over", total > best());
   $("shared").textContent = "";
   $("share-text").hidden = true;
-  $("back").hidden = number === today() || !isToday(today());
+  $("back").hidden = !isPreview && (number === today() || !isToday(today()));
   $("versions").setAttribute("aria-label", text.story);
   version = "yours";
   drawStory();
@@ -522,7 +527,7 @@ function showEnd() {
   $("streak").textContent = days ? text.streak(days) : "";
   $("streak").parentElement.hidden = !more && !days;
   $("more").hidden = !pastNumbers().length;
-  $("onwards").hidden = !!trial || isDemo;
+  $("onwards").hidden = !!trial || isDemo || isPreview;
   show("end");
   if (more) {
     tickCountdown();
@@ -626,7 +631,7 @@ $("to-today").addEventListener("click", openToday);
 $("past-today").addEventListener("click", openToday);
 // The back button, and links to "#past-puzzles"
 addEventListener("popstate", () => {
-  if (!schedule) return;
+  if (!schedule || isPreview) return; // a preview is a single day
   if (location.hash === "#past-puzzles") return showPast();
   stopClock();
   const code = new URLSearchParams(location.search).get("lang");
@@ -651,7 +656,7 @@ $("again").addEventListener("click", () => {
   showStart();
 });
 function loadNewDay() {
-  if (!isDemo && !trial) history.replaceState(null, "", location.pathname);
+  if (!isDemo && !trial && !isPreview) history.replaceState(null, "", location.pathname);
   location.reload();
 }
 $("fresh").addEventListener("click", loadNewDay);
@@ -689,6 +694,13 @@ async function start() {
     $("languages").hidden = true;
   }
   openedOn = dayNumber(schedule.start);
+  if (isPreview) {
+    $("languages").hidden = true; // the list has its own switch
+    const wanted = allDays(schedule, language).find(({ n }) => n === Number(asked.get("n")));
+    if (!wanted) return location.replace(`all-days.html?lang=${language}`);
+    schedule[language][wanted.n - 1] = wanted; // a special day may lie beyond the schedule
+    return open(wanted.n);
+  }
   if (location.hash === "#past-puzzles") showPast();
   else open(wantedNumber());
 }

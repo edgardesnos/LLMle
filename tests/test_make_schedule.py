@@ -1,8 +1,9 @@
+import json
 from datetime import date
 
 import pytest
 
-from make_schedule import check, check_history, edition, plan, special_days
+from make_schedule import as_lines, check, check_history, edition, plan, special_days
 
 START = date(2026, 12, 24)
 
@@ -58,3 +59,11 @@ def test_new_sentences_make_a_new_edition():
     assert edition(puzzle("a", "b", "c")) == edition(puzzle("a", "b", "c"))
     editions = {edition(p) for p in (puzzle("a", "b", "c"), puzzle("x", "b", "c"), puzzle("a", "b"))}
     assert len(editions) == 3
+
+
+def test_written_schedule_is_valid_json_with_one_puzzle_per_line():
+    entries = [{"name": "noël"}, {"name": "b"}]
+    text = as_lines(entries, "  ")
+    assert json.loads(text) == entries
+    assert text.count("\n") == 3
+    assert as_lines([], "  ") == "[]"

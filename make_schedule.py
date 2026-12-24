@@ -3,7 +3,8 @@
     uv run make_schedule.py
 
 Reads data/calendar.toml and writes web/puzzles/schedule.json. Special days get their own
-puzzle, and the other days take the everyday puzzles in the order they are listed.
+puzzle, and the other days take the everyday puzzles in the order they are listed. Finished
+special days that the everyday puzzles don't reach yet go under "later", for all-days.html.
 """
 
 import hashlib
@@ -69,11 +70,23 @@ def check_history(old: dict, new: dict, today: date) -> None:
                 raise SystemExit(f"{language} day {day} is already out as {before}, not {after}")
 
 
+def entry_for(language: str, name: str) -> dict[str, str]:
+    puzzle = json.loads((PUZZLES / language / f"{name}.json").read_text("utf-8"))
+    return {"name": name, "theme": puzzle["theme"], "edition": edition(puzzle)}
+
+
+def as_lines(entries: list[dict[str, str]], indent: str) -> str:
+    """One puzzle per line, so changes are easy to read in git."""
+    lines = [f"\n{indent}  {json.dumps(entry, ensure_ascii=False)}" for entry in entries]
+    return "[" + ",".join(lines) + (f"\n{indent}]" if lines else "]")
+
+
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     calendar = tomllib.loads(CALENDAR.read_text("utf-8"))
     start = calendar["start"]
     schedule = {"start": start.isoformat()}
+    later = {}
     for language in LANGUAGES:
         everyday = calendar["everyday"][language]
         special = special_days(calendar, language)
@@ -81,14 +94,14 @@ def main() -> None:
         names = plan(start, everyday, special)
         if not names:
             raise SystemExit(f"No puzzle for the first day in {language}")
-        schedule[language] = []
-        for name in names:
-            puzzle = json.loads((PUZZLES / language / f"{name}.json").read_text("utf-8"))
-            schedule[language].append(
-                {"name": name, "theme": puzzle["theme"], "edition": edition(puzzle)}
-            )
+        schedule[language] = [entry_for(language, name) for name in names]
 
         end = start + timedelta(days=len(names) - 1)
+        later[language] = [
+            {"date": day.isoformat(), **entry_for(language, name)}
+            for day, name in sorted(special.items())
+            if name and day > end
+        ]
         print(f"{language}: {len(names)} days, until {end:%d %B %Y}")
         for entry in calendar["special"]:
             if language not in entry:
@@ -102,13 +115,9 @@ def main() -> None:
     target = PUZZLES / "schedule.json"
     if target.exists():
         check_history(json.loads(target.read_text("utf-8")), schedule, date.today())
-    # One puzzle per line, so changes are easy to read in git.
-    lists = [
-        f'  "{language}": [\n    '
-        + ",\n    ".join(json.dumps(e, ensure_ascii=False) for e in schedule[language])
-        + "\n  ]"
-        for language in LANGUAGES
-    ]
+    lists = [f'  "{code}": {as_lines(schedule[code], "  ")}' for code in LANGUAGES]
+    waiting = [f'    "{code}": {as_lines(later[code], "    ")}' for code in LANGUAGES]
+    lists.append('  "later": {\n' + ",\n".join(waiting) + "\n  }")
     text = f'{{\n  "start": "{schedule["start"]}",\n' + ",\n".join(lists) + "\n}\n"
     target.write_text(text, "utf-8", newline="\n")
 

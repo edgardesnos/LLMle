@@ -60,6 +60,19 @@ export function streakDays(streak, today = calendarDay()) {
   return streak && streak.last >= today - 1 ? streak.days : 0;
 }
 
+/** Every finished puzzle with its day, even special days the schedule doesn't reach yet. */
+export function allDays(schedule, language) {
+  const later = schedule.later?.[language] ?? [];
+  return [
+    ...schedule[language].map((entry, i) => ({ ...entry, n: i + 1, scheduled: true })),
+    ...later.map(({ date, ...entry }) => ({
+      ...entry,
+      n: startDay(date) - startDay(schedule.start) + 1,
+      scheduled: false,
+    })),
+  ];
+}
+
 /** Number of today's puzzle. Stays on the last one if there are no new ones. */
 export function todaysNumber(schedule, language, now) {
   const last = schedule[language].length;

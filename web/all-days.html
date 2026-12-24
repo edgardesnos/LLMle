@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex" />
+    <title>LLMle: all days</title>
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="all-days.css" />
+    <script type="module" src="all-days.js"></script>
+  </head>
+  <body>
+    <div class="shell">
+      <header id="masthead">
+        <a id="home" href="./" aria-label="LLMle">LLM<span class="yours">le</span></a>
+        <nav id="languages" aria-label="Language">
+          <button type="button" data-language="en" lang="en">English</button>
+          <button type="button" data-language="fr" lang="fr">Français</button>
+        </nav>
+      </header>
+      <main id="all-days">
+        <h1>All days</h1>
+        <p class="note">
+          Every finished puzzle, including days that aren’t out yet. Games played from here are
+          saved apart: they don’t touch your real scores or your days in a row.
+        </p>
+        <ol id="days" role="list"></ol>
+      </main>
+    </div>
+  </body>
+</html>

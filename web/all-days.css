@@ -1,0 +1,101 @@
+/* Only for all-days.html. Colours and fonts come from style.css. */
+
+#all-days {
+  max-width: 48rem;
+  padding: 2rem 0 4rem;
+}
+
+#all-days h1 {
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: clamp(2.2rem, 8vw, 3.4rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.note,
+.when,
+.loading {
+  color: var(--muted);
+}
+
+.note {
+  margin: 0.5rem 0 1.4rem;
+}
+
+.day {
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.day.today {
+  margin-inline: -0.8rem;
+  padding-inline: 0.8rem;
+  background: var(--surface);
+}
+
+.day-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.day h2 {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 1.15rem;
+  line-height: 1.3;
+}
+
+.when {
+  font-size: 0.88rem;
+}
+
+.day-top .link {
+  flex: none;
+}
+
+.day summary {
+  width: fit-content;
+  padding: 0.3rem 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.day summary:hover {
+  color: var(--ink);
+}
+
+.intro-line {
+  margin: 0.4rem 0;
+  font-family: var(--serif);
+  font-style: italic;
+}
+
+.rounds li {
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--rule-soft);
+}
+
+.rounds .text {
+  font-family: var(--serif);
+  font-weight: 700;
+}
+
+.rounds .words {
+  font-size: 0.94rem;
+}
+
+.rounds small {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.rounds .warning {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--hurry);
+}

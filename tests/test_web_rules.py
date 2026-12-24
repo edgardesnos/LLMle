@@ -172,10 +172,21 @@ def test_countdown_and_months():
     assert run_node(script) == ["5:42:10", "0:00:01", 1, "Janvier 2027", "December"]
 
 
+def test_all_days_puts_waiting_puzzles_on_their_date():
+    script = """
+    import { allDays } from "./web/schedule.js";
+    const later = { en: [{ date: "2027-02-02", name: "c" }] };
+    const plan = { start: "2026-12-23", en: [{ name: "a" }, { name: "b" }], fr: [{ name: "d" }], later };
+    const list = (language) => allDays(plan, language).map((e) => [e.n, e.name, e.scheduled]);
+    console.log(JSON.stringify([list("en"), list("fr")]));
+    """
+    assert run_node(script) == [[[1, "a", True], [2, "b", True], [42, "c", False]], [[1, "d", True]]]
+
+
 def test_scheduled_puzzles_exist():
     schedule = json.loads((ROOT / "web" / "puzzles" / "schedule.json").read_text("utf-8"))
     for language in ("en", "fr"):
-        for entry in schedule[language]:
+        for entry in schedule[language] + schedule["later"][language]:
             path = ROOT / "web" / "puzzles" / language / f"{entry['name']}.json"
             puzzle = json.loads(path.read_text("utf-8"))
             assert (puzzle["language"], puzzle["theme"]) == (language, entry["theme"])

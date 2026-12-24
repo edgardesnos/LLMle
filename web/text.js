@@ -72,6 +72,7 @@ export const TEXT = {
     copyFailed: "Couldn’t copy. Select the text below.",
     again: "Play again",
     back: "Today’s puzzle",
+    allDays: "All days",
     titles: [
       "Hopelessly human",
       "Very human",
@@ -165,6 +166,7 @@ export const TEXT = {
     copyFailed: "Impossible de copier. Sélectionne le texte ci-dessous.",
     again: "Rejouer",
     back: "La partie du jour",
+    allDays: "Tous les jours",
     titles: [
       "Humain pur jus",
       "Très humain",
