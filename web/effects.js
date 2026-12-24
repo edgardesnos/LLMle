@@ -173,6 +173,7 @@ for (const details of document.querySelectorAll("#start details")) {
     event.preventDefault();
     const from = details.offsetHeight; // halfway, if it is still moving
     const opening = !details.open || details.classList.contains("closing");
+    if (!opening && details.id === "ai") stopDraw();
     stopFolding(details);
     details.classList.toggle("closing", !opening);
     details.open = true; // its text must stay visible until it is folded

@@ -698,7 +698,7 @@ main > section {
   font-weight: 600;
 }
 
-.tokens span + span {
+.tokens i + span {
   margin-left: 2px;
 }
 

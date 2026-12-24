@@ -300,6 +300,7 @@ function drawSquares() {
   });
   $("squares").classList.remove("done");
   $("drawn").textContent = "";
+  $("announce").textContent = "";
   $("ai").querySelector(".gap").replaceChildren(element("span", text.missing, "unseen"));
 
   const shown = words.slice(0, 3);
@@ -345,7 +346,9 @@ function drawHow() {
   mode = "usual";
   drawSquares();
   $("modes").setAttribute("aria-label", text.ai);
-  const tokens = element("span", text.tokens.map((token) => element("span", token)), "tokens");
+  const [first, ...others] = text.tokens.map((token) => element("span", token));
+  const split = others.flatMap((token) => [element("i", " + ", "unseen"), token]); // read aloud
+  const tokens = element("span", [first, ...split], "tokens");
   $("really").replaceChildren(...text.aiReally(tokens));
   $("how").open = isNew;
   $("ai").open = false;
@@ -800,7 +803,10 @@ $("modes").addEventListener("click", ({ target }) => {
   drawSquares();
 });
 $("draw").addEventListener("click", () => {
-  $("announce").textContent = drawWord(); // for screen readers
+  // For screen readers. Emptied first, or the same word twice would only be read once.
+  $("announce").textContent = "";
+  const drawn = drawWord();
+  requestAnimationFrame(() => ($("announce").textContent = drawn));
 });
 // The first word comes by itself, to show what the button does.
 $("ai").addEventListener("toggle", () => {
