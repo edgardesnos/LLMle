@@ -1,0 +1,45 @@
+name = "Mon dragon de compagnie"
+language = "fr"
+model = "unsloth/Meta-Llama-3.1-8B-bnb-4bit"
+model_name = "Llama 3.1 8B"
+intro = "J'ai adopté un dragon sans le faire exprès."
+
+[[sentence]]
+text = "Le vendeur m'avait juré que c'était {un/une}"
+jackpot = "hérisson"
+
+[[sentence]]
+text = "Il dort sur un tas de"
+jackpot = "fumier"
+
+[[sentence]]
+text = "Il refuse de manger autre chose que des"
+jackpot = "cookies"
+
+[[sentence]]
+text = "Au petit déjeuner, il a avalé {mon/ma}"
+jackpot = "cendrier"
+
+[[sentence]]
+text = "Pour les voisins, c'est juste {un/une}"
+jackpot = "caniche"
+
+[[sentence]]
+text = "Il collectionne les"
+jackpot = "horloges"
+
+[[sentence]]
+text = "Chez le vétérinaire, il a mordu {un/une}"
+jackpot = "pigeon"
+
+[[sentence]]
+text = "Il a fait griller nos"
+jackpot = "toilettes"
+
+[[sentence]]
+text = "Il est trop gros, alors il habite dans {un/une}"
+jackpot = "poulailler"
+
+[[sentence]]
+text = "Maintenant, il travaille comme"
+jackpot = "baby-sitter"

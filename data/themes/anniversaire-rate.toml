@@ -1,0 +1,45 @@
+name = "L'anniversaire de mon frère"
+language = "fr"
+model = "unsloth/mistral-7b-v0.3-bnb-4bit"
+model_name = "Mistral 7B"
+intro = "L'anniversaire de mon petit frère a viré au désastre."
+
+[[sentence]]
+text = "Maman avait commandé un gâteau en forme de"
+jackpot = "boomerang"
+
+[[sentence]]
+text = "À la place des bougies, papi a allumé des"
+jackpot = "missiles"
+
+[[sentence]]
+text = "Le clown avait peur des"
+jackpot = "épingles"
+
+[[sentence]]
+text = "De son chapeau, le magicien a sorti {un/une}"
+jackpot = "cigare"
+
+[[sentence]]
+text = "Un enfant a avalé {un/une}"
+jackpot = "pétard"
+
+[[sentence]]
+text = "Le poney a mangé tous les"
+jackpot = "donuts"
+
+[[sentence]]
+text = "Le château gonflable s'est envolé avec {mon/ma}"
+jackpot = "culotte"
+
+[[sentence]]
+text = "La piñata était remplie de"
+jackpot = "savon"
+
+[[sentence]]
+text = "On a retrouvé un enfant dans {le/la}"
+jackpot = "congélateur"
+
+[[sentence]]
+text = "L'année prochaine, il veut {un/une}"
+jackpot = "mariage"

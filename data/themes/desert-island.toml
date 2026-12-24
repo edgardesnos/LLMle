@@ -1,0 +1,44 @@
+name = "Lost on a desert island"
+model = "unsloth/Meta-Llama-3.1-8B-bnb-4bit"
+model_name = "Llama 3.1 8B"
+intro = "Our cruise ship sank, and we are stuck on a desert island."
+
+[[sentence]]
+text = "The only thing I saved from the ship was my"
+jackpot = "flute"
+
+[[sentence]]
+text = "The captain saved nothing except his"
+jackpot = "pipe"
+
+[[sentence]]
+text = "Our only tool is a"
+jackpot = "spreadsheet"
+
+[[sentence]]
+text = "Every day, we eat grilled"
+jackpot = "squirrels"
+
+[[sentence]]
+text = "My best friend here is a"
+jackpot = "volleyball"
+
+[[sentence]]
+text = "The monkeys have stolen our"
+jackpot = "sandwiches"
+
+[[sentence]]
+text = "At night, we are attacked by"
+jackpot = "penguins"
+
+[[sentence]]
+text = "A plane flew over and dropped a"
+jackpot = "pizza"
+
+[[sentence]]
+text = "We found out that the other side of the island has a"
+jackpot = "supermarket"
+
+[[sentence]]
+text = "My wife has married a"
+jackpot = "politician"

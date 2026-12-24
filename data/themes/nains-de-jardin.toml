@@ -1,0 +1,45 @@
+name = "La nuit des nains de jardin"
+language = "fr"
+model = "unsloth/Qwen3-8B-Base-bnb-4bit"
+model_name = "Qwen3 8B"
+intro = "La nuit, nos nains de jardin prennent vie."
+
+[[sentence]]
+text = "Ils ont creusé un tunnel sous {le/la}"
+jackpot = "cheminée"
+
+[[sentence]]
+text = "Ils traversent le jardin à dos de"
+jackpot = "hamster"
+
+[[sentence]]
+text = "Ils sont armés de"
+jackpot = "fourchettes"
+
+[[sentence]]
+text = "Ils ont déclaré la guerre aux"
+jackpot = "mouettes"
+
+[[sentence]]
+text = "Ils ont construit {un/une}"
+jackpot = "donjon"
+
+[[sentence]]
+text = "Ils ont kidnappé {un/une}"
+jackpot = "star"
+
+[[sentence]]
+text = "Ils ont payé le hérisson avec des"
+jackpot = "allumettes"
+
+[[sentence]]
+text = "Le samedi, ils dansent autour d'{un/une}"
+jackpot = "poubelle"
+
+[[sentence]]
+text = "Ils nous ont laissé une lettre pour demander des"
+jackpot = "chaussettes"
+
+[[sentence]]
+text = "Pour faire la paix, on leur a offert {un/une}"
+jackpot = "cigare"

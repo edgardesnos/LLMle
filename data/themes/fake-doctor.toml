@@ -1,0 +1,44 @@
+name = "The worst doctor in town"
+model = "unsloth/Meta-Llama-3.1-8B-bnb-4bit"
+model_name = "Llama 3.1 8B"
+intro = "My doctor is clearly not a real doctor."
+
+[[sentence]]
+text = "His diploma is written in"
+jackpot = "Klingon"
+
+[[sentence]]
+text = "He measured my temperature with a"
+jackpot = "toaster"
+
+[[sentence]]
+text = "He looked into my ear and found a"
+jackpot = "wasp"
+
+[[sentence]]
+text = "He says that my left leg belongs to a"
+jackpot = "centipede"
+
+[[sentence]]
+text = "For my headache, he prescribed two spoons of"
+jackpot = "paprika"
+
+[[sentence]]
+text = "His nurse is actually a"
+jackpot = "dolphin"
+
+[[sentence]]
+text = "The X-ray showed that I had swallowed a"
+jackpot = "balloon"
+
+[[sentence]]
+text = "He performs surgery with a"
+jackpot = "shoehorn"
+
+[[sentence]]
+text = "He replaced my kidney with a"
+jackpot = "pineapple"
+
+[[sentence]]
+text = "Before medical school, he worked as a"
+jackpot = "zookeeper"

@@ -1,0 +1,44 @@
+name = "A month under the sea"
+model = "unsloth/Qwen3-8B-Base-bnb-4bit"
+model_name = "Qwen3 8B"
+intro = "We spent a month in a submarine, and it was a mistake."
+
+[[sentence]]
+text = "The engine ran entirely on"
+jackpot = "potatoes"
+
+[[sentence]]
+text = "The cook only knew how to make"
+jackpot = "popcorn"
+
+[[sentence]]
+text = "We shared our bunks with a"
+jackpot = "porpoise"
+
+[[sentence]]
+text = "Through the window, we saw a fish wearing a"
+jackpot = "sombrero"
+
+[[sentence]]
+text = "On the third day, we collided with a"
+jackpot = "volcano"
+
+[[sentence]]
+text = "We plugged the leak with a"
+jackpot = "spatula"
+
+[[sentence]]
+text = "The radio only played songs about"
+jackpot = "jellyfish"
+
+[[sentence]]
+text = "The captain fell in love with a"
+jackpot = "lobster"
+
+[[sentence]]
+text = "We fired the torpedoes at a"
+jackpot = "catamaran"
+
+[[sentence]]
+text = "When we finally surfaced, we were in the middle of a"
+jackpot = "minefield"

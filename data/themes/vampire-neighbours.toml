@@ -1,0 +1,44 @@
+name = "The neighbours are vampires"
+model = "unsloth/mistral-7b-v0.3-bnb-4bit"
+model_name = "Mistral 7B"
+intro = "A family of vampires moved in next door."
+
+[[sentence]]
+text = "They arrived in a black"
+jackpot = "minivan"
+
+[[sentence]]
+text = "We welcomed them with a basket of"
+jackpot = "cupcakes"
+
+[[sentence]]
+text = "Instead of a dog, they have a"
+jackpot = "tarantula"
+
+[[sentence]]
+text = "Their garden is full of"
+jackpot = "sunflowers"
+
+[[sentence]]
+text = "The father works at the"
+jackpot = "bakery"
+
+[[sentence]]
+text = "At dinner, they served us a soup made of"
+jackpot = "toenails"
+
+[[sentence]]
+text = "Their son bit my"
+jackpot = "hamster"
+
+[[sentence]]
+text = "On Sundays, they sleep in the"
+jackpot = "bathtub"
+
+[[sentence]]
+text = "For Halloween, they dressed up as"
+jackpot = "tourists"
+
+[[sentence]]
+text = "We scared them away with a"
+jackpot = "casserole"

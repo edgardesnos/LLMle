@@ -1,0 +1,44 @@
+name = "The secret life of garden gnomes"
+model = "unsloth/Qwen3-8B-Base-bnb-4bit"
+model_name = "Qwen3 8B"
+intro = "The garden gnomes come alive at night."
+
+[[sentence]]
+text = "They have dug a tunnel under the"
+jackpot = "flowerbed"
+
+[[sentence]]
+text = "They stole my father's"
+jackpot = "toothbrush"
+
+[[sentence]]
+text = "They are armed with"
+jackpot = "spoons"
+
+[[sentence]]
+text = "Their leader wears a crown made of"
+jackpot = "potatoes"
+
+[[sentence]]
+text = "They have built a small"
+jackpot = "airport"
+
+[[sentence]]
+text = "They have kidnapped the"
+jackpot = "goldfish"
+
+[[sentence]]
+text = "They paid the hedgehog with"
+jackpot = "cabbage"
+
+[[sentence]]
+text = "Our cat has become their"
+jackpot = "babysitter"
+
+[[sentence]]
+text = "They left us a note demanding more"
+jackpot = "lollipops"
+
+[[sentence]]
+text = "This morning, I found one of them in my"
+jackpot = "bathtub"

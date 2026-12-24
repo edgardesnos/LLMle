@@ -1,0 +1,44 @@
+name = "The cooking contest"
+model = "unsloth/mistral-7b-v0.3-bnb-4bit"
+model_name = "Mistral 7B"
+intro = "The village cooking contest went horribly wrong."
+
+[[sentence]]
+text = "The secret ingredient was"
+jackpot = "love"
+
+[[sentence]]
+text = "My aunt made a cake shaped like a"
+jackpot = "brain"
+
+[[sentence]]
+text = "My uncle stirred his sauce with a"
+jackpot = "paintbrush"
+
+[[sentence]]
+text = "The vicar had filled his pie with"
+jackpot = "dynamite"
+
+[[sentence]]
+text = "One of the judges found a tooth in his"
+jackpot = "cheesecake"
+
+[[sentence]]
+text = "The mayor turned green and ran to the"
+jackpot = "bushes"
+
+[[sentence]]
+text = "The jelly escaped and swallowed a"
+jackpot = "tourist"
+
+[[sentence]]
+text = "A fight broke out over a"
+jackpot = "sausage"
+
+[[sentence]]
+text = "The trophy was stolen by a"
+jackpot = "ninja"
+
+[[sentence]]
+text = "In the end, the winner was a"
+jackpot = "salad"

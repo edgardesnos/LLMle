@@ -1,0 +1,45 @@
+name = "Madame la chèvre"
+language = "fr"
+model = "unsloth/Meta-Llama-3.1-8B-bnb-4bit"
+model_name = "Llama 3.1 8B"
+intro = "Notre village a élu une chèvre comme maire."
+
+[[sentence]]
+text = "L'autre candidat était {un/une}"
+jackpot = "marmotte"
+
+[[sentence]]
+text = "Elle avait promis à tout le monde {un/une}"
+jackpot = "piscine"
+
+[[sentence]]
+text = "Le premier jour, elle a mangé {le/la}"
+jackpot = "calendrier"
+
+[[sentence]]
+text = "Elle arrive à la mairie en"
+jackpot = "brouette"
+
+[[sentence]]
+text = "Elle porte toujours {un/une}"
+jackpot = "perruque"
+
+[[sentence]]
+text = "Elle a remplacé les policiers par des"
+jackpot = "licornes"
+
+[[sentence]]
+text = "Elle a interdit les"
+jackpot = "corridas"
+
+[[sentence]]
+text = "Elle a doublé les impôts sur les"
+jackpot = "bananes"
+
+[[sentence]]
+text = "Pendant le défilé, elle a attaqué {un/une}"
+jackpot = "curé"
+
+[[sentence]]
+text = "Elle a fait construire {un/une}"
+jackpot = "pyramide"

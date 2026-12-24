@@ -1,0 +1,45 @@
+name = "Perdus sur une île déserte"
+language = "fr"
+model = "unsloth/Qwen3-8B-Base-bnb-4bit"
+model_name = "Qwen3 8B"
+intro = "Notre bateau a coulé et on est coincés sur une île déserte."
+
+[[sentence]]
+text = "Le capitaine a seulement sauvé {son/sa}"
+jackpot = "vaisselle"
+
+[[sentence]]
+text = "Notre seul outil est {un/une}"
+jackpot = "ananas"
+
+[[sentence]]
+text = "On a écrit dans le sable qu'on voulait {un/une}"
+jackpot = "steak"
+
+[[sentence]]
+text = "Les singes ont volé nos"
+jackpot = "passeports"
+
+[[sentence]]
+text = "La nuit, on est attaqués par des"
+jackpot = "phoques"
+
+[[sentence]]
+text = "Hier, la mer nous a apporté {un/une}"
+jackpot = "cochon"
+
+[[sentence]]
+text = "On a élu un nouveau chef : c'est {un/une}"
+jackpot = "tortue"
+
+[[sentence]]
+text = "Le cuisinier s'est marié avec {un/une}"
+jackpot = "baleine"
+
+[[sentence]]
+text = "Un avion est passé et a largué {un/une}"
+jackpot = "seau"
+
+[[sentence]]
+text = "De l'autre côté de l'île, il y avait {un/une}"
+jackpot = "prison"

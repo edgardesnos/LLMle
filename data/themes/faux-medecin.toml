@@ -1,0 +1,45 @@
+name = "Le pire médecin"
+language = "fr"
+model = "unsloth/mistral-7b-v0.3-bnb-4bit"
+model_name = "Mistral 7B"
+intro = "Mon médecin n'est clairement pas un vrai médecin."
+
+[[sentence]]
+text = "Sa salle d'attente est remplie de"
+jackpot = "serpents"
+
+[[sentence]]
+text = "Il m'a dit que j'avais avalé {un/une}"
+jackpot = "papillon"
+
+[[sentence]]
+text = "Pour mon mal de tête, il m'a donné {un/une}"
+jackpot = "bière"
+
+[[sentence]]
+text = "Il m'a interdit de manger des"
+jackpot = "noisettes"
+
+[[sentence]]
+text = "Il a emballé mon bras cassé dans {du/de la}"
+jackpot = "cellophane"
+
+[[sentence]]
+text = "Son infirmière est en fait {un/une}"
+jackpot = "clown"
+
+[[sentence]]
+text = "Il opère ses patients avec {un/une}"
+jackpot = "chalumeau"
+
+[[sentence]]
+text = "Il a remplacé mon genou par {un/une}"
+jackpot = "oignon"
+
+[[sentence]]
+text = "Il m'a annoncé que j'étais enceinte d'{un/une}"
+jackpot = "canard"
+
+[[sentence]]
+text = "Depuis l'opération, je parle comme {un/une}"
+jackpot = "babouin"

@@ -1,0 +1,44 @@
+name = "Mayor Goat"
+model = "unsloth/mistral-7b-v0.3-bnb-4bit"
+model_name = "Mistral 7B"
+intro = "Our town elected a goat as mayor."
+
+[[sentence]]
+text = "She won the election by promising free"
+jackpot = "fireworks"
+
+[[sentence]]
+text = "The other candidate was a"
+jackpot = "dachshund"
+
+[[sentence]]
+text = "On her first day, she ate the"
+jackpot = "wallpaper"
+
+[[sentence]]
+text = "She arrives at work in a"
+jackpot = "rickshaw"
+
+[[sentence]]
+text = "She banned all"
+jackpot = "selfies"
+
+[[sentence]]
+text = "She replaced the police with"
+jackpot = "librarians"
+
+[[sentence]]
+text = "She has doubled the tax on"
+jackpot = "milkshakes"
+
+[[sentence]]
+text = "She made a speech about"
+jackpot = "potholes"
+
+[[sentence]]
+text = "She is having an affair with a"
+jackpot = "poodle"
+
+[[sentence]]
+text = "During the parade, she attacked a"
+jackpot = "mailbox"
