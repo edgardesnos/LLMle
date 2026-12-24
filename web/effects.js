@@ -302,7 +302,7 @@ function startClimb({ total, best, draw }) {
   if (total <= 0) return;
   const shown = document.getElementById("title-now");
   const along = Math.min(total, best);
-  const duration = 1000 + 2200 * (along / best);
+  const duration = 2400; // the same for every score
   const wait = 380;
   const leap = total > best ? 450 : 0;
 
