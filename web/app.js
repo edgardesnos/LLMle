@@ -3,8 +3,8 @@ import {
   withoutArticle,
 } from "./rules.js"; // prettier-ignore
 import {
-  allDays, calendarDay, dateText, dayNumber, extendStreak, midnightHere, monthText, streakDays,
-  todaysNumber, untilTomorrow,
+  allDays, askedNumber, calendarDay, dateText, dayNumber, dayText, extendStreak, midnightHere,
+  monthText, streakDays, todaysNumber, untilTomorrow,
 } from "./schedule.js"; // prettier-ignore
 import { TEXT } from "./text.js";
 
@@ -232,7 +232,7 @@ function pastRow(n) {
   row.type = "button";
   row.addEventListener("click", () => {
     leftFrom = "start";
-    history.pushState(null, "", `?lang=${language}&n=${n}`);
+    history.pushState(null, "", `?lang=${language}&day=${dayText(schedule.start, n)}`);
     open(n);
   });
   return element("li", row);
@@ -682,7 +682,7 @@ function shareText() {
     list.map(({ tier }) => SHARE_MARKS[tier]).join(""),
   ];
   if (location.protocol === "https:") {
-    const which = trial ? `trial=${trial}` : `n=${number}`;
+    const which = trial ? `trial=${trial}` : `day=${dayText(schedule.start, number)}`;
     lines.push(`${location.origin}${location.pathname}?lang=${language}&${which}`);
   }
   return lines.join("\n");
@@ -869,8 +869,8 @@ async function start() {
 
 /** The puzzle the address asks for, or today's. Never one that isn't out yet. */
 function wantedNumber() {
-  const n = Number(new URLSearchParams(location.search).get("n"));
-  return Number.isInteger(n) && n >= 1 && n <= today() ? n : today();
+  const n = askedNumber(schedule.start, location.search);
+  return n >= 1 && n <= today() ? n : today();
 }
 
 const known = (code) => LANGUAGES.includes(code);

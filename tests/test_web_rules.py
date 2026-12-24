@@ -91,6 +91,27 @@ def test_schedule():
     assert json.loads(found.stdout) == [1, 2, 32, 1, 3, 3, 1]
 
 
+def test_links():
+    script = """
+    import { askedNumber, dayText } from "./web/schedule.js";
+    const asked = (start, ...links) => links.map((link) => askedNumber(start, link));
+    console.log(JSON.stringify([
+      dayText("2026-12-13", 1), dayText("2026-12-13", 20),
+      asked("2026-12-13", "?lang=fr&day=2026-12-13", "?day=2027-01-01", "?day=2026-12-01"),
+      asked("2026-12-13", "?n=1", "?lang=en&n=2"),
+      asked("2026-12-13", "", "?n=0", "?n=x", "?day=", "?day=tomorrow"),
+    ]));
+    """
+    if not shutil.which("node"):
+        pytest.skip("needs Node.js")
+    found = subprocess.run(
+        ["node", "--input-type=module", "-e", script],
+        capture_output=True, text=True, encoding="utf-8", cwd=ROOT, check=True,
+    )  # fmt: skip
+    days = ["2026-12-13", "2027-01-01"]
+    assert json.loads(found.stdout) == [*days, [1, 20, -11], [11, 12], [None] * 5]
+
+
 def test_dates():
     script = """
     import { dateText } from "./web/schedule.js";
