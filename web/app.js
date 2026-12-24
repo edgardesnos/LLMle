@@ -348,6 +348,8 @@ function showStart() {
   drawSteps();
   $("date").textContent = dateText(schedule.start, number, text.locale, { weekday: true });
   $("theme").textContent = curly(puzzle.theme);
+  $("opening").textContent = curly(puzzle.intro ?? "");
+  $("opening").hidden = !puzzle.intro;
   $("daily").textContent = text.daily(midnightHere(clockStyle()));
   $("opponent").textContent =
     isToday(number) ? text.today(model()) : text.earlier(model());

@@ -403,14 +403,19 @@ main > section {
   hyphens: none;
 }
 
-#opponent {
+/* What the AI reads before each sentence */
+#opening {
   font-family: var(--serif);
   font-style: italic;
-  font-weight: 450;
-  color: var(--muted);
-  font-size: clamp(1.08rem, 2.5vw, 1.35rem);
+  font-size: clamp(1.2rem, 3vw, 1.6rem);
+  line-height: 1.35;
   margin-top: 0.65rem;
   text-wrap: balance;
+}
+
+#opponent {
+  color: var(--muted);
+  margin-top: 0.8rem;
 }
 
 #play {
