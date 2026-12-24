@@ -1852,8 +1852,8 @@ html[data-hurry] #clock {
   }
 
   #story.swapped > * {
-    animation: miss-settle 0.35s ease-out backwards;
-    animation-delay: calc(var(--i, 0) * 70ms);
+    animation: miss-settle 0.2s ease-out backwards;
+    animation-delay: calc(var(--i, 0) * 25ms);
   }
 
   /* The strip on top: the next mark draws itself, and a played one grows to its height. */

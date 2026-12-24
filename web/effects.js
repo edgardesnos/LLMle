@@ -160,6 +160,10 @@ function launchBurst(tier, anchor = ".verdict-card") {
 const SLIDE = 650;
 let places = new Map(); // what moves down when answers are added, and where it was
 let listed = 0; // answers in the list before that
+let indent = 0; // where its words started
+
+/** Left edge of the words, which moves when the ranks get a fourth digit. */
+const wordsLeft = () => document.querySelector("#words .word").getBoundingClientRect().left;
 
 /** Tops of the player's row and what is below the list, measured from the list. */
 function measurePlaces() {
@@ -180,6 +184,7 @@ function measurePlaces() {
 document.addEventListener("lengthen", () => {
   places = measurePlaces(); // halfway through a slide, this is where things are now
   listed = document.querySelectorAll("#words li:not(.gap)").length;
+  indent = wordsLeft();
 });
 
 /** Slide them down to their new places, while each new answer fades in once passed. */
@@ -200,6 +205,21 @@ document.addEventListener("lengthened", () => {
       { duration: SLIDE, easing: "cubic-bezier(0.33, 1, 0.68, 1)" }, // 1 - (1 - t)³
     );
     slides.push(slide);
+  }
+
+  const shift = indent - wordsLeft();
+  if (Math.abs(shift) >= 1) {
+    // Only the rows on screen: there are a thousand by now.
+    for (const word of document.querySelectorAll("#words .word")) {
+      const { top, bottom } = word.getBoundingClientRect();
+      if (bottom < 0 || top > innerHeight) continue;
+      slides.push(
+        word.animate([{ translate: `${shift}px 0` }, { translate: "0 0" }], {
+          duration: 350,
+          easing: "cubic-bezier(0.33, 1, 0.68, 1)",
+        }),
+      );
+    }
   }
 
   const edge = now.has("button") ? "button" : "jackpot";
