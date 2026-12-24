@@ -157,30 +157,36 @@ function launchBurst(tier, anchor = ".verdict-card") {
 
 // ---- Unfolding the explanations -------------------------------------------
 
+const folds = new Map(); // the running animation of each <details>
+
+function stopFolding(details) {
+  folds.get(details)?.cancel();
+  folds.delete(details);
+  details.classList.remove("folding", "closing");
+}
+
 /** Browsers show and hide the text of a <details> at once. This moves its height. */
 for (const details of document.querySelectorAll("#start details")) {
   const summary = details.querySelector("summary");
-  let folding = null;
   summary.addEventListener("click", (event) => {
     if (reducedMotion.matches) return;
     event.preventDefault();
     const from = details.offsetHeight; // halfway, if it is still moving
     const opening = !details.open || details.classList.contains("closing");
-    folding?.cancel();
+    stopFolding(details);
     details.classList.toggle("closing", !opening);
     details.open = true; // its text must stay visible until it is folded
     const folded = summary.offsetHeight + details.offsetHeight - details.clientHeight;
     const to = opening ? details.offsetHeight : folded;
-    folding = details.animate(
-      [
-        { height: `${from}px`, overflow: "hidden" },
-        { height: `${to}px`, overflow: "hidden" },
-      ],
-      { duration: 320, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
-    );
-    folding.onfinish = () => {
+    details.classList.add("folding");
+    const fold = details.animate([{ height: `${from}px` }, { height: `${to}px` }], {
+      duration: 320,
+      easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+    });
+    folds.set(details, fold);
+    fold.onfinish = () => {
       details.open = opening;
-      details.classList.remove("closing");
+      stopFolding(details);
     };
   });
 }
@@ -415,5 +421,6 @@ const observer = new MutationObserver(() => {
   const { screen } = document.body.dataset;
   if (screen !== "reveal") stopEffects();
   if (screen !== "end") stopClimb();
+  if (screen !== "start") for (const details of [...folds.keys()]) stopFolding(details);
 });
 observer.observe(document.body, { attributes: true, attributeFilter: ["data-screen"] });

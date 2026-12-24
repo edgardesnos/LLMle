@@ -431,6 +431,10 @@ main > section {
   border-top: 1px solid var(--rule);
 }
 
+#start details.folding {
+  overflow: hidden;
+}
+
 #start details:last-of-type {
   border-bottom: 1px solid var(--rule);
 }
@@ -1712,20 +1716,20 @@ html[data-hurry] #clock {
     order: 1;
   }
 
-  [data-new] #ai {
-    order: 2;
-    margin-top: 1.4rem;
-  }
-
   /* Newcomers always see the Play button, below the part they are reading. */
   [data-new] .actions {
     position: sticky;
     bottom: 0;
     z-index: 10;
-    margin: 0 calc(-1 * var(--edge));
+    margin: -1px calc(-1 * var(--edge)) 0;
     padding: 0.8rem var(--edge) max(0.85rem, env(safe-area-inset-bottom));
     background: var(--ground);
     border-top: 1px solid var(--rule);
+  }
+
+  /* Whatever Tab reaches must not end up behind that bar. */
+  html:has([data-new]:not([hidden])) {
+    scroll-padding-bottom: 6rem;
   }
 
   [data-screen="reveal"] #masthead {
