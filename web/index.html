@@ -60,19 +60,33 @@
           <div class="aside">
             <details id="how">
               <summary data-text="how"></summary>
-              <p id="example"></p>
-              <ol id="example-words" role="list"></ol>
-              <p data-text="rule"></p>
+              <p class="example"></p>
+              <p class="heads" aria-hidden="true">
+                <span data-text="choice"></span><span data-text="worth"></span>
+              </p>
+              <ol id="bars" role="list"></ol>
               <p><b class="jackpot-name" data-text="jackpotName"></b> <span data-text="jackpotRule"></span></p>
+              <p class="small" data-text="genders"></p>
               <p id="daily" class="small"></p>
             </details>
             <details id="ai">
               <summary data-text="ai"></summary>
-              <p data-text="aiReads"></p>
-              <p data-text="aiPicks"></p>
-              <p data-text="aiRaw"></p>
-              <p><b data-text="aiSimplified"></b> <span data-text="aiMore"></span></p>
-              <p id="made" class="small"></p>
+              <p data-text="aiDraws"></p>
+              <p class="example"></p>
+              <div id="squares" aria-hidden="true"></div>
+              <p id="square" class="small" data-text="square"></p>
+              <ul id="shares" role="list"></ul>
+              <div class="draw">
+                <button type="button" id="draw" data-text="draw"></button>
+                <p id="drawn" role="status"></p>
+              </div>
+              <p id="simplified"><b data-text="aiSimplified"></b></p>
+              <ul id="behind" role="list">
+                <li><b id="pieces" aria-hidden="true"></b><span data-text="aiPieces"></span></li>
+                <li><b id="numbers"></b><span data-text="aiNumbers"></span></li>
+                <li><b aria-hidden="true">?</b><span data-text="aiUnknown"></span></li>
+              </ul>
+              <p class="small" data-text="aiRaw"></p>
             </details>
           </div>
         </section>

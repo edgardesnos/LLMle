@@ -1,5 +1,6 @@
 import {
-  articleOf, isWord, match, normalise, score, titleFor, unpack, upTo, withoutArticle,
+  JACKPOT_POINTS, articleOf, isWord, match, normalise, score, tierFor, titleFor, unpack, upTo,
+  withoutArticle,
 } from "./rules.js"; // prettier-ignore
 import {
   allDays, calendarDay, dateText, dayNumber, extendStreak, midnightHere, monthText, streakDays,
@@ -262,22 +263,74 @@ function showPast() {
 
 // ---- The start ------------------------------------------------------------
 
+/** A word of the example, with its place on the AI's list and its points as a bar. */
+function bar(word, rank, points, tier) {
+  const row = element("li", [
+    element("span", text.rank(rank), "rank"),
+    " ",
+    element("b", word),
+    element("span", "", "track"),
+    " ",
+    element("span", [`${points}`, element("span", ` ${text.points(points)}`, "unseen")], "worth"),
+  ]);
+  row.dataset.tier = tier;
+  row.style.setProperty("--share", points / JACKPOT_POINTS);
+  return row;
+}
+
+/** What the AI could say in the example: a square for each chance in 100. */
+function drawSquares() {
+  const squares = text.squares.flatMap(([word, count, chance], i) =>
+    Array.from({ length: count }, () => {
+      const square = element("i");
+      square.dataset.word = word;
+      square.dataset.chance = chance;
+      if (i < 3) square.dataset.place = i + 1; // these have their own colour
+      square.classList.toggle("odd", i % 2 === 1); // tells it from the next word
+      return square;
+    }),
+  );
+  $("squares").replaceChildren(...squares);
+  $("squares").classList.remove("done");
+  $("drawn").textContent = "";
+
+  const shown = text.squares.slice(0, 3);
+  const rest = squares.length - shown.reduce((total, [, count]) => total + count, 0);
+  $("shares").replaceChildren(
+    ...[...shown, [text.others, rest]].map(([word, count], i) => {
+      const row = element("li", [element("i"), element("b", word), ` ${text.percent(count)}`]);
+      if (shown[i]) row.firstChild.dataset.place = i + 1;
+      return row;
+    }),
+  );
+  $("pieces").replaceChildren(...text.pieces.map((piece) => element("span", piece)));
+  $("numbers").textContent = (8e9).toLocaleString(text.locale); // Llama 3.1 8B
+}
+
+/** Land on any of the 100 squares, so likely words come up more often. */
+function drawWord() {
+  const squares = [...$("squares").children];
+  const { word, chance } = squares[Math.floor(Math.random() * squares.length)].dataset;
+  for (const square of squares) square.classList.toggle("won", square.dataset.word === word);
+  $("squares").classList.add("done");
+  $("ai").querySelector(".gap").textContent = word;
+  const rounded = chance >= 0.95 ? text.percent(Math.round(chance)) : percent(chance / 100);
+  $("drawn").replaceChildren(element("b", word), ` ${rounded}`);
+  document.dispatchEvent(new CustomEvent("draw", { detail: { word } })); // see effects.js
+}
+
 /** Newcomers see an example before the Play button. Later it folds away below it. */
 function drawHow() {
   const isNew = !saved.started && !Object.keys(saved.results).length;
-  const { sentence, words } = text.example;
-  $("example").replaceChildren(`${sentence} `, element("span", element("span", text.missing, "unseen"), "gap"), ".");
-  $("example-words").replaceChildren(
-    ...words.map(([word, why, points]) =>
-      element("li", [
-        element("b", word),
-        " ",
-        element("span", why, "why"),
-        " ",
-        element("span", `${points} ${text.points(points)}`, "worth"),
-      ]),
-    ),
+  const { sentence, words, jackpot } = text.example;
+  for (const node of document.querySelectorAll(".example")) {
+    node.replaceChildren(`${sentence} `, element("span", element("span", text.missing, "unseen"), "gap"), ".");
+  }
+  $("bars").replaceChildren(
+    ...words.map(([word, rank, points]) => bar(word, rank, points, tierFor(points))),
+    bar(...jackpot, JACKPOT_POINTS, "jackpot"),
   );
+  drawSquares();
   $("how").open = isNew;
   $("ai").open = false;
   $("start").toggleAttribute("data-new", isNew);
@@ -293,8 +346,6 @@ function showStart() {
   drawSteps();
   $("date").textContent = dateText(schedule.start, number, text.locale, { weekday: true });
   $("theme").textContent = curly(puzzle.theme);
-  const reads = puzzle.intro ? text.readsIntro : text.readsSentence;
-  $("made").textContent = `${reads} ${text.made}`;
   $("daily").textContent = text.daily(midnightHere(clockStyle()));
   $("opponent").textContent =
     isToday(number) ? text.today(model()) : text.earlier(model());
@@ -726,6 +777,11 @@ $("versions").addEventListener("click", (event) => {
   version = event.target.dataset.version;
   drawStory();
   $("story").classList.add("swapped"); // its sentences appear one by one
+});
+$("draw").addEventListener("click", drawWord);
+// The first word comes by itself, to show what the button does.
+$("ai").addEventListener("toggle", () => {
+  if ($("ai").open && !$("squares").classList.contains("done")) drawWord();
 });
 $("again").addEventListener("click", () => {
   delete saved.results[key()];

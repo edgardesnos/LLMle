@@ -191,6 +191,40 @@ for (const details of document.querySelectorAll("#start details")) {
   });
 }
 
+// ---- The AI picks a word ---------------------------------------------------
+
+let hops = 0; // the timer of the next hop
+
+function stopDraw() {
+  clearTimeout(hops);
+  document.getElementById("ai").classList.remove("drawing");
+  document.querySelector("#squares .hop")?.classList.remove("hop");
+}
+
+/** Hop over the squares, slower and slower, before showing the word that was drawn. */
+document.addEventListener("draw", ({ detail: { word } }) => {
+  stopDraw();
+  if (reducedMotion.matches) return;
+  const squares = [...document.getElementById("squares").children];
+  const gap = document.querySelector("#ai .gap");
+  document.getElementById("ai").classList.add("drawing");
+  let wait = 45;
+  const hop = () => {
+    if (!squares[0].isConnected) return stopDraw(); // the page was drawn again
+    document.querySelector("#squares .hop")?.classList.remove("hop");
+    if (wait > 210) {
+      gap.textContent = word;
+      return stopDraw();
+    }
+    const square = squares[Math.floor(Math.random() * squares.length)];
+    square.classList.add("hop");
+    gap.textContent = square.dataset.word;
+    hops = setTimeout(hop, wait);
+    wait *= 1.14;
+  };
+  hop();
+});
+
 // ---- A longer list of answers ---------------------------------------------
 
 const SLIDE = 650;
