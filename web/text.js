@@ -26,7 +26,7 @@ export const TEXT = {
     jackpotRule: "in every sentence, one unlikely word is secretly worth 150.",
     genders: "",
     ai: "How an AI picks its words",
-    aiDraws: "A large language model (LLM) draws its words by chance, one at a time:",
+    aiDraws: "A large language model (LLM) picks its words by chance, one at a time:",
     // The same model's words: how many of the 100 squares each gets, and its chance in percent.
     // Words under 1% share the last squares, picked at even steps down the list.
     // prettier-ignore
@@ -166,7 +166,7 @@ export const TEXT = {
     aiSimplified: "C’est extrêmement simplifié.",
     pieces: ["can", "ap", "é"],
     aiPieces: "L’IA choisit des morceaux de mots, pas des mots entiers.",
-    aiNumbers: "de nombres servent à choisir chaque morceau.",
+    aiNumbers: "nombres servent à choisir chaque morceau.",
     aiUnknown: "Même les chercheurs n’en comprennent qu’une partie.",
     aiRaw: "Les IA du jeu ne sont pas des chatbots. Elles continuent simplement le texte, sans connaître le thème.",
     play: "Jouer",

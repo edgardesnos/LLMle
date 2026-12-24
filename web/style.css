@@ -689,7 +689,7 @@ main > section {
 
 #behind li {
   display: grid;
-  grid-template-columns: 7.6rem minmax(0, 1fr);
+  grid-template-columns: 8.4rem minmax(0, 1fr);
   align-items: center;
   column-gap: 0.8rem;
   padding: 0.5rem 0;
@@ -700,7 +700,7 @@ main > section {
 
 #behind b {
   font-family: var(--serif);
-  font-size: 1.05rem;
+  font-size: 1rem;
   line-height: 1.2;
   white-space: nowrap;
 }
