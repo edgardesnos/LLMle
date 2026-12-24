@@ -21,8 +21,8 @@ text = "Il lave la vaisselle avec {du/de la}"
 jackpot = "mayonnaise"
 
 [[sentence]]
-text = "Il a mis au four {mon/ma}"
-jackpot = "oreiller"
+text = "Il a envoyé par la poste {mon/ma}"
+jackpot = "cœur"
 
 [[sentence]]
 text = "Il a repassé les"

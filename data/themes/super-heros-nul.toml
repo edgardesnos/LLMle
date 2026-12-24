@@ -18,7 +18,7 @@ jackpot = "grenouilles"
 
 [[sentence]]
 text = "Il traverse la ville sur {un/une}"
-jackpot = "toboggan"
+jackpot = "monocycle"
 
 [[sentence]]
 text = "Sa base secrète est cachée sous {un/une}"

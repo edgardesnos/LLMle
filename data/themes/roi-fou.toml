@@ -37,8 +37,8 @@ text = "La princesse préfère épouser {un/une}"
 jackpot = "mendiant"
 
 [[sentence]]
-text = "Il se fait construire un château en"
-jackpot = "carton"
+text = "Il a fait construire un château pour {son/sa}"
+jackpot = "âne"
 
 [[sentence]]
 text = "Hier, il a couronné {un/une}"

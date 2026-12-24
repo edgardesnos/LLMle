@@ -37,7 +37,7 @@ text = "Dans le minibar, il n'y avait que des"
 jackpot = "cendriers"
 
 [[sentence]]
-text = "Notre voisin de chambre était {un/une}"
+text = "Notre voisin de chambre était un"
 jackpot = "junkie"
 
 [[sentence]]

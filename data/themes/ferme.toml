@@ -21,12 +21,12 @@ text = "La chèvre a avalé {mon/ma}"
 jackpot = "grand-père"
 
 [[sentence]]
-text = "Les canards ont mangé toutes les"
-jackpot = "omelettes"
+text = "Les canards ont mangé nos"
+jackpot = "livres"
 
 [[sentence]]
 text = "Le cheval dort dans {un/une}"
-jackpot = "botte"
+jackpot = "marmite"
 
 [[sentence]]
 text = "Dans la grange, on a découvert {un/une}"

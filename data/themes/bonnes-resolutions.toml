@@ -38,7 +38,7 @@ jackpot = "clowns"
 
 [[sentence]]
 text = "Pour l'instant, j'ai seulement acheté {un/une}"
-jackpot = "planeur"
+jackpot = "cheval"
 
 [[sentence]]
 text = "Et pourtant, je regrette déjà mes"

@@ -5,12 +5,12 @@ model_name = "Mistral 7B"
 intro = "On a acheté un manoir hanté parce qu'il n'était pas cher."
 
 [[sentence]]
-text = "La nuit, le fantôme joue avec {un/une}"
-jackpot = "mannequin"
-
-[[sentence]]
 text = "Derrière la porte secrète vivait {un/une}"
 jackpot = "sirène"
+
+[[sentence]]
+text = "La nuit, le fantôme joue avec {un/une}"
+jackpot = "mannequin"
 
 [[sentence]]
 text = "Le squelette du placard portait encore {un/une}"
