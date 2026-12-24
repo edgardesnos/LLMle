@@ -242,7 +242,6 @@ html[data-hurry] #timer-bar {
   height: 3px;
   border-radius: 1.5px;
   background: var(--rule);
-  transition: opacity 0.15s ease;
 }
 
 #steps li.now {
@@ -297,11 +296,6 @@ html[data-hurry] #timer-bar {
   height: 6px;
   background: var(--obsidian);
   transform: translateX(-50%) rotate(45deg);
-}
-
-/* The sentence whose word is picked in the story */
-#steps:has(.picked) li:not(.picked) {
-  opacity: 0.3;
 }
 
 /* ---- Buttons & Focus ----------------------------------------------------- */
@@ -687,8 +681,12 @@ html[data-hurry] #clock {
 }
 
 #reveal[data-tier="miss"] .verdict-card {
-  border-top-style: dashed;
   border-top-width: 2px;
+}
+
+/* Nothing to measure */
+#reveal[data-tier="miss"] .meter {
+  display: none;
 }
 
 #reveal[data-tier="bullseye"] .verdict-card {
@@ -828,11 +826,6 @@ html[data-hurry] #clock {
   overflow: hidden;
 }
 
-#reveal[data-tier="miss"] .scale-track {
-  background: transparent;
-  border: 1.5px dashed var(--rule);
-}
-
 #reveal[data-tier="jackpot"] .scale-track {
   flex: 2 1 66.66%;
   background: rgba(255, 253, 249, 0.16);
@@ -911,11 +904,6 @@ html[data-hurry] #clock {
   transform: rotate(45deg);
   border: 0;
   background: var(--tier-jackpot-gold);
-}
-
-#reveal[data-tier="miss"] .pip {
-  border-style: dashed;
-  border-color: var(--tier-miss-bar);
 }
 
 #reveal[data-tier="longshot"] .pip:nth-child(-n + 1),
@@ -1290,9 +1278,15 @@ html[data-hurry] #clock {
   margin-top: 0.15rem;
 }
 
+#outcome {
+  container-type: inline-size;
+}
+
+/* Always one line. The longest, with four digits and "Llama 3.1 8B", is 19 times its font size. */
 #versus {
   display: block;
-  font-size: clamp(1rem, 2.4vw, 1.15rem);
+  white-space: nowrap;
+  font-size: min(clamp(1rem, 2.4vw, 1.15rem), 100cqi / 19.5);
   font-weight: 500;
   color: var(--muted);
   margin-top: 0.55rem;
@@ -1307,7 +1301,7 @@ html[data-hurry] #clock {
   font-variant-numeric: tabular-nums;
   font-family: var(--serif);
   font-weight: 800;
-  font-size: 1.5rem;
+  font-size: 1.3em;
   color: var(--ink);
 }
 
@@ -1436,12 +1430,11 @@ html[data-hurry] #clock {
   color: var(--muted);
 }
 
-/* A picked word fills up from its underline. The tier inks are dark enough for light text. */
+/* Under the mouse, a word fills up from its underline. The tier inks are dark enough for light text. */
 .told-word {
   font-weight: 750;
   padding: 0 0.18em;
   cursor: default;
-  -webkit-tap-highlight-color: transparent;
   background: linear-gradient(var(--fill, var(--ink)) 0 0) 0 100% / 100% 0 no-repeat var(--paper);
   transition: background-size 0.2s cubic-bezier(0.22, 1, 0.36, 1), color 0.12s ease;
   border-bottom: 3px solid var(--told, #bdb6a8);
@@ -1458,12 +1451,12 @@ html[data-hurry] #clock {
   transition: color 0.12s ease;
 }
 
-.told-word.picked {
+.told-word:hover {
   background-size: 100% 100%;
   color: var(--paper);
 }
 
-.told-word.picked sup {
+.told-word:hover sup {
   color: inherit;
 }
 
@@ -1489,46 +1482,8 @@ html[data-hurry] #clock {
   color: inherit;
 }
 
-.told-word[data-tier="jackpot"].picked {
+.told-word[data-tier="jackpot"]:hover {
   color: var(--obsidian);
-}
-
-/* The card about a picked word. The mouse passes through it to the words below. */
-.story {
-  position: relative;
-}
-
-#about {
-  position: absolute;
-  z-index: 20;
-  display: grid;
-  gap: 0.1rem;
-  width: max-content;
-  max-width: min(100%, 21rem);
-  padding: 0.6rem 0.8rem 0.65rem;
-  background: var(--ink);
-  color: #d8d2c6;
-  border-radius: 4px;
-  font-size: 0.88rem;
-  line-height: 1.45;
-  pointer-events: none;
-}
-
-#about b {
-  font-family: var(--serif);
-  font-size: 1.02rem;
-  font-weight: 750;
-  color: var(--paper);
-}
-
-#about i {
-  font-family: var(--serif);
-  font-weight: 650;
-  color: var(--paper);
-}
-
-#about .article {
-  color: inherit;
 }
 
 #onwards {
@@ -1875,13 +1830,9 @@ html[data-hurry] #clock {
     animation: row-in 0.3s ease-out 0.34s backwards;
   }
 
-  #about {
-    animation: row-in 0.16s ease-out;
-  }
-
-  #story.swapped .told-word {
-    animation: miss-settle 0.24s ease-out backwards;
-    animation-delay: calc(var(--i, 0) * 28ms);
+  #story.swapped > * {
+    animation: miss-settle 0.35s ease-out backwards;
+    animation-delay: calc(var(--i, 0) * 70ms);
   }
 
   /* The strip on top: the next mark draws itself, and a played one grows to its height. */

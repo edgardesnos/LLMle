@@ -508,65 +508,12 @@ const titleAt = (points) => text.titles[titleFor(points, best())];
 
 let version = "yours"; // whose words the story shows
 
-/** What the card says about the word that ends sentence `i`. */
-function aboutWord(i) {
-  const round = puzzle.rounds[i];
-  const { answers } = round;
-  const result = results()[i];
-  const { index, points, tier } = result;
-  const worth = `${points} ${text.points(points)}`;
-  const place = (rank) =>
-    `${text.standing(rank + 1, answers.length)} (${percent(answers[rank][2])})`;
-  if (version === "machines") {
-    const word = result.word ? [article(round, index), curly(result.word)] : text.noWord;
-    return [
-      element("b", place(0)),
-      element("span", [`${text.yourWord} `, element("i", word), `, ${worth}`]),
-    ];
-  }
-  const lines = [element("b", `${text.tiers[tier]}, ${worth}`)];
-  lines.push(element("span", index === null ? remark(result, round, false) : place(index)));
-  if (index !== 0) {
-    const first = element("i", [article(round, 0), curly(answers[0][0])]);
-    lines.push(element("span", [`${text.aiFirst} `, first]));
-  }
-  return lines;
-}
-
-/** Highlight a word of the story and show its card, or nothing for null. */
-function pick(word) {
-  const card = $("about");
-  const before = $("story").querySelector(".picked");
-  if (word && word === before) return;
-  before?.classList.remove("picked");
-  before?.removeAttribute("aria-describedby");
-  $("steps").querySelector(".picked")?.classList.remove("picked");
-  card.hidden = !word;
-  if (!word) return;
-  word.classList.add("picked");
-  word.setAttribute("aria-describedby", "about");
-  $("steps").children[word.dataset.sentence]?.classList.add("picked");
-  card.replaceChildren(...aboutWord(Number(word.dataset.sentence)));
-
-  // Above the word, or below if the window has no room there.
-  const frame = card.parentElement.getBoundingClientRect();
-  const lines = word.getClientRects(); // two when the word is split over lines
-  const above = lines[0].top - card.offsetHeight - 12;
-  const line = above >= 0 ? lines[0] : lines[lines.length - 1];
-  const top = above >= 0 ? above : line.bottom + 12;
-  const middle = line.left + line.width / 2 - frame.left;
-  const left = Math.min(middle - card.offsetWidth / 2, frame.width - card.offsetWidth);
-  card.style.left = `${Math.max(left, 0)}px`;
-  card.style.top = `${top - frame.top}px`;
-}
-
 /** The ten sentences as one text, ending in the player's words or the AI's. */
 function drawStory() {
-  pick(null);
   for (const button of $("versions").children) {
     button.setAttribute("aria-pressed", button.dataset.version === version);
   }
-  const parts = puzzle.intro ? [element("em", curly(puzzle.intro)), " "] : [];
+  const parts = puzzle.intro ? [element("em", [curly(puzzle.intro), " "])] : [];
   results().forEach((result, i) => {
     const round = puzzle.rounds[i];
     let word = element("span", curly(round.answers[0][0]), "told-word");
@@ -579,13 +526,10 @@ function drawStory() {
       word = element("span", [typed, seen, heard], "told-word");
       word.dataset.tier = tier;
     }
-    word.dataset.sentence = i;
-    word.style.setProperty("--i", i);
-    word.tabIndex = 0;
-    word.setAttribute("role", "button");
     const index = version === "yours" ? result.index : 0;
-    parts.push(`${curly(upTo(round, index))} `, word, ". ");
+    parts.push(element("span", [`${curly(upTo(round, index))} `, word, ". "]));
   });
+  parts.forEach((part, i) => part.style.setProperty("--i", i));
   $("story").replaceChildren(...parts);
 }
 
@@ -764,33 +708,8 @@ $("versions").addEventListener("click", (event) => {
   if (event.target.dataset.version === version) return;
   version = event.target.dataset.version;
   drawStory();
-  $("story").classList.add("swapped"); // the new words appear one by one
+  $("story").classList.add("swapped"); // its sentences appear one by one
 });
-// The words of the story can be hovered, tapped or reached with Tab.
-const toldWord = (event) => event.target.closest?.(".told-word") ?? null;
-const tabbedWord = () => $("story").querySelector(":focus-visible");
-$("story").addEventListener("pointerover", (event) => {
-  if (event.pointerType === "mouse") pick(toldWord(event) ?? tabbedWord());
-});
-$("story").addEventListener("pointerleave", (event) => {
-  if (event.pointerType === "mouse") pick(tabbedWord());
-});
-$("story").addEventListener("focusin", (event) => pick(toldWord(event)));
-$("story").addEventListener("focusout", () => pick(null));
-$("story").addEventListener("click", (event) => pick(toldWord(event)));
-$("story").addEventListener("keydown", (event) => {
-  if (event.key === "Escape") pick(null);
-  else if (event.key === "Enter" || event.key === " ") {
-    event.preventDefault(); // Space would scroll
-    pick(toldWord(event));
-    // Screen readers may have read the word before its card was there.
-    $("announce").textContent = [...$("about").children].map((line) => line.textContent).join(". ");
-  }
-});
-document.addEventListener("pointerdown", (event) => {
-  if (!toldWord(event)) pick(null); // a tap elsewhere closes the card
-});
-addEventListener("resize", () => pick(null));
 $("again").addEventListener("click", () => {
   delete saved.results[key()];
   delete saved.finished[key()];
