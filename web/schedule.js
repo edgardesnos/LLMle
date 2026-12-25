@@ -73,11 +73,15 @@ export function midnightHere(locale, now = new Date()) {
   return next.toLocaleTimeString(locale, { timeStyle: "short" });
 }
 
-/** The streak after playing the puzzle of `day` on that day: { last, days }. */
+/** The streak after playing the puzzle of `day` on that day: { last, days, best }. */
 export function extendStreak(streak, day) {
   if (streak && streak.last >= day) return streak; // the other language, or again
-  return { last: day, days: streak?.last === day - 1 ? streak.days + 1 : 1 };
+  const days = streak?.last === day - 1 ? streak.days + 1 : 1;
+  return { last: day, days, best: Math.max(days, longestStreak(streak)) };
 }
+
+/** The most days in a row so far. Streaks saved before `best` existed only have `days`. */
+export const longestStreak = (streak) => streak?.best ?? streak?.days ?? 0;
 
 /** Days in a row. Yesterday's streak still stands, because today isn't over. */
 export function streakDays(streak, today = calendarDay()) {

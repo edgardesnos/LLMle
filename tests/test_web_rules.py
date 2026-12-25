@@ -182,6 +182,32 @@ def test_streak():
     assert run_node(script) == [1, 1, 3, 1, 2, 0, 2, 2, 0]
 
 
+def test_longest_streak():
+    script = """
+    import { extendStreak, longestStreak } from "./web/schedule.js";
+    const after = (...days) => longestStreak(days.reduce(extendStreak, undefined));
+    const old = { last: 20, days: 4 };  // saved before the longest was kept
+    console.log(JSON.stringify([
+      after(), after(10), after(10, 11, 12, 20), after(10, 20, 21, 22),
+      longestStreak(old), longestStreak(extendStreak(old, 21)), longestStreak(extendStreak(old, 30)),
+    ]));
+    """
+    assert run_node(script) == [0, 1, 3, 3, 4, 5, 4]
+
+
+def test_stats():
+    script = """
+    import { summary } from "./web/stats.js";
+    const game = (...points) => points.map((n) => ({
+      points: n, tier: n === 150 ? "jackpot" : n === 100 ? "bullseye" : n ? "good" : "miss",
+    }));
+    const { tiers, ...rest } = summary([game(100, 40, 0), game(150, 41, 0)]);
+    console.log(JSON.stringify([rest, tiers.jackpot, tiers.miss, tiers.great, summary([]).best]));
+    """
+    totals = {"played": 2, "average": 166, "best": 191, "scores": [140, 191]}
+    assert run_node(script) == [totals, 1, 2, 0, 0]
+
+
 def test_countdown_and_months():
     script = """
     import { calendarDay, monthText, untilTomorrow } from "./web/schedule.js";
