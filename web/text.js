@@ -9,10 +9,10 @@ function ordinal(n) {
 export const TEXT = {
   en: {
     locale: "en-GB",
-    title: "LLMle: finish the machine’s sentence",
+    title: "LLMle: guess what the AI said",
     today: (model) => `Today’s AI is ${model}.`,
     earlier: (model) => `This one is played by ${model}.`,
-    pitch: "Guess the word the AI would say, not the cleverest one. 10 sentences, 15 seconds each.",
+    pitch: "We asked an AI to finish these sentences. Can you guess what it said? 10 sentences, 15 seconds each.",
     how: "How it works",
     // Real places and scores from Llama 3.1 8B.
     example: {
@@ -92,7 +92,7 @@ export const TEXT = {
     notThought: (word) => `The AI didn’t think of “${word}”.`,
     notAWord: (word) => `“${word}” isn’t a word I know.`,
     nothing: "You didn’t type a word.",
-    topWords: "What the AI would say",
+    topWords: "What the AI said",
     moreWords: "Show more answers",
     nowShown: (n) => `${n} answers shown`,
     you: "you",
@@ -139,10 +139,10 @@ export const TEXT = {
   },
   fr: {
     locale: "fr",
-    title: "LLMle\u00a0: finis la phrase de la machine",
+    title: "LLMle\u00a0: devine ce que l’IA a répondu",
     today: (model) => `L’IA du jour est ${model}.`,
     earlier: (model) => `Cette partie se joue contre ${model}.`,
-    pitch: "Devine le mot que dirait l’IA, pas le plus malin. 10 phrases, 15 secondes chacune.",
+    pitch: "On a demandé à une IA de finir ces phrases. Devine ce qu’elle a répondu. 10 phrases, 15 secondes chacune.",
     how: "Comment ça marche",
     example: {
       sentence: "Le chat dort sur le",
@@ -216,7 +216,7 @@ export const TEXT = {
     notThought: (word) => `L’IA n’a pas pensé à «\u00a0${word}\u00a0».`,
     notAWord: (word) => `Je ne connais pas le mot «\u00a0${word}\u00a0».`,
     nothing: "Tu n’as rien tapé.",
-    topWords: "Ce que dirait l’IA",
+    topWords: "Ce que l’IA a répondu",
     moreWords: "Voir plus de réponses",
     nowShown: (n) => `${n} réponses affichées`,
     you: "toi",

@@ -2,39 +2,33 @@
 
 # LLMle
 
-**Think like a machine. Finish its sentence.**
+**We asked an AI to finish this sentence. Can you guess what it said?**
 
-<a href="https://llmle.pages.dev"><img src="docs/images/play.png" width="340" alt="Play today's puzzle"></a>
+<a href="https://llmle.pages.dev"><img src="docs/images/sentence.png" width="720" alt="I just started a new job at a very strange company. Somebody keeps stealing my..."></a>
 
-**[llmle.pages.dev](https://llmle.pages.dev)** · free, no account · in English and French
+<a href="https://llmle.pages.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/play-dark.png"><img src="docs/images/play.png" width="216" alt="Play today's puzzle"></picture></a>
 
-<br>
-
-<a href="https://llmle.pages.dev"><img src="web/share.png" width="720" alt="Our town elected a goat as mayor. She replaced the police with... What would the AI say?"></a>
+A daily word game in English and French, free at **[llmle.pages.dev](https://llmle.pages.dev)**
 
 </div>
 
-## What would the AI say?
-
-The mayor is a goat, and she has just replaced the police. With what? Pick one word before you look.
-
 <details>
-<summary><b>Show the AI's answers</b></summary>
+<summary><b>Made your guess? See what the AI said</b></summary>
 <br>
 
-<img src="docs/images/answer.png" width="720" alt="Llamas score 100, chickens 72, cats 70, sheep 64 and goats 51. The hidden jackpot, librarians, is worth 150.">
+<img src="docs/images/answers.png" width="720" alt="Lunch scores 100, chair 66, pens 56, stapler 45 and ideas 39. The hidden jackpot, keyboard, is worth 150.">
 
-Did you say dogs? That's 42 points. There are hundreds more answers, and [the rest of the goat's career](https://llmle.pages.dev/?day=2026-12-14) is still open to play.
+Coffee would have earned you 32 points. The AI had hundreds of other answers, and you can still play [that whole puzzle](https://llmle.pages.dev/?day=2026-12-23).
 
 </details>
 
 ## How to play
 
-You get ten sentences a day, and together they tell a story. Each one is missing its last word, and you have 15 seconds to type it.
+It's like Family Feud, except we asked an AI instead of 100 people. Every day there are ten new sentences that tell a small story, each missing its last word. You have 15 seconds to guess what the AI said.
 
-The cleverest word doesn't win. The one the AI finds most likely does: its favourite is worth 100, and the less likely your word, the fewer points you get. Except for the jackpot: every sentence hides one unlikely word worth 150.
+The AI's favourite word is worth 100 points, and the less likely it finds your word, the fewer you get. Being clever doesn't help much. The AI learned from what people write, so your first idea is often a good one. The exception is the jackpot: each sentence hides one unlikely word worth 150.
 
-The answers come from real language models, and they take turns. One day you're up against Llama 3.1 8B, the next it's Mistral 7B or Qwen3 8B.
+The answers come from small language models (Llama 3.1 8B, Mistral 7B and Qwen3 8B) and were worked out in advance. No AI runs while you play.
 
 ## The code
 
