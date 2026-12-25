@@ -5,11 +5,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f7f4ee" />
     <title>LLMle</title>
-    <script>
-      location.replace(`./?lang=fr${location.search.replace("?", "&")}${location.hash}`);
-    </script>
     <meta
       name="description"
       content="Un jeu de mots quotidien. On a demandé à une IA de finir une phrase. Devine ce qu'elle a répondu."
@@ -27,6 +24,16 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="touch-icon.png" />
+    <!-- Same background as the game, so that nothing flashes on the way. -->
+    <style>
+      :root { background: #f7f4ee; }
+      :root[data-theme="dark"] { background: #1c1a17; }
+    </style>
+    <!-- After the tags above, in case an app runs scripts while it reads them. -->
+    <script>
+      location.replace(`./?lang=fr${location.search.replace("?", "&")}${location.hash}`);
+    </script>
+    <script src="theme.js"></script>
   </head>
   <body>
     <noscript><a href="./?lang=fr">Jouer à LLMle</a></noscript>
