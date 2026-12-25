@@ -1,0 +1,28 @@
+<!doctype html>
+<!-- Draws web/share-fr.png, the picture chat apps show for French links.
+     Open it in a browser window of 1200 by 630 and take a screenshot. -->
+<html lang="fr">
+  <meta charset="utf-8" />
+  <style>
+    @font-face { font-family: Fraunces; src: url("../web/fonts/fraunces.woff2"); font-weight: 100 900; }
+    @font-face { font-family: Fraunces; src: url("../web/fonts/fraunces-italic.woff2"); font-weight: 100 900; font-style: italic; }
+    @font-face { font-family: "DM Sans"; src: url("../web/fonts/dm-sans.woff2"); font-weight: 100 1000; }
+    body { position: relative; width: 1200px; height: 630px; margin: 0; overflow: hidden; background: #f7f4ee; color: #191714; font-family: Fraunces, serif; }
+    body > * { position: absolute; left: 80px; margin: 0; white-space: nowrap; line-height: 1; }
+    #bar { left: 0; top: 0; width: 816px; height: 14px; background: #191714; }
+    #logo { top: 76px; font-size: 57px; font-weight: 800; letter-spacing: -0.02em; }
+    #logo span { color: #7d5200; }
+    #opening { top: 221px; font-size: 37px; font-style: italic; color: #57524a; }
+    #sentence { top: 288px; font-size: 65px; font-weight: 600; letter-spacing: -0.025em; }
+    #blank { display: inline-block; box-sizing: border-box; width: 150px; height: 62px; margin-left: 2px; vertical-align: -13px; border-bottom: 8px solid #191714; }
+    #blank::before { content: ""; display: block; width: 5px; height: 54px; margin-left: 4px; background: #d99a00; }
+    #pitch { top: 490px; font: 400 30px/42px "DM Sans", sans-serif; color: #57524a; }
+  </style>
+  <body>
+    <div id="bar"></div>
+    <p id="logo">LLM<span>le</span></p>
+    <p id="opening">J’ai voyagé avec la pire compagnie aérienne du monde.</p>
+    <p id="sentence">Ma valise est revenue remplie de <span id="blank"></span></p>
+    <p id="pitch">On a demandé à une IA de finir cette phrase.<br />Devine ce qu’elle a répondu.</p>
+  </body>
+</html>
