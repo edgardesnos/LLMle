@@ -1,3 +1,4 @@
+import { count, countVisit, isCounted, setCounted } from "./count.js";
 import {
   JACKPOT_POINTS, articleOf, isWord, match, normalise, score, tierFor, titleFor, unpack, upTo,
   withoutArticle,
@@ -72,7 +73,18 @@ const key = (n = number) => {
   return `${language}/${name}${edition ? `@${edition}` : ""}`;
 };
 const results = (n) => saved.results[key(n)] ?? [];
+/** Add to the site's totals, see count.js. Only for the real game. */
+function tell(event, more) {
+  if (isDemo || trial || isPreview) return;
+  countVisit(language, true); // the page may have been open since yesterday
+  count({ event, language, puzzle: key().slice(`${language}/`.length), ...more });
+}
 const sum = (list) => list.reduce((total, { points }) => total + points, 0);
+
+function drawCounted() {
+  $("counted").textContent = isCounted() ? "" : text.notCounted;
+  $("count-me").textContent = isCounted() ? text.dontCount : text.doCount;
+}
 
 // ---- Small helpers --------------------------------------------------------
 
@@ -155,6 +167,7 @@ function setLanguage(code) {
   for (const node of document.querySelectorAll("[data-text]")) {
     node.textContent = text[node.dataset.text];
   }
+  drawCounted();
   $("languages").setAttribute("aria-label", text.language);
   $("dark").setAttribute("aria-label", text.dark);
   for (const button of $("languages").children) {
@@ -566,6 +579,11 @@ function finish(timeUp) {
     }
   }
   save();
+  if (!saved.again?.[key()]) {
+    // Whoever plays again already knows the answers.
+    tell("answer", { step: results().length, points: result.points });
+    if (saved.finished[key()]) tell("finish", { points: sum(results()) });
+  }
   showReveal(round, result, timeUp);
 }
 
@@ -801,6 +819,7 @@ async function share() {
   if (navigator.share && matchMedia("(pointer: coarse)").matches) {
     try {
       await navigator.share({ text: message });
+      tell("share");
       return;
     } catch (error) {
       if (error.name === "AbortError") return; // the player closed the menu
@@ -815,6 +834,7 @@ async function share() {
     $("share-text").hidden = false;
     $("share-text").select();
   }
+  tell("share");
 }
 
 // ---- Wiring ---------------------------------------------------------------
@@ -930,6 +950,8 @@ $("ai").addEventListener("toggle", () => {
 $("again").addEventListener("click", () => {
   delete saved.results[key()];
   delete saved.finished[key()];
+  saved.again = { ...saved.again, [key()]: true };
+  tell("again");
   leftFrom = "start";
   save();
   showStart();
@@ -946,6 +968,10 @@ document.addEventListener("visibilitychange", () => {
   if (idle) loadNewDay(); // never during a game
 });
 $("share").addEventListener("click", share);
+$("count-me").addEventListener("click", () => {
+  setCounted(!isCounted());
+  drawCounted();
+});
 $("retry").addEventListener("click", () => retry());
 
 /** Today's date, for a schedule with a single puzzle. */
@@ -976,6 +1002,9 @@ async function start() {
     if (!wanted) return location.replace(`all-days.html?lang=${language}`);
     schedule[language][wanted.n - 1] = wanted; // a special day may lie beyond the schedule
     return open(wanted.n);
+  }
+  if (!isDemo && !trial) {
+    countVisit(language, !!saved.started || Object.keys(saved.results).length > 0);
   }
   if (PAST.includes(location.hash)) showPast();
   else open(wantedNumber());
