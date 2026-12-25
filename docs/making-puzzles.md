@@ -21,6 +21,10 @@ A sentence can also end in a choice of articles, such as `"Il cache {un/une}"`. 
 
 The rules exist twice, in `tools/game.py` and in `web/rules.js`. The tests check that they agree.
 
+## Missing words
+
+The game refuses words that aren't in its lists. The lists come from spelling dictionaries, plus the words in `data/extra_words/`, which are mostly newer words that an AI answered somewhere. To add one, write it there and run `uv run tools/make_words.py`. Leave out misspellings, because the game corrects those only while it doesn't know them.
+
 ## Files
 
 | File | What it does |
