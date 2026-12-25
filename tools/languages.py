@@ -155,7 +155,16 @@ BRITISH = {
     "licence": "license",
     # Not British, but also second spellings.
     "barbeque": "barbecue",
+    "bandana": "bandanna",
+    "camomile": "chamomile",
+    "cypher": "cipher",
+    "grandad": "granddad",
+    "guerilla": "guerrilla",
+    "jailor": "jailer",
+    "mezcal": "mescal",
     "racoon": "raccoon",
+    "teepee": "tepee",
+    "verandah": "veranda",
     "yoghurt": "yogurt",
 }
 BRITISH_ENDINGS = [
@@ -173,6 +182,8 @@ def _american(word: str) -> set[str]:
     """The American spelling, if this word is a British one."""
     if word in BRITISH:
         return {BRITISH[word]}
+    if word.endswith("s") and word[:-1] in BRITISH:  # racoons
+        return {BRITISH[word[:-1]] + "s"}
     if word in ("timbre", "outre"):  # not timber, outer
         return set()
     return ({pattern.sub(new, word) for pattern, new in BRITISH_ENDINGS} - {word}) & words("en")
@@ -235,9 +246,15 @@ FRENCH_IRREGULAR = {
     "messieurs": "monsieur",
     "mesdames": "madame",
     "mesdemoiselles": "mademoiselle",
-    # A second spelling, not a plural
+    # Second spellings, not plurals
     "cacahouete": "cacahuete",
     "cacahouetes": "cacahuete",
+    "mcdo": "macdo",
+    "mcdos": "macdo",
+    "streamer": "streameur",
+    "streamers": "streameur",
+    "youtuber": "youtubeur",
+    "youtubers": "youtubeur",
 }
 AIL_NOUNS = {"trav", "cor", "vitr", "em", "b", "soupir", "vent"}  # travail, corail, bail
 # Losing the last letter gives an unrelated word: "bras" (arm), "bra".

@@ -172,7 +172,7 @@ def test_words_the_dictionaries_lack():
 
 @pytest.mark.parametrize(
     "answer, typed, language",
-    [("raccoon", "racoon", "en"), ("barbecue", "barbeque", "en"), ("jet-pack", "jetpacks", "en"),
+    [("raccoon", "racoon", "en"), ("raccoon", "racoons", "en"), ("jet-pack", "jetpacks", "en"),
      ("cacahuète", "cacahouètes", "fr")],
 )  # fmt: skip
 def test_second_spellings_count(answer, typed, language):

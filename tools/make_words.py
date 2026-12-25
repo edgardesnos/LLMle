@@ -23,8 +23,9 @@ from languages import BRITISH, FEMININES, WORDS, normalise, pack, plurals, singu
 
 PUZZLES = Path(__file__).parents[1] / "web" / "puzzles"
 DICTIONARIES = Path(__file__).parents[1] / "data" / "dictionaries"
-# One word per line. Leave out misspellings and second spellings such as "barbeque": the
-# game corrects those to the answer, but only while it doesn't know them as words.
+# One word per line. Leave out misspellings: the game corrects those to the answer, but
+# only while it doesn't know them as words. Second spellings such as "racoons" also need
+# an entry in languages.py, or they don't count as the same answer.
 EXTRA_WORDS = Path(__file__).parents[1] / "data" / "extra_words"
 SOURCES = {
     "en": [

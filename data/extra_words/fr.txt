@@ -80,7 +80,6 @@ fakes
 Fanta
 Fifa
 flashbacks
-Florida
 Freebox
 gameplay
 gameplays

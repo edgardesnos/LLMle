@@ -435,16 +435,22 @@ function stopClock() {
 const isFiller = (word) => puzzle.fillers?.includes(normalise(word, language));
 
 function finish(timeUp) {
-  const written = $("word").value;
-  tidyWord(true);
-  const typed = $("word").value;
+  tidyWord();
+  const written = $("word").value.trim();
   const round = puzzle.rounds[results().length];
-  const guess = match(typed, round, words, language);
+  const [first, ...rest] = withoutArticle(written, round).split(/\s+/);
+  tidyWord(true);
+  let typed = $("word").value;
+  let guess = match(typed, round, words, language);
+  // "Hot dog" is fine, because "hotdog" is a word. "Pomme de terre" isn't, nor is "a fire",
+  // which would become "afire".
+  const several = rest.length > 0 && (!guess.understood || guess.corrected || isFiller(first));
+  if (several) {
+    $("word").value = $("mirror").textContent = typed = written;
+    guess = { typed, index: null, corrected: false, understood: false };
+  }
   const filler = guess.index === null && isFiller(typed);
   if ((!guess.understood || filler) && !timeUp) {
-    // "hot dog" is fine, because "hotdog" is a word. "Pomme de terre" isn't.
-    const several = /\S\s+\S/.test(withoutArticle(written, round));
-    if (several) $("word").value = $("mirror").textContent = written; // not "pommedeterre"
     const problem = several ? text.oneWord : filler ? text.filler(typed) : text.unknown;
     $("note").textContent = typed ? problem : "";
     if (typed) {
@@ -747,7 +753,7 @@ function tidyWord(done = false) {
   const input = $("word");
   const round = puzzle.rounds[results().length] ?? {};
   if (done) input.value = withoutArticle(input.value, round);
-  const unwanted = !done ? /[^\p{L}\p{M}'’ -]/gu : /[^\p{L}\p{M}'’-]/gu;
+  const unwanted = !done ? /[^\p{L}\p{M}'’\s-]/gu : /[^\p{L}\p{M}'’-]/gu;
   // One character per accented letter, whichever way the keyboard sends it.
   const clean = (part) => part.normalize("NFC").replace(unwanted, "");
   if (clean(input.value) !== input.value) {
