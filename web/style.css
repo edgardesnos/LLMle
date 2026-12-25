@@ -1791,7 +1791,7 @@ html[data-hurry] #clock {
 }
 
 #past-note {
-  margin-top: 0.4rem;
+  margin-top: 0.9rem;
   color: var(--muted);
 }
 
@@ -1859,6 +1859,170 @@ html[data-hurry] #clock {
 #past .state.open {
   font-size: 0.92rem;
   font-weight: 600;
+  color: var(--muted);
+}
+
+/* The player's own numbers */
+#views {
+  margin-top: 1rem;
+}
+
+#stats {
+  margin-top: 1.6rem;
+}
+
+#figures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2.2rem;
+}
+
+@media (max-width: 34rem) {
+  #figures {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 22rem) {
+  #figures {
+    grid-template-columns: repeat(2, auto);
+  }
+}
+
+#figures div {
+  display: flex;
+  flex-direction: column-reverse; /* the number above its name */
+  justify-content: flex-end;
+}
+
+#figures dt {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+#figures dd {
+  white-space: nowrap;
+  font-family: var(--serif);
+  font-weight: 800;
+  font-size: 2rem;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+#figures small {
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.charts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
+  gap: 1.6rem 2.6rem;
+  margin-top: 1.7rem;
+}
+
+#stats h2 {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  color: var(--ink);
+}
+
+#stats .key {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+#stats .key::before {
+  content: "";
+  display: inline-block;
+  width: 1.4rem;
+  margin-right: 0.4rem;
+  vertical-align: middle;
+  border-top: 1.5px dashed var(--muted);
+}
+
+#spread,
+#scores {
+  margin-top: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+#spread li {
+  display: grid;
+  grid-template-columns: 6.4rem 1fr 2.6rem;
+  align-items: center;
+  gap: 0.6rem;
+  border: 0;
+  padding: 0.21rem 0;
+  font-size: 0.92rem;
+  line-height: 1.3;
+}
+
+#spread b {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+#spread .bar {
+  height: 0.7rem;
+  width: max(min(2px, var(--part) * 999px), var(--part) * 100%); /* nothing for 0 */
+  border-radius: 1px 2px 2px 1px;
+  background: var(--tier);
+}
+
+#spread [data-tier="jackpot"] { --tier: linear-gradient(90deg, #d89600, #f7cb4d); }
+#spread [data-tier="bullseye"] { --tier: var(--tier-bullseye-bar); }
+#spread [data-tier="great"] { --tier: var(--tier-great-bar); }
+#spread [data-tier="good"] { --tier: var(--tier-good-bar); }
+#spread [data-tier="close"] { --tier: var(--tier-close-bar); }
+#spread [data-tier="longshot"] { --tier: var(--tier-longshot-bar); }
+#spread [data-tier="miss"] { --tier: var(--tier-miss-bar); }
+
+#scores {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 9.6rem;
+  border-bottom: 1px solid var(--ink);
+}
+
+/* The average */
+#scores::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 calc(var(--average) * 100%);
+  border-top: 1.5px dashed var(--muted);
+}
+
+#scores li {
+  flex: 1;
+  height: max(2px, calc(var(--part) * 100%));
+  border: 0;
+}
+
+#scores .bar {
+  display: block;
+  height: 100%;
+  border-radius: 2px 2px 0 0;
+  background: var(--quiet-bar);
+}
+
+#span {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.35rem;
+  font-size: 0.85rem;
   color: var(--muted);
 }
 

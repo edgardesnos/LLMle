@@ -253,14 +253,36 @@
                 <span data-text="more"></span>
                 <a class="link" href="#past-puzzles" data-text="playPast"></a>
               </p>
+              <p id="average">
+                <span></span>
+                <a class="link" href="#your-stats" data-text="seeStats"></a>
+              </p>
             </div>
           </div>
         </section>
 
         <section id="past" hidden>
-          <h1 id="past-title" tabindex="-1" data-text="archive"></h1>
-          <p id="past-note" data-text="pastNote"></p>
+          <h1 id="past-title" tabindex="-1"></h1>
           <button type="button" id="past-today" data-text="back"></button>
+          <div id="views" class="tabs" role="group">
+            <button type="button" data-view="#past-puzzles" data-text="puzzles"></button>
+            <button type="button" data-view="#your-stats" data-text="stats"></button>
+          </div>
+          <div id="stats" hidden>
+            <dl id="figures"></dl>
+            <div class="charts">
+              <div>
+                <h2 data-text="guesses"></h2>
+                <ul id="spread" role="list"></ul>
+              </div>
+              <div id="trend">
+                <h2><span data-text="scores"></span> <span class="key" data-text="average" aria-hidden="true"></span></h2>
+                <ol id="scores" role="list"></ol>
+                <p id="span" aria-hidden="true"><span></span><span></span></p>
+              </div>
+            </div>
+          </div>
+          <p id="past-note" data-text="pastNote"></p>
           <div id="months"></div>
         </section>
 

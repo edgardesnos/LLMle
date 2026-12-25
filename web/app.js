@@ -3,9 +3,10 @@ import {
   withoutArticle,
 } from "./rules.js"; // prettier-ignore
 import {
-  allDays, askedNumber, calendarDay, dateText, dayNumber, dayText, extendStreak, midnightHere,
-  monthText, streakDays, todaysNumber, untilTomorrow,
+  allDays, askedNumber, calendarDay, dateText, dayNumber, dayText, extendStreak, longestStreak,
+  midnightHere, monthText, streakDays, todaysNumber, untilTomorrow,
 } from "./schedule.js"; // prettier-ignore
+import { TIER_ORDER, summary } from "./stats.js";
 import { TEXT } from "./text.js";
 
 const $ = (id) => document.getElementById(id);
@@ -239,7 +240,82 @@ function pastRow(n) {
   return element("li", row);
 }
 
-/** It has its own address, so the browser's back button works. */
+// ---- Personal stats, above the past puzzles -------------------------------
+
+const MIN_BARS = 5; // with fewer there is little to compare
+const MAX_BARS = 30; // more get too thin on a phone
+
+/**
+ * Finished games in this language, oldest puzzle first, with today's. A puzzle that was
+ * remade since counts as not played, but the old game stays in the stats.
+ */
+function finishedGames() {
+  const done = Object.keys(saved.finished);
+  const games = [];
+  for (let n = 1; n <= today(); n++) {
+    if (!schedule[language][n - 1]) continue; // a gap, when trying a special day early
+    const older = `${language}/${name(n)}@`;
+    const id = saved.finished[key(n)] ? key(n) : done.findLast((k) => k.startsWith(older));
+    if (saved.results[id]?.length) games.push({ n, results: saved.results[id] });
+  }
+  return games;
+}
+
+const ownSummary = (games) => summary(games.map((game) => game.results));
+
+function drawStats(games) {
+  const { played, average, best, scores, tiers } = ownSummary(games);
+  const longest = longestStreak(saved.streak);
+  const figures = [
+    [text.played, played],
+    [text.average, average],
+    [text.best, best],
+    [text.jackpots, tiers.jackpot],
+    [text.longest, longest, text.days(longest)],
+  ];
+  $("figures").replaceChildren(
+    ...figures.map(([label, value, unit]) =>
+      element("div", [
+        element("dt", label),
+        element("dd", unit ? [`${value} `, element("small", unit)] : `${value}`),
+      ]),
+    ),
+  );
+
+  const most = Math.max(...Object.values(tiers));
+  $("spread").replaceChildren(
+    ...TIER_ORDER.map((tier) => {
+      const label = element("span", [text.tiers[tier], element("span", ", ", "unseen")]);
+      const row = element("li", [label, element("span", "", "bar"), element("b", `${tiers[tier]}`)]);
+      row.dataset.tier = tier;
+      row.style.setProperty("--part", tiers[tier] / most);
+      return row;
+    }),
+  );
+
+  const shown = games.slice(-MAX_BARS);
+  const dates = shown.map(({ n }) => dateText(schedule.start, n, text.locale, { year: false }));
+  const top = Math.max(1, best);
+  $("trend").hidden = shown.length < MIN_BARS;
+  $("scores").replaceChildren(
+    ...scores.slice(-MAX_BARS).map((points, i) => {
+      const words = `${dates[i]}, ${points} ${text.points(points)}`;
+      const shape = element("span", "", "bar");
+      shape.title = words; // for a mouse
+      shape.setAttribute("aria-hidden", "true");
+      const bar = element("li", [element("span", words, "unseen"), shape]);
+      bar.style.setProperty("--part", points / top);
+      return bar;
+    }),
+  );
+  $("scores").style.setProperty("--average", average / top);
+  $("span").firstElementChild.textContent = dates[0];
+  $("span").lastElementChild.textContent = dates.at(-1);
+}
+
+/** Two views of one page. Each has its own address, so the browser's back button works. */
+const PAST = ["#past-puzzles", "#your-stats"];
+
 function showPast() {
   opening++; // a puzzle that is still loading must not cover this page
   stopClock();
@@ -257,7 +333,20 @@ function showPast() {
       return [element("h2", month), list];
     }),
   );
+  const games = finishedGames();
+  if (!games.length) history.replaceState(null, "", "#past-puzzles"); // no stats yet
+  const stats = location.hash === "#your-stats";
+  if (stats) drawStats(games);
+  $("stats").hidden = !stats;
+  $("months").hidden = $("past-note").hidden = stats;
+  $("views").hidden = !games.length;
+  $("views").setAttribute("aria-label", `${text.archive}, ${text.stats}`);
+  for (const button of $("views").children) {
+    button.setAttribute("aria-pressed", (button.dataset.view === "#your-stats") === stats);
+  }
+  $("past-title").textContent = stats ? text.stats : text.archive;
   $("past-today").hidden = !isToday(today());
+  if (screen === "past") return; // only the view changed, so stay where the player is
   show("past");
   $("past-title").focus({ preventScroll: true });
 }
@@ -672,6 +761,11 @@ function showEnd(arriving = true) {
   $("streak").parentElement.hidden = !more && !days;
   $("more").hidden = !pastNumbers().length;
   $("onwards").hidden = !!trial || isDemo || isPreview;
+  if (!$("onwards").hidden) {
+    const { played, average } = ownSummary(finishedGames());
+    $("average").hidden = played < 2; // the first one is this score
+    $("average").firstElementChild.textContent = text.yourAverage(average);
+  }
   show("end");
   if (more) {
     tickCountdown();
@@ -778,7 +872,12 @@ $("languages").addEventListener("click", (event) => {
   setLanguage(code);
   if ($("past").hidden) return openToday();
   puzzle = null; // it was in the other language
-  history.replaceState(null, "", `${location.pathname}#past-puzzles`);
+  history.replaceState(null, "", `${location.pathname}${location.hash}`);
+  showPast();
+});
+$("views").addEventListener("click", ({ target }) => {
+  if (!target.dataset.view || target.getAttribute("aria-pressed") === "true") return;
+  history.replaceState(null, "", target.dataset.view);
   showPast();
 });
 $("home").addEventListener("click", (event) => {
@@ -789,10 +888,10 @@ $("home").addEventListener("click", (event) => {
 $("back").addEventListener("click", openToday);
 $("to-today").addEventListener("click", openToday);
 $("past-today").addEventListener("click", openToday);
-// The back button, and links to "#past-puzzles"
+// The back button, and links to the past puzzles and stats
 addEventListener("popstate", () => {
   if (!schedule || isPreview) return; // a preview is a single day
-  if (location.hash === "#past-puzzles") return showPast();
+  if (PAST.includes(location.hash)) return showPast();
   stopClock();
   const code = new URLSearchParams(location.search).get("lang");
   if (known(code) && code !== language) {
@@ -829,6 +928,7 @@ $("ai").addEventListener("toggle", () => {
 $("again").addEventListener("click", () => {
   delete saved.results[key()];
   delete saved.finished[key()];
+  leftFrom = "start";
   save();
   showStart();
 });
@@ -875,7 +975,7 @@ async function start() {
     schedule[language][wanted.n - 1] = wanted; // a special day may lie beyond the schedule
     return open(wanted.n);
   }
-  if (location.hash === "#past-puzzles") showPast();
+  if (PAST.includes(location.hash)) showPast();
   else open(wantedNumber());
 }
 
