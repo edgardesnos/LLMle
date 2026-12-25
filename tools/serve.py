@@ -1,6 +1,6 @@
 """Try the web version on this computer, or on a phone on the same Wi-Fi.
 
-    uv run tools/serve.py
+    python tools/serve.py
 """
 
 import socket

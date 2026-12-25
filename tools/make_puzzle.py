@@ -9,7 +9,7 @@ candidate. A French theme also has `language = "fr"`, and its sentences may end 
 of articles, as in "Il cache {un/une}". Then words of both genders count, each as likely as
 its article times the word after it. Puzzles go to
 web/puzzles/<language>/<theme file name>.json. To give one a day, add it to
-data/calendar.toml and run make_schedule.py.
+data/calendar.toml and run tools/make_schedule.py.
 """
 
 import argparse
