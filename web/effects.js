@@ -259,7 +259,7 @@ function measurePlaces() {
   };
   return new Map(
     Object.entries(moving)
-      .filter(([, node]) => node && !node.hidden)
+      .filter(([, node]) => node?.getClientRects().length) // only what is on the page
       .map(([name, node]) => [name, { node, top: node.getBoundingClientRect().top - from }]),
   );
 }
@@ -304,7 +304,8 @@ document.addEventListener("lengthened", () => {
     }
   }
 
-  const edge = now.has("button") ? "button" : "jackpot";
+  const edge = ["button", "jackpot"].find((name) => now.has(name));
+  if (!edge) return; // the last answers after a jackpot, which has no strip below the list
   const start = places.get(edge).top;
   const distance = now.get(edge).top - start;
   if (distance <= 0) return; // a short last batch, where the button's space is enough
