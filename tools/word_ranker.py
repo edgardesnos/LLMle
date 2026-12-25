@@ -8,7 +8,7 @@ the tree of pieces that spell it out:
 The "sentence ends" factor matters. After "a cup of hot", "chocolate" can finish
 the sentence, but "New" can't, because "York" would follow it.
 
-    uv run word_ranker.py "I can't start my day without a cup of"
+    uv run tools/word_ranker.py "I can't start my day without a cup of"
 """
 
 import argparse

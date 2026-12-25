@@ -1,6 +1,6 @@
 """Summarise the answer distributions that explore.py saved.
 
-    uv run analyze.py
+    uv run tools/analyze.py
 
 Shows how dominant the top answer usually is, how fast answers fall off, and how
 much models agree with each other.
@@ -12,7 +12,7 @@ from itertools import combinations
 from pathlib import Path
 from statistics import median
 
-EXPLORE = Path(__file__).parent / "data" / "explore"
+EXPLORE = Path(__file__).parents[1] / "data" / "explore"
 
 # Below this, the model rarely ends the sentence with one word, so it isn't a
 # natural last-word puzzle and its ranking fills up with words like "it".

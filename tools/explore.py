@@ -1,7 +1,7 @@
 """Rank answers for every sample sentence with one model and save the result.
 
-    uv run explore.py                      # default model
-    uv run explore.py --model <hf-name>    # compare another one
+    uv run tools/explore.py                      # default model
+    uv run tools/explore.py --model <hf-name>    # compare another one
 
 Results go to data/explore/<model>.json.
 """
@@ -14,7 +14,7 @@ from pathlib import Path
 
 from word_ranker import DEFAULT_MODEL, WordRanker
 
-DATA = Path(__file__).parent / "data"
+DATA = Path(__file__).parents[1] / "data"
 
 
 def main() -> None:

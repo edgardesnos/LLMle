@@ -1,6 +1,6 @@
 """Try the web version on this computer, or on a phone on the same Wi-Fi.
 
-    uv run serve.py
+    python tools/serve.py
 """
 
 import socket
@@ -9,7 +9,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 PORT = 8000
-WEB = Path(__file__).parent / "web"
+WEB = Path(__file__).parents[1] / "web"
 
 
 class Handler(SimpleHTTPRequestHandler):

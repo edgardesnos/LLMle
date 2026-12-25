@@ -1,6 +1,6 @@
 """Plan which puzzle appears on which day.
 
-    uv run make_schedule.py
+    uv run tools/make_schedule.py
 
 Reads data/calendar.toml and writes web/puzzles/schedule.json. Special days get their own
 puzzle, and the other days take the everyday puzzles in the order they are listed. Finished
@@ -14,7 +14,7 @@ import tomllib
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
-ROOT = Path(__file__).parent
+ROOT = Path(__file__).parents[1]
 CALENDAR = ROOT / "data" / "calendar.toml"
 PUZZLES = ROOT / "web" / "puzzles"
 LANGUAGES = ("en", "fr")

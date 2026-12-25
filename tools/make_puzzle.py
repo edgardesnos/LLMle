@@ -1,7 +1,7 @@
 """Turn a theme file into a playable puzzle.
 
-    uv run make_puzzle.py data/themes/road-trip.toml            # write the puzzle
-    uv run make_puzzle.py data/themes/road-trip.toml --preview  # only show answers
+    uv run tools/make_puzzle.py data/themes/road-trip.toml            # write the puzzle
+    uv run tools/make_puzzle.py data/themes/road-trip.toml --preview  # only show answers
 
 A theme names a model and lists sentences without their last word. Give each one a
 `jackpot` from the candidates that --preview shows, or leave it out to get a random
@@ -9,7 +9,7 @@ candidate. A French theme also has `language = "fr"`, and its sentences may end 
 of articles, as in "Il cache {un/une}". Then words of both genders count, each as likely as
 its article times the word after it. Puzzles go to
 web/puzzles/<language>/<theme file name>.json. To give one a day, add it to
-data/calendar.toml and run make_schedule.py.
+data/calendar.toml and run tools/make_schedule.py.
 """
 
 import argparse
@@ -24,7 +24,7 @@ from pathlib import Path
 from game import Answer, add_inflections, match, merge_forms, points_for
 from languages import fillers, is_filler, is_word, normalise
 
-ROOT = Path(__file__).parent
+ROOT = Path(__file__).parents[1]
 PUZZLES = ROOT / "web" / "puzzles"
 # Model output is slow to make and never changes for the same input, so keep it.
 # Delete this folder after changing word_ranker.py.

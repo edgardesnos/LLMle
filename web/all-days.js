@@ -32,7 +32,7 @@ function previewGames() {
   }
 }
 
-/** Same limits as problems() in make_puzzle.py. */
+/** Same limits as problems() in tools/make_puzzle.py. */
 function problems(answers) {
   const points = answers.map(([, , prob], i) => pointsFor(i, prob, answers[0][2]));
   const decent = points.filter((n) => n >= 14).length;

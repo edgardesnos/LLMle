@@ -12,6 +12,11 @@ wheels/
 # Model rankings that make_puzzle.py can rebuild
 data/cache/
 
-# Which code state Gemini Neon last reviewed
-.claude/.last-review
+# Personal notes and settings for coding agents
+AGENTS.md
+CLAUDE.md
+.claude/
+docs/memory.md
+
+# Cloudflare's local files
 .wrangler/

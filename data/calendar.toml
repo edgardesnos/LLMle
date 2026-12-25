@@ -1,4 +1,4 @@
-# Which puzzle appears on which day. After a change, run: uv run make_schedule.py
+# Which puzzle appears on which day. After a change, run: uv run tools/make_schedule.py
 #
 # Add new everyday puzzles at the end of their list and give special days only future
 # dates. Then puzzles that are already out never move.

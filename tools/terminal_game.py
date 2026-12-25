@@ -1,8 +1,8 @@
 """Play LLMle in the terminal (Windows only for now).
 
-    uv run main.py                  # choose a puzzle
-    uv run main.py road-trip        # play one by name
-    uv run main.py --seconds 20     # change the timer
+    uv run tools/terminal_game.py                  # choose a puzzle
+    uv run tools/terminal_game.py road-trip        # play one by name
+    uv run tools/terminal_game.py --seconds 20     # change the timer
 """
 
 import argparse
@@ -31,7 +31,7 @@ try:
 except ImportError:
     sys.exit("The terminal version needs Windows, because it reads keys while a timer runs.")
 
-PUZZLES = Path(__file__).parent / "web" / "puzzles"
+PUZZLES = Path(__file__).parents[1] / "web" / "puzzles"
 MAX_TYPED = 24
 BAR_WIDTH = 24
 
@@ -176,7 +176,7 @@ def play(puzzle: dict, seconds: float) -> None:
 def choose_puzzle(name: str | None) -> Path:
     paths = {path.stem: path for path in sorted(PUZZLES.glob("*/*.json"))}
     if not paths:
-        sys.exit("No puzzles yet. Make one with: uv run make_puzzle.py data/themes/road-trip.toml")
+        sys.exit("No puzzles yet. docs/making-puzzles.md explains how to make one.")
     if name is not None:
         if name not in paths:
             sys.exit(f"No puzzle called {name!r}. Choose from: {', '.join(paths)}")
