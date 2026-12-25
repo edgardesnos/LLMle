@@ -63,16 +63,22 @@ def by_day(rows: list[dict], today: date, days: int) -> str:
             started = total(here, event="answer", step=1, language=language)
             finished = total(here, event="finish", language=language)
             line += [started, finished, average(here, event="finish", language=language)]
-        lines.append([*line, total(here, event="share")])
+        lines.append([*line, total(here, event="share"), total(here, event="again")])
     head = ["Day", "Visitors", "New"]
-    head += ["EN started", "finished", "score", "FR started", "finished", "score", "Shared"]
+    head += ["EN started", "finished", "score", "FR started", "finished", "score", "Shared", "Replayed"]
     return table(head, lines)
 
 
-def by_puzzle(rows: list[dict]) -> str:
-    """Every puzzle that was played, the most played first."""
+def by_puzzle(rows: list[dict], since: str) -> str:
+    """
+    Every puzzle that was played `since` a day, the most played first. With all its games, or
+    one that was finished on a later day would be cut in two.
+    """
     lines = []
-    for language, puzzle in {(r["language"], r["puzzle"]) for r in rows if r["event"] == "answer"}:
+    played = {(r["language"], r["puzzle"]) for r in rows if r["event"] == "answer" and r["day"] >= since}
+    editions = Counter((language, puzzle.split("@")[0]) for language, puzzle in played)
+    for language, puzzle in played:
+        name = puzzle.split("@")[0]
         here = [r for r in rows if (r["language"], r["puzzle"]) == (language, puzzle)]
         reached = Counter()
         for row in here:
@@ -84,7 +90,7 @@ def by_puzzle(rows: list[dict]) -> str:
         falls = {step: reached[step] - reached[step + 1] for step in range(1, 10)}
         worst = max(falls, key=falls.get)
         lines.append([
-            f"{language} {puzzle.split('@')[0]}",
+            f"{language} {name if editions[language, name] == 1 else puzzle}",  # it was remade
             reached[1],
             total(here, event="finish"),
             average(here, event="finish"),
@@ -114,10 +120,9 @@ def report(rows: list[dict], today: date, days: int = 14) -> str:
     first = date.fromisoformat(min(row["day"] for row in rows))
     days = min(days, (today - first).days + 1)
     since = str(today - timedelta(days - 1))
-    recent = [row for row in rows if row["day"] >= since]
     return "\n\n".join([
         f"DAY BY DAY (UTC, today isn't over)\n{by_day(rows, today, days)}",
-        f"PUZZLES PLAYED IN THESE DAYS\n{by_puzzle(recent)}",
+        f"PUZZLES PLAYED IN THESE DAYS (with all their games)\n{by_puzzle(rows, since)}",
         f"PEOPLE WHO COME BACK (since {first})\n{returning(rows, today)}",
     ])  # fmt: skip
 

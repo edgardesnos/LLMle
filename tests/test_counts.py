@@ -66,9 +66,33 @@ def test_visits_are_counted_once_a_day():
           if (visit) store = visit.seen;
         }
         const old = nextVisit({}, 100, true);
-        console.log(JSON.stringify([seen, old.step, nextVisit(old.seen, 105, true).step]));
+        const later = [105, 496].map((day) => nextVisit(old.seen, day, true).step);
+        console.log(JSON.stringify([seen, old.step, later]));
     """
-    assert run_node(script) == [[0, None, 1, 31, 31, 0], -1, -1]
+    assert run_node(script) == [[0, None, 1, 31, 31, 0], -1, [-1, 0]]
+
+
+def test_switching_off_reaches_other_tabs_and_never_counts_a_day_twice():
+    script = """
+        const kept = {};
+        globalThis.localStorage = { getItem: (k) => kept[k] ?? null, setItem: (k, v) => (kept[k] = v) };
+        globalThis.location = { hostname: "llmle.pages.dev" };
+        Object.defineProperty(globalThis, "navigator", { value: {}, configurable: true });
+        const sent = [];
+        globalThis.fetch = async (_, { body }) => sent.push(JSON.parse(body).event);
+        const tabs = [await import("./web/count.js?a"), await import("./web/count.js?b")];
+        tabs[0].countVisit("en", false);
+        tabs[0].setCounted(false);
+        tabs[1].count({ event: "share" });
+        const off = [tabs[1].isCounted(), kept["llmle-count"]];
+        tabs[1].setCounted(true);
+        tabs[0].countVisit("en", true);
+        tabs[0].count({ event: "share" });
+        localStorage.setItem = () => { throw new Error("full"); };
+        tabs[0].setCounted(false);
+        console.log(JSON.stringify([sent, off, tabs[0].isCounted()]));
+    """
+    assert run_node(script) == [["visit", "share"], [False, '{"off":true}'], False]
 
 
 def row(day, event, n, points=0, step=0, language="en", puzzle="a@111111"):
@@ -85,10 +109,20 @@ def test_report():
         row("2026-12-24", "finish", 2, 1101), row("2026-12-25", "share", 1),
     ], today)  # fmt: skip
     lines = [line.split() for line in shown.splitlines()]
-    assert ["2026-12-24", "10", "8", "6", "2", "550", "0", "0", "-", "0"] in lines
-    assert ["2026-12-25", "0", "0", "0", "0", "-", "0", "0", "-", "1"] in lines
+    assert ["2026-12-24", "10", "8", "6", "2", "550", "0", "0", "-", "0", "0"] in lines
+    assert ["2026-12-25", "0", "0", "0", "0", "-", "0", "0", "-", "1", "0"] in lines
     assert "en a 6 2 550 2 (10 pts) 2 (4 left)".split() in lines
     assert "Too early to tell." in shown
+
+
+def test_puzzles_keep_games_finished_on_a_later_day_and_tell_editions_apart():
+    rows = [
+        row("2026-12-24", "answer", 1, 50, step=1), row("2026-12-25", "answer", 1, 50, step=2),
+        row("2026-12-25", "answer", 1, 50, step=1, puzzle="a@999999"),
+    ]  # fmt: skip
+    shown = report(rows, date(2026, 12, 25), days=1)
+    assert "en a@111111 1 0 - 1 (50 pts) 2 (1 left)" in " ".join(shown.split())
+    assert "en a@999999" in shown
 
 
 @pytest.mark.parametrize("day, counted", [("2026-12-25", "No"), ("2026-12-26", "Yes")])

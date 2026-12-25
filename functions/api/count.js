@@ -31,16 +31,15 @@ export function readMessage(message, schedule, now = new Date()) {
 export async function onRequestPost({ request, env }) {
   // Other sites, and trial versions of this one, don't count.
   if (request.headers.get("Origin") !== SITE) return new Response(null, { status: 403 });
-  const text = await request.text();
-  let row = null;
+  if (Number(request.headers.get("Content-Length")) > LONGEST) return new Response(null, { status: 400 });
+  let message;
   try {
-    if (text.length <= LONGEST) {
-      const schedule = await env.ASSETS.fetch(new URL("/puzzles/schedule.json", request.url));
-      row = readMessage(JSON.parse(text), await schedule.json());
-    }
-  } catch (error) {
-    if (!(error instanceof SyntaxError)) throw error;
+    message = JSON.parse(await request.text());
+  } catch {
+    return new Response(null, { status: 400 });
   }
+  const schedule = await env.ASSETS.fetch(new URL("/puzzles/schedule.json", request.url));
+  const row = readMessage(message, await schedule.json());
   if (!row) return new Response(null, { status: 400 });
   await env.DB.prepare(
     `INSERT INTO counts (day, event, language, puzzle, step, tier, n, points)

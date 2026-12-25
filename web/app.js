@@ -76,6 +76,7 @@ const results = (n) => saved.results[key(n)] ?? [];
 /** Add to the site's totals, see count.js. Only for the real game. */
 function tell(event, more) {
   if (isDemo || trial || isPreview) return;
+  countVisit(language, true); // the page may have been open since yesterday
   count({ event, language, puzzle: key().slice(`${language}/`.length), ...more });
 }
 const sum = (list) => list.reduce((total, { points }) => total + points, 0);
@@ -1002,7 +1003,9 @@ async function start() {
     schedule[language][wanted.n - 1] = wanted; // a special day may lie beyond the schedule
     return open(wanted.n);
   }
-  if (!isDemo && !trial) countVisit(language, Object.keys(saved.results).length > 0);
+  if (!isDemo && !trial) {
+    countVisit(language, !!saved.started || Object.keys(saved.results).length > 0);
+  }
   if (PAST.includes(location.hash)) showPast();
   else open(wantedNumber());
 }
