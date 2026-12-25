@@ -1,0 +1,34 @@
+<!doctype html>
+<!-- The address of French links. Chat apps read this page to show the link in French, because
+     they can't tell the two languages of the game apart. Players go straight on to the game. -->
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>LLMle</title>
+    <script>
+      location.replace(`./?lang=fr${location.search.replace("?", "&")}${location.hash}`);
+    </script>
+    <meta
+      name="description"
+      content="Un jeu de mots quotidien. On a demandé à une IA de finir une phrase. Devine ce qu'elle a répondu."
+    />
+    <meta property="og:title" content="LLMle" />
+    <meta
+      property="og:description"
+      content="On a demandé à une IA de finir une phrase. Devine ce qu'elle a répondu."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:image" content="https://llmle.pages.dev/share-fr.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="touch-icon.png" />
+  </head>
+  <body>
+    <noscript><a href="./?lang=fr">Jouer à LLMle</a></noscript>
+  </body>
+</html>

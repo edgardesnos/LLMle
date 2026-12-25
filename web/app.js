@@ -789,7 +789,9 @@ function shareText() {
   ];
   if (location.protocol === "https:") {
     const which = trial ? `trial=${trial}` : `day=${dayText(schedule.start, number)}`;
-    lines.push(`${location.origin}${location.pathname}?lang=${language}&${which}`);
+    // French has its own address, so that chat apps show the link in French.
+    const page = language === "fr" ? `fr?${which}` : `?lang=${language}&${which}`;
+    lines.push(new URL(page, location.origin).href);
   }
   return lines.join("\n");
 }
