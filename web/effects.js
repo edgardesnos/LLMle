@@ -76,10 +76,14 @@ function launchBurst(tier, anchor = ".verdict-card") {
   const originY = rect.top + Math.min(rect.height * 0.45, 90);
 
   const isJackpot = tier === "jackpot";
+  const isDark = document.documentElement.dataset.theme === "dark";
   const count = isJackpot ? 68 : 20;
   const palette = isJackpot
-    ? ["#f7cb4d", "#e6a817", "#fff2b2", "#d48d00", "#171614"]
-    : ["#0b5d4b", "#1e825b", "#91b5a9", "#171614"];
+    ? ["#f7cb4d", "#e6a817", "#fff2b2", "#d48d00"]
+    : isDark
+      ? ["#7fd6bf", "#35a98d", "#c4ebe0"]
+      : ["#0b5d4b", "#1e825b", "#91b5a9"];
+  palette.push(isDark ? "#f0ebe0" : "#171614"); // --ink
 
   const particles = Array.from({ length: count }, (_, i) => {
     const spread = isJackpot ? Math.PI * 1.65 : Math.PI * 1.4;
