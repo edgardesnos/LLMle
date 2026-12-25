@@ -1,19 +1,40 @@
+<div align="center">
+
 # LLMle
 
-**[Play today's puzzle at llmle.pages.dev](https://llmle.pages.dev)**
+**Think like a machine. Finish its sentence.**
 
-[![The sentence "The aliens smelled faintly of", with its last word missing](web/share.png)](https://llmle.pages.dev)
+<a href="https://llmle.pages.dev"><img src="docs/images/play.png" width="340" alt="Play today's puzzle"></a>
 
-A daily word game where you finish the sentence the way an AI would. It's free, needs no account, and comes in English and French.
+**[llmle.pages.dev](https://llmle.pages.dev)** · free, no account · in English and French
 
-## How it works
+<br>
 
-- Every day there are ten sentences on one theme, each missing its last word. You have 15 seconds for each.
-- Type the word you think the AI is most likely to say, not the cleverest one.
-- The AI's favourite word scores 100. Other words score less, the less likely the AI finds them.
-- Each sentence also hides an unlikely jackpot word, worth 150.
+<a href="https://llmle.pages.dev"><img src="web/share.png" width="720" alt="Our town elected a goat as mayor. She replaced the police with... What would the AI say?"></a>
 
-The answers come from real language models: Llama 3.1 8B, Mistral 7B or Qwen3 8B, depending on the day. If you missed a day, you can still play it from the past puzzles.
+</div>
+
+## What would the AI say?
+
+The mayor is a goat, and she has just replaced the police. With what? Pick one word before you look.
+
+<details>
+<summary><b>Show the AI's answers</b></summary>
+<br>
+
+<img src="docs/images/answer.png" width="720" alt="Llamas score 100, chickens 72, cats 70, sheep 64 and goats 51. The hidden jackpot, librarians, is worth 150.">
+
+Did you say dogs? That's 42 points. There are hundreds more answers, and [the rest of the goat's career](https://llmle.pages.dev/?day=2026-12-14) is still open to play.
+
+</details>
+
+## How to play
+
+You get ten sentences a day, and together they tell a story. Each one is missing its last word, and you have 15 seconds to type it.
+
+The cleverest word doesn't win. The one the AI finds most likely does: its favourite is worth 100, and the less likely your word, the fewer points you get. Except for the jackpot: every sentence hides one unlikely word worth 150.
+
+The answers come from real language models, and they take turns. One day you're up against Llama 3.1 8B, the next it's Mistral 7B or Qwen3 8B.
 
 ## The code
 
