@@ -4,18 +4,28 @@
 
 The game needs it to tell a real word that missed from a typing mistake. The
 sources are spelling dictionaries, which store stems plus rules for endings, so
-this spells out every form and saves them in web/words/. It also lists which French
-words are the feminine of another, such as "voisine" and "voisin", in data/feminines.txt.
+this spells out every form and saves them in web/words/. Words that the dictionaries
+lack, such as "jetpack", come from data/extra_words/. It also lists which French words
+are the feminine of another, such as "voisine" and "voisin", in data/feminines.txt.
+
+Finished puzzles list every form of an answer that counts. New plurals and spellings are
+added to them, or typing "jetpacks" would miss an answer "jetpack".
 """
 
+import json
 from pathlib import Path
 
 import spylls.hunspell
 from spylls.hunspell import Dictionary
 
-from languages import BRITISH, FEMININES, WORDS, normalise, pack, singulars, words
+from game import Answer, add_inflections
+from languages import BRITISH, FEMININES, WORDS, normalise, pack, plurals, singulars, words
 
+PUZZLES = Path(__file__).parents[1] / "web" / "puzzles"
 DICTIONARIES = Path(__file__).parents[1] / "data" / "dictionaries"
+# One word per line. Leave out misspellings and second spellings such as "barbeque": the
+# game corrects those to the answer, but only while it doesn't know them as words.
+EXTRA_WORDS = Path(__file__).parents[1] / "data" / "extra_words"
 SOURCES = {
     "en": [
         Path(spylls.hunspell.__file__).parent / "data" / "en" / "en_US",
@@ -118,19 +128,46 @@ def is_usable(word: str) -> bool:
     return len(word) > 1 and letters.isalpha() and "'s" not in word and not word.endswith("'")
 
 
+def add_new_forms(path: Path, new_words: frozenset[str]) -> int:
+    """Accept `new_words` that are a form of an answer. Points stay the same."""
+    puzzle = json.loads(path.read_text("utf-8"))
+    added = 0
+    for data in puzzle["rounds"]:
+        answers = [Answer(word, tuple(forms), prob) for word, forms, prob in data["answers"]]
+        completed = add_inflections(answers, puzzle["language"], genders="endings" in data)
+        for answer, more in zip(data["answers"], completed, strict=True):
+            extra = set(more.forms) & new_words - set(answer[1])
+            answer[1] = sorted({*answer[1], *extra})
+            added += len(extra)
+    if added:
+        text = json.dumps(puzzle, ensure_ascii=False, separators=(",", ":"))
+        path.write_bytes(text.encode())
+    return added
+
+
 def main() -> None:
     WORDS.mkdir(parents=True, exist_ok=True)
+    before = {language: words(language) for language in SOURCES}
     for language in SOURCES:
         forms = set().union(*(spell_out(source) for source in SOURCES[language]))
+        forms.update((EXTRA_WORDS / f"{language}.txt").read_text("utf-8").split())
         if language == "en":
             forms |= BRITISH.keys() | set(BRITISH.values())  # "donut" isn't in either
-        words = sorted(filter(is_usable, {normalise(form, language) for form in forms}))
-        (WORDS / f"{language}.txt").write_bytes(pack(words).encode())
-        print(f"{language}: {len(words)} words")
+        real = sorted(filter(is_usable, {normalise(form, language) for form in forms}))
+        (WORDS / f"{language}.txt").write_bytes(pack(real).encode())
+        print(f"{language}: {len(real)} words")
+    words.cache_clear()  # read the lists that were just written
+    plurals.cache_clear()
     pairs = feminine_pairs(SOURCES["fr"][0])
     lines = [f"{feminine} {masculine}" for feminine, masculine in sorted(pairs.items())]
     FEMININES.write_bytes("\n".join(lines).encode())
     print(f"fr: {len(pairs)} feminine forms")
+
+    added = 0
+    for language in SOURCES:
+        new_words = words(language) - before[language]
+        added += sum(add_new_forms(path, new_words) for path in PUZZLES.glob(f"{language}/*.json"))
+    print(f"{added} new forms in finished puzzles")
 
 
 if __name__ == "__main__":

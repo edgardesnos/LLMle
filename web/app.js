@@ -435,13 +435,18 @@ function stopClock() {
 const isFiller = (word) => puzzle.fillers?.includes(normalise(word, language));
 
 function finish(timeUp) {
+  const written = $("word").value;
   tidyWord(true);
   const typed = $("word").value;
   const round = puzzle.rounds[results().length];
   const guess = match(typed, round, words, language);
   const filler = guess.index === null && isFiller(typed);
   if ((!guess.understood || filler) && !timeUp) {
-    $("note").textContent = filler ? text.filler(typed) : typed ? text.unknown : "";
+    // "hot dog" is fine, because "hotdog" is a word. "Pomme de terre" isn't.
+    const several = /\S\s+\S/.test(withoutArticle(written, round));
+    if (several) $("word").value = $("mirror").textContent = written; // not "pommedeterre"
+    const problem = several ? text.oneWord : filler ? text.filler(typed) : text.unknown;
+    $("note").textContent = typed ? problem : "";
     if (typed) {
       const blank = $("word").parentElement;
       blank.classList.remove("shake");
@@ -722,10 +727,10 @@ $("next").addEventListener("click", playNext);
 $("more-words").addEventListener("click", showMoreAnswers);
 document.addEventListener("keydown", (event) => {
   // Enter goes on to the next sentence. `repeat` is the press that sent the last
-  // word, still held down. A focused button already handles Enter itself.
+  // word, still held down. A focused button or link already handles Enter itself.
   if (event.key !== "Enter" || $("reveal").hidden) return;
   if (event.repeat) event.preventDefault();
-  else if (event.target.tagName !== "BUTTON") {
+  else if (!event.target.closest("a, button")) {
     event.preventDefault(); // or the same press also submits the next word
     playNext();
   }
@@ -735,14 +740,14 @@ $("guess").addEventListener("submit", (event) => {
   finish(false);
 });
 /**
- * Keep only what a word can contain, with the cursor where it was. After "un/une" people
- * may type the article too, so it can stay until the word is `done`.
+ * Keep only what a word can contain, with the cursor where it was. Spaces can stay until
+ * the word is `done`: people may type an article too, or need to hear that one word is enough.
  */
 function tidyWord(done = false) {
   const input = $("word");
   const round = puzzle.rounds[results().length] ?? {};
   if (done) input.value = withoutArticle(input.value, round);
-  const unwanted = round.endings && !done ? /[^\p{L}\p{M}'’ -]/gu : /[^\p{L}\p{M}'’-]/gu;
+  const unwanted = !done ? /[^\p{L}\p{M}'’ -]/gu : /[^\p{L}\p{M}'’-]/gu;
   // One character per accented letter, whichever way the keyboard sends it.
   const clean = (part) => part.normalize("NFC").replace(unwanted, "");
   if (clean(input.value) !== input.value) {

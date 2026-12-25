@@ -44,4 +44,5 @@ The scripts that make the puzzles are in `tools/`. [Making puzzles](docs/making-
 
 - **French words:** made from the [Grammalecte](https://grammalecte.net/) spelling dictionary, version 7.5, under the [MPL 2.0](https://www.mozilla.org/MPL/2.0/). The original is in `data/dictionaries/fr/`.
 - **English words:** made from the en_US and en_GB spelling dictionaries of [SCOWL](http://wordlist.sourceforge.net), © Kevin Atkinson and others. The en_US one comes with [spylls](https://github.com/zverok/spylls), and the en_GB one is in `data/dictionaries/en_GB/` with its licence.
+- **Extra words:** the words those dictionaries lack were chosen with the help of the word frequencies in [wordfreq](https://github.com/rspeer/wordfreq), by Robyn Speer.
 - **Fonts:** [Fraunces](https://github.com/undercasetype/Fraunces) and [DM Sans](https://github.com/googlefonts/dm-fonts), under the SIL Open Font License. The licences are in `web/fonts/`.

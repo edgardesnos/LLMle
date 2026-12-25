@@ -5,7 +5,7 @@ fr.txt (and data/feminines.txt in the source repository)
 
   Made from the French spelling dictionary "Classique" version 7.5 by Olivier R. and
   contributors, https://grammalecte.net/. The word forms were spelled out, accents were
-  removed and the list was compressed.
+  removed, a few words were added and the list was compressed.
 
   This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
   If a copy of the MPL was not distributed with this file, You can obtain one at
@@ -17,7 +17,7 @@ fr.txt (and data/feminines.txt in the source repository)
 en.txt
 
   Made from the en_US and en_GB Hunspell dictionaries, which are derived from SCOWL, with
-  a few words added. This is a modified version: the word forms were spelled out, accents
+  other words added. This is a modified version: the word forms were spelled out, accents
   were removed and the list was compressed. The licence that comes with the en_GB
   dictionary follows. It covers SCOWL as a whole.
 

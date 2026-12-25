@@ -153,6 +153,10 @@ BRITISH = {
     "defence": "defense",
     "offence": "offense",
     "licence": "license",
+    # Not British, but also second spellings.
+    "barbeque": "barbecue",
+    "racoon": "raccoon",
+    "yoghurt": "yogurt",
 }
 BRITISH_ENDINGS = [
     (re.compile(r"(?<=\w\w)our(?=s?$|ed$|ing$|ite|ful|less|hood)"), "or"),  # colour, neighbour
@@ -231,6 +235,9 @@ FRENCH_IRREGULAR = {
     "messieurs": "monsieur",
     "mesdames": "madame",
     "mesdemoiselles": "mademoiselle",
+    # A second spelling, not a plural
+    "cacahouete": "cacahuete",
+    "cacahouetes": "cacahuete",
 }
 AIL_NOUNS = {"trav", "cor", "vitr", "em", "b", "soupir", "vent"}  # travail, corail, bail
 # Losing the last letter gives an unrelated word: "bras" (arm), "bra".

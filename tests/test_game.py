@@ -162,6 +162,24 @@ def test_dictionary():
     assert is_word("ex-boyfriend")
 
 
+def test_words_the_dictionaries_lack():
+    for word in ["ramen", "pickaxe", "jetpacks", "TikTok"]:
+        assert is_word(word)
+    for word in ["Batman", "cacahouètes", "chatbot"]:
+        assert is_word(word, "fr")
+    assert not is_word("goverment")  # misspellings are still corrected
+
+
+@pytest.mark.parametrize(
+    "answer, typed, language",
+    [("raccoon", "racoon", "en"), ("barbecue", "barbeque", "en"), ("jet-pack", "jetpacks", "en"),
+     ("cacahuète", "cacahouètes", "fr")],
+)  # fmt: skip
+def test_second_spellings_count(answer, typed, language):
+    answers = add_inflections(merge_forms([("chaise", 0.5), (answer, 0.4)], language), language)
+    assert match(typed, answers, language=language).index == 1
+
+
 def french_groups(*words):
     merged = merge_forms([(word, 1 / n) for n, word in enumerate(words, 2)], "fr")
     return {frozenset(answer.forms) for answer in merged if len(answer.forms) > 1}
