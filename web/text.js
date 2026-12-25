@@ -12,7 +12,7 @@ export const TEXT = {
     title: "LLMle: guess what the AI said",
     today: (model) => `Today’s AI is ${model}.`,
     earlier: (model) => `This one is played by ${model}.`,
-    pitch: "We asked an AI to finish these sentences. Can you guess what it said? 10 sentences, 15 seconds each.",
+    pitch: "We asked an AI to finish 10 sentences. Can you guess what it said? You have 15 seconds for each.",
     how: "How it works",
     // Real places and scores from Llama 3.1 8B.
     example: {
@@ -142,7 +142,7 @@ export const TEXT = {
     title: "LLMle\u00a0: devine ce que l’IA a répondu",
     today: (model) => `L’IA du jour est ${model}.`,
     earlier: (model) => `Cette partie se joue contre ${model}.`,
-    pitch: "On a demandé à une IA de finir ces phrases. Devine ce qu’elle a répondu. 10 phrases, 15 secondes chacune.",
+    pitch: "On a demandé à une IA de finir 10 phrases. Devine ce qu’elle a répondu. Tu as 15 secondes pour chacune.",
     how: "Comment ça marche",
     example: {
       sentence: "Le chat dort sur le",

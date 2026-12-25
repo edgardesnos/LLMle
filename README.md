@@ -16,9 +16,9 @@ A daily word game in English and French, free at **[llmle.pages.dev](https://llm
 <summary><b>Made your guess? See what the AI said</b></summary>
 <br>
 
-<img src="docs/images/answers.png" width="720" alt="Lunch scores 100, chair 66, pens 56, stapler 45 and ideas 39. The hidden jackpot, keyboard, is worth 150.">
+<img src="docs/images/answers.png" width="720" alt="Lunch scores 100, chair 66, pens 56, stapler 45 and work 40. The hidden jackpot, keyboard, is worth 150.">
 
-Coffee would have earned you 32 points. The AI had hundreds of other answers, and you can still play [that whole puzzle](https://llmle.pages.dev/?day=2026-12-23).
+Coffee would have earned you 32 points. The AI had hundreds of other answers, and you can still play [that whole puzzle](https://llmle.pages.dev/?lang=en&day=2026-12-23).
 
 </details>
 
