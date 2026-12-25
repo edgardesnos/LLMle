@@ -200,6 +200,21 @@ html[data-hurry] #timer-bar {
   transition: color 0.15s ease, border-color 0.15s ease;
 }
 
+/* Room for a finger around small text */
+.actions .link {
+  padding-block: 0.65rem;
+}
+
+#languages button {
+  position: relative;
+}
+
+#languages button::after {
+  content: "";
+  position: absolute;
+  inset: -0.65rem -0.4rem;
+}
+
 #languages button:hover {
   color: var(--ink);
 }
@@ -240,7 +255,7 @@ html[data-hurry] #timer-bar {
 #steps li {
   position: relative;
   height: 3px;
-  border-radius: 1.5px;
+  border-radius: 2px;
   background: var(--rule);
 }
 
@@ -334,30 +349,15 @@ button:disabled {
   padding: 0.72em 1.45em;
   border-radius: 4px;
   text-decoration: none;
-  font-weight: 650;
+  font-weight: 600;
   letter-spacing: -0.005em;
   transition: background-color 0.15s ease, transform 0.12s ease;
-}
-
-.main-action::after {
-  content: "→";
-  font-family: var(--sans);
-  font-weight: 500;
-  transition: transform 0.15s ease;
-}
-
-#share::after {
-  content: none;
 }
 
 .main-action:hover,
 #guess button[type="submit"]:hover {
   background: #2f2d29;
   text-decoration: none;
-}
-
-.main-action:hover::after {
-  transform: translateX(3px);
 }
 
 .main-action:active,
@@ -468,16 +468,17 @@ main > section {
   content: "";
   width: 0.55rem;
   height: 0.55rem;
-  margin: -0.25rem 0.25rem 0;
+  margin-inline: 0.25rem;
   border: solid var(--ink);
   border-width: 0 2px 2px 0;
   rotate: 45deg;
-  transition: rotate 0.3s ease, margin 0.3s ease;
+  translate: 0 -0.125rem;
+  transition: rotate 0.3s ease, translate 0.3s ease;
 }
 
 #start details[open]:not(.closing) summary::after {
   rotate: 225deg;
-  margin-top: 0.25rem;
+  translate: 0 0.125rem;
 }
 
 #start details p {
@@ -595,7 +596,7 @@ main > section {
 #squares i,
 #shares i {
   aspect-ratio: 1;
-  border-radius: 1.5px;
+  border-radius: 2px;
   background: var(--square, var(--tier-miss-bar));
 }
 
@@ -733,7 +734,7 @@ main > section {
 
 #progress {
   font-size: 0.95rem;
-  font-weight: 650;
+  font-weight: 600;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
@@ -793,7 +794,7 @@ html[data-hurry] #clock {
   background: var(--paper);
   border: 1px solid var(--rule);
   border-bottom: 2.5px solid var(--ink);
-  border-radius: 3px 3px 0 0;
+  border-radius: 4px 4px 0 0;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
@@ -974,7 +975,7 @@ html[data-hurry] #clock {
 #reveal[data-tier="jackpot"] #tier {
   color: var(--tier-jackpot-gold);
   font-size: min(21cqw, 6.4rem);
-  font-weight: 900;
+  font-weight: 800;
   line-height: 1;
   letter-spacing: -0.035em;
 }
@@ -990,7 +991,7 @@ html[data-hurry] #clock {
 #points {
   font-family: var(--serif);
   font-size: clamp(2.8rem, 11vw, 4.4rem);
-  font-weight: 900;
+  font-weight: 800;
   line-height: 0.98;
   letter-spacing: -0.04em;
   font-variant-numeric: tabular-nums;
@@ -1019,7 +1020,7 @@ html[data-hurry] #clock {
   color: #cfc7b8;
 }
 
-/* ---- Quality Scale Meter + 5-Pip Ladder (Readable Without Numbers) ------- */
+/* ---- Quality Scale Meter (Readable Without Numbers) ---------------------- */
 
 .meter {
   margin-top: 1.05rem;
@@ -1093,52 +1094,6 @@ html[data-hurry] #clock {
   transform-origin: left center;
 }
 
-/* 5-Pip Geometric Strength Ladder */
-.pips {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 0.6rem;
-}
-
-.pip {
-  width: 13px;
-  height: 7px;
-  border-radius: 1.5px;
-  border: 1.5px solid var(--rule);
-  background: transparent;
-}
-
-.pip-jackpot {
-  display: none;
-  width: 11px;
-  height: 11px;
-  margin-left: 3px;
-  border-radius: 1px;
-  transform: rotate(45deg);
-  border: 0;
-  background: var(--tier-jackpot-gold);
-}
-
-#reveal[data-tier="longshot"] .pip:nth-child(-n + 1),
-#reveal[data-tier="close"]    .pip:nth-child(-n + 2),
-#reveal[data-tier="good"]     .pip:nth-child(-n + 3),
-#reveal[data-tier="great"]    .pip:nth-child(-n + 4),
-#reveal[data-tier="bullseye"] .pip:nth-child(-n + 5) {
-  background: var(--tier-bar);
-  border-color: var(--tier-bar);
-}
-
-#reveal[data-tier="jackpot"] .pip:nth-child(-n + 5) {
-  background: var(--tier-jackpot-bar);
-  border-color: var(--tier-jackpot-bar);
-}
-
-#reveal[data-tier="jackpot"] .pip-jackpot {
-  display: inline-block;
-  box-shadow: 0 0 0 2px var(--obsidian), 0 0 0 3.5px var(--tier-jackpot-gold);
-}
-
 /* ---- Kinetic Letter Tiles (#your-word) ----------------------------------- */
 
 #your-word {
@@ -1160,7 +1115,7 @@ html[data-hurry] #clock {
   height: 1.65em;
   padding: 0 0.18em;
   line-height: 1;
-  border-radius: 3px;
+  border-radius: 4px;
   background: var(--paper);
   color: var(--ink);
   border: 1px solid var(--rule);
@@ -1191,7 +1146,7 @@ html[data-hurry] #clock {
 #standing {
   margin-top: 0.75rem;
   font-size: 0.94rem;
-  font-weight: 550;
+  font-weight: 600;
   color: var(--muted);
 }
 
@@ -1216,7 +1171,7 @@ html[data-hurry] #clock {
 
 .sentence .word-in {
   display: inline;
-  font-weight: 750;
+  font-weight: 700;
   padding: 0.04em 0.18em;
   background: var(--paper);
   border-bottom: 2.5px solid var(--tier-bar, var(--ink));
@@ -1261,7 +1216,7 @@ html[data-hurry] #clock {
   column-gap: 0.5rem;
   padding: 0.58rem 0.65rem 0.72rem;
   margin: 0 -0.65rem;
-  border-radius: 3px;
+  border-radius: 4px;
 }
 
 /* Room for a rank of four digits */
@@ -1278,7 +1233,7 @@ html[data-hurry] #clock {
   right: 0.65rem;
   bottom: 0;
   height: 3px;
-  border-radius: 1.5px;
+  border-radius: 2px;
 }
 
 #words li::before {
@@ -1297,7 +1252,7 @@ html[data-hurry] #clock {
 /* Player's row highlight */
 #words li.yours {
   background: var(--paper);
-  border-radius: 0 3px 3px 0;
+  border-radius: 0 4px 4px 0;
   box-shadow: inset 3.5px 0 0 var(--row-accent, var(--ink));
 }
 
@@ -1322,7 +1277,7 @@ html[data-hurry] #clock {
   margin-top: 0.75rem;
   padding-top: 0.8rem;
   border-top: 1px dashed var(--rule);
-  border-radius: 0 0 3px 3px;
+  border-radius: 0 0 4px 4px;
 }
 
 #words .rank {
@@ -1350,7 +1305,7 @@ html[data-hurry] #clock {
   background: var(--ink);
   color: var(--paper);
   font-family: var(--sans);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   vertical-align: 0.12em;
 }
@@ -1380,7 +1335,7 @@ html[data-hurry] #clock {
 
 #words .worth {
   font-size: 0.96rem;
-  font-weight: 750;
+  font-weight: 700;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
   text-align: right;
@@ -1405,8 +1360,7 @@ html[data-hurry] #clock {
   margin-bottom: 0.4rem;
   padding: 0.75rem 1rem 0.8rem;
   background: var(--surface);
-  border-left: 3.5px solid var(--tier-jackpot-bar);
-  border-radius: 0 3px 3px 0;
+  border-radius: 4px;
   font-size: 0.92rem;
   color: var(--tier-jackpot-bronze);
   font-weight: 600;
@@ -1426,14 +1380,9 @@ html[data-hurry] #clock {
   margin-left: auto;
 }
 
+/* The player just found it, so the card and their row already say so. */
 #reveal[data-tier="jackpot"] #jackpot {
-  background: var(--obsidian);
-  color: var(--tier-jackpot-gold);
-  border-left-color: var(--tier-jackpot-gold);
-}
-
-#reveal[data-tier="jackpot"] #jackpot b {
-  color: var(--paper);
+  display: none;
 }
 
 /* Sticky footer on mobile, inline on desktop */
@@ -1490,7 +1439,7 @@ html[data-hurry] #clock {
 #title {
   display: block;
   font-family: var(--serif);
-  font-weight: 900;
+  font-weight: 800;
   font-size: clamp(2.6rem, 11vw, 4.3rem);
   line-height: 1.02;
   letter-spacing: -0.03em;
@@ -1566,9 +1515,9 @@ html[data-hurry] #clock {
 }
 
 #scale[data-over] .marker {
-  left: calc(100% + 1.4rem);
+  translate: calc(-50% + 1.4rem) -50%;
   background: var(--tier-jackpot-bar);
-  transition: left 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: translate 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 #scale p {
@@ -1632,7 +1581,7 @@ html[data-hurry] #clock {
 .tabs button {
   padding: 0.65rem 0;
   font-size: 0.96rem;
-  font-weight: 650;
+  font-weight: 600;
   color: var(--muted);
   text-decoration: none;
 }
@@ -1658,7 +1607,7 @@ html[data-hurry] #clock {
 
 /* Under the mouse, a word fills up from its underline. The tier inks are dark enough for light text. */
 .told-word {
-  font-weight: 750;
+  font-weight: 700;
   padding: 0 0.18em;
   cursor: default;
   background: linear-gradient(var(--fill, var(--ink)) 0 0) 0 100% / 100% 0 no-repeat var(--paper);
@@ -1670,7 +1619,7 @@ html[data-hurry] #clock {
 
 .told-word sup {
   margin-left: 0.25em;
-  font: 700 0.7rem/0 var(--sans);
+  font: 700 0.75rem/0 var(--sans);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
   color: var(--muted);
@@ -1743,7 +1692,7 @@ html[data-hurry] #clock {
 }
 
 .link {
-  font-weight: 650;
+  font-weight: 600;
   color: var(--ink);
   text-decoration-thickness: 1.5px;
   text-underline-offset: 0.28em;
@@ -1761,7 +1710,7 @@ html[data-hurry] #clock {
 
 #past h1 {
   font-family: var(--serif);
-  font-weight: 900;
+  font-weight: 800;
   font-size: clamp(2.2rem, 8vw, 3.4rem);
   line-height: 1.05;
   letter-spacing: -0.03em;
@@ -1837,11 +1786,6 @@ html[data-hurry] #clock {
   font-size: 0.92rem;
   font-weight: 600;
   color: var(--muted);
-}
-
-#past .state.open::after {
-  content: " →";
-  content: " →" / ""; /* not read aloud, where browsers know this */
 }
 
 .word-in.empty { /* no answer given */
