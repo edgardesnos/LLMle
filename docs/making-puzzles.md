@@ -25,12 +25,17 @@ The rules exist twice, in `tools/game.py` and in `web/rules.js`. The tests check
 
 The game refuses words that aren't in its lists. The lists come from spelling dictionaries, plus the words in `data/extra_words/`, which are mostly newer words that an AI answered somewhere. To add one, write it there and run `uv run tools/make_words.py`. Leave out misspellings, because the game corrects those only while it doesn't know them.
 
+## Visits and games
+
+`uv run tools/show_counts.py` shows how many people visit, play, finish and come back, and which sentences are hardest. The site only keeps totals: `web/count.js` sends the messages, `functions/api/count.js` adds them up in a Cloudflare database, and `migrations/` describes its table.
+
 ## Files
 
 | File | What it does |
 |---|---|
 | `web/` | The game. `app.js` runs it, `rules.js` holds the rules, `text.js` all wording, `effects.js` the animations |
 | `tools/serve.py` | Runs the game on your own computer |
+| `tools/show_counts.py` | Shows how many people visit and play |
 | `tools/make_puzzle.py` | Turns a theme into a puzzle |
 | `tools/make_schedule.py` | Decides which puzzle appears on which day |
 | `tools/make_words.py` | Builds the word lists in `web/words/` and `data/feminines.txt` |

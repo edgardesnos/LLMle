@@ -1,0 +1,9 @@
+// Settings for putting the site online. The database holds the totals of visits and games.
+{
+  "name": "llmle",
+  "pages_build_output_dir": "./web",
+  "compatibility_date": "2026-12-01",
+  "d1_databases": [
+    { "binding": "DB", "database_name": "llmle-counts", "database_id": "8ce46c5f-b837-4502-b134-ae323040e7a7" }
+  ]
+}
