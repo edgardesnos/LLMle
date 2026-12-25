@@ -275,7 +275,7 @@ export const TEXT = {
     stats: "Tes statistiques",
     seeStats: "Voir tes statistiques",
     yourAverage: (n) => `Ta moyenne est de ${n}`,
-    played: "Jouées",
+    played: "Parties jouées",
     average: "Moyenne",
     best: "Meilleur score",
     jackpots: "Jackpots",

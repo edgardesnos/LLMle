@@ -1791,7 +1791,7 @@ html[data-hurry] #clock {
 }
 
 #past-note {
-  margin-top: 0.4rem;
+  margin-top: 0.9rem;
   color: var(--muted);
 }
 
@@ -1885,9 +1885,16 @@ html[data-hurry] #clock {
   }
 }
 
+@media (max-width: 22rem) {
+  #figures {
+    grid-template-columns: repeat(2, auto);
+  }
+}
+
 #figures div {
   display: flex;
   flex-direction: column-reverse; /* the number above its name */
+  justify-content: flex-end;
 }
 
 #figures dt {
@@ -1897,6 +1904,7 @@ html[data-hurry] #clock {
 }
 
 #figures dd {
+  white-space: nowrap;
   font-family: var(--serif);
   font-weight: 800;
   font-size: 2rem;
@@ -1949,7 +1957,7 @@ html[data-hurry] #clock {
 
 #spread li {
   display: grid;
-  grid-template-columns: 6.4rem 1fr 2rem;
+  grid-template-columns: 6.4rem 1fr 2.6rem;
   align-items: center;
   gap: 0.6rem;
   border: 0;
@@ -1998,9 +2006,13 @@ html[data-hurry] #clock {
 
 #scores li {
   flex: 1;
-  max-width: 1.6rem;
   height: max(2px, calc(var(--part) * 100%));
   border: 0;
+}
+
+#scores .bar {
+  display: block;
+  height: 100%;
   border-radius: 2px 2px 0 0;
   background: var(--quiet-bar);
 }

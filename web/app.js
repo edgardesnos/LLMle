@@ -242,17 +242,29 @@ function pastRow(n) {
 
 // ---- Personal stats, above the past puzzles -------------------------------
 
+const MIN_BARS = 5; // with fewer there is little to compare
 const MAX_BARS = 30; // more get too thin on a phone
 
-/** Finished puzzles in this language, oldest first, with today's. */
-function finishedNumbers() {
-  const all = Array.from({ length: today() }, (_, i) => i + 1);
-  return all.filter((n) => saved.finished[key(n)] && results(n).length);
+/**
+ * Finished games in this language, oldest puzzle first, with today's. A puzzle that was
+ * remade since counts as not played, but the old game stays in the stats.
+ */
+function finishedGames() {
+  const done = Object.keys(saved.finished);
+  const games = [];
+  for (let n = 1; n <= today(); n++) {
+    if (!schedule[language][n - 1]) continue; // a gap, when trying a special day early
+    const older = `${language}/${name(n)}@`;
+    const id = saved.finished[key(n)] ? key(n) : done.findLast((k) => k.startsWith(older));
+    if (saved.results[id]?.length) games.push({ n, results: saved.results[id] });
+  }
+  return games;
 }
 
-function drawStats() {
-  const numbers = finishedNumbers();
-  const { played, average, best, scores, tiers } = summary(numbers.map(results));
+const ownSummary = (games) => summary(games.map((game) => game.results));
+
+function drawStats(games) {
+  const { played, average, best, scores, tiers } = ownSummary(games);
   const longest = longestStreak(saved.streak);
   const figures = [
     [text.played, played],
@@ -273,23 +285,25 @@ function drawStats() {
   const most = Math.max(...Object.values(tiers));
   $("spread").replaceChildren(
     ...TIER_ORDER.map((tier) => {
-      const bar = element("span", "", "bar");
-      const row = element("li", [element("span", text.tiers[tier]), bar, element("b", `${tiers[tier]}`)]);
+      const label = element("span", [text.tiers[tier], element("span", ", ", "unseen")]);
+      const row = element("li", [label, element("span", "", "bar"), element("b", `${tiers[tier]}`)]);
       row.dataset.tier = tier;
       row.style.setProperty("--part", tiers[tier] / most);
       return row;
     }),
   );
 
-  const shown = numbers.slice(-MAX_BARS);
-  const dates = shown.map((n) => dateText(schedule.start, n, text.locale, { year: false }));
+  const shown = games.slice(-MAX_BARS);
+  const dates = shown.map(({ n }) => dateText(schedule.start, n, text.locale, { year: false }));
   const top = Math.max(1, best);
-  $("trend").hidden = shown.length < 3; // nothing to compare yet
+  $("trend").hidden = shown.length < MIN_BARS;
   $("scores").replaceChildren(
     ...scores.slice(-MAX_BARS).map((points, i) => {
-      const words = `${dates[i]}: ${points} ${text.pts(points)}`;
-      const bar = element("li", element("span", words, "unseen"));
-      bar.title = words;
+      const words = `${dates[i]}, ${points} ${text.points(points)}`;
+      const shape = element("span", "", "bar");
+      shape.title = words; // for a mouse
+      shape.setAttribute("aria-hidden", "true");
+      const bar = element("li", [element("span", words, "unseen"), shape]);
       bar.style.setProperty("--part", points / top);
       return bar;
     }),
@@ -319,18 +333,20 @@ function showPast() {
       return [element("h2", month), list];
     }),
   );
-  const played = finishedNumbers().length > 0;
-  const stats = played && location.hash === "#your-stats";
-  if (stats) drawStats();
+  const games = finishedGames();
+  if (!games.length) history.replaceState(null, "", "#past-puzzles"); // no stats yet
+  const stats = location.hash === "#your-stats";
+  if (stats) drawStats(games);
   $("stats").hidden = !stats;
   $("months").hidden = $("past-note").hidden = stats;
-  $("views").hidden = !played; // no stats yet
-  $("views").setAttribute("aria-label", text.archive);
+  $("views").hidden = !games.length;
+  $("views").setAttribute("aria-label", `${text.archive}, ${text.stats}`);
   for (const button of $("views").children) {
     button.setAttribute("aria-pressed", (button.dataset.view === "#your-stats") === stats);
   }
   $("past-title").textContent = stats ? text.stats : text.archive;
   $("past-today").hidden = !isToday(today());
+  if (screen === "past") return; // only the view changed, so stay where the player is
   show("past");
   $("past-title").focus({ preventScroll: true });
 }
@@ -744,10 +760,12 @@ function showEnd(arriving = true) {
   $("streak").textContent = days ? text.streak(days) : "";
   $("streak").parentElement.hidden = !more && !days;
   $("more").hidden = !pastNumbers().length;
-  const all = summary(finishedNumbers().map(results));
-  $("average").hidden = all.played < 2; // the first one is this score
-  $("average").firstElementChild.textContent = text.yourAverage(all.average);
   $("onwards").hidden = !!trial || isDemo || isPreview;
+  if (!$("onwards").hidden) {
+    const { played, average } = ownSummary(finishedGames());
+    $("average").hidden = played < 2; // the first one is this score
+    $("average").firstElementChild.textContent = text.yourAverage(average);
+  }
   show("end");
   if (more) {
     tickCountdown();
@@ -861,7 +879,6 @@ $("views").addEventListener("click", ({ target }) => {
   if (!target.dataset.view || target.getAttribute("aria-pressed") === "true") return;
   history.replaceState(null, "", target.dataset.view);
   showPast();
-  target.focus({ preventScroll: true });
 });
 $("home").addEventListener("click", (event) => {
   if (trial) return; // the link leads back to the normal game
@@ -911,6 +928,7 @@ $("ai").addEventListener("toggle", () => {
 $("again").addEventListener("click", () => {
   delete saved.results[key()];
   delete saved.finished[key()];
+  leftFrom = "start";
   save();
   showStart();
 });
