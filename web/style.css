@@ -28,13 +28,18 @@
 }
 
 :root {
+  color-scheme: light;
+
   --ground: #f7f4ee;
   --surface: #eeeae0;
   --paper: #fffdf9;
   --ink: #171614;
+  --ink-hover: #2f2d29;
   --muted: #59554e;
   --rule: #dbd5c8;
   --rule-soft: #e6e1d6;
+  --quiet-bar: #bdb6a8; /* bars of the AI's answers, under the player's */
+  --quiet-bar-top: #91b5a9;
   --hurry: #b92b1f;
 
   /* Semantic tier ink (all >= 5.5:1 on --ground) and bar fills */
@@ -53,12 +58,49 @@
   --tier-jackpot-gold: #f7cb4d;
   --tier-jackpot-bar: #e6a817;
   --tier-jackpot-bronze: #7a4f00;
+  /* The jackpot is dark in both themes */
   --obsidian: #161513;
+  --on-obsidian: #fffdf9;
+  --jackpot-edge: #161513;
 
   --serif: "Fraunces", Georgia, "Times New Roman", serif;
   --sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --edge: clamp(1rem, 4.5vw, 3.25rem);
   --max: 68rem;
+}
+
+/* Warm charcoal instead of paper. theme.js always sets data-theme. Ink and paper swap,
+   so --paper is still what reads on --ink and on the tier inks. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --ground: #1c1a17;
+  --surface: #272420;
+  --paper: #2a2723;
+  --ink: #f0ebe0;
+  --ink-hover: #d6cfc0;
+  --muted: #b0a99c;
+  --rule: #403b34;
+  --rule-soft: #322e29;
+  --quiet-bar: #6f695e;
+  --quiet-bar-top: #4d7f71;
+  --hurry: #ff8d78;
+
+  --tier-miss: #b0a99c;
+  --tier-miss-bar: #7d776c;
+  --tier-longshot: #ea98ba;
+  --tier-longshot-bar: #c9638e;
+  --tier-close: #f3a07c;
+  --tier-close-bar: #dc6f45;
+  --tier-good: #e2ab45;
+  --tier-good-bar: #c98400;
+  --tier-great: #74cba5;
+  --tier-great-bar: #3c9e74;
+  --tier-bullseye: #7fd6bf;
+  --tier-bullseye-bar: #35a98d;
+  --tier-jackpot-bronze: #e3ba55;
+  --obsidian: #0e0d0b;
+  --jackpot-edge: #fff2b2;
 }
 
 *,
@@ -166,6 +208,7 @@ html[data-hurry] #timer-bar {
 }
 
 #home {
+  margin-right: auto;
   font-family: var(--serif);
   font-size: 1.55rem;
   font-weight: 800;
@@ -223,6 +266,37 @@ html[data-hurry] #timer-bar {
   color: var(--ink);
   font-weight: 700;
   border-bottom-color: var(--ink);
+}
+
+/* Shows what a press leads to: a moon by day, a sun by night */
+#dark {
+  position: relative;
+  align-self: center;
+  padding: 0;
+  color: var(--muted);
+}
+
+#dark::after {
+  content: "";
+  position: absolute;
+  inset: -0.8rem -0.5rem;
+}
+
+#dark:hover {
+  color: var(--ink);
+}
+
+#dark svg {
+  display: block;
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+/* No button if theme.js didn't load */
+:root:not([data-theme]) #dark,
+[data-theme="light"] #dark .sun,
+[data-theme="dark"] #dark .moon {
+  display: none;
 }
 
 /* On mobile rounds, keep everything tight at the top above the virtual keyboard */
@@ -299,7 +373,7 @@ html[data-hurry] #timer-bar {
 #steps li[data-tier="jackpot"] {
   height: 16px;
   background: linear-gradient(180deg, #f7cb4d 0%, #d49000 100%);
-  border: 1.5px solid var(--obsidian);
+  border: 1.5px solid var(--jackpot-edge);
 }
 
 #steps li[data-tier="jackpot"]::after {
@@ -309,7 +383,7 @@ html[data-hurry] #timer-bar {
   left: 50%;
   width: 6px;
   height: 6px;
-  background: var(--obsidian);
+  background: var(--jackpot-edge);
   transform: translateX(-50%) rotate(45deg);
 }
 
@@ -356,7 +430,7 @@ button:disabled {
 
 .main-action:hover,
 #guess button[type="submit"]:hover {
-  background: #2f2d29;
+  background: var(--ink-hover);
   text-decoration: none;
 }
 
@@ -913,7 +987,7 @@ html[data-hurry] #clock {
   background:
     radial-gradient(120% 90% at 85% 0%, rgba(247, 203, 77, 0.22) 0%, rgba(247, 203, 77, 0) 60%),
     var(--obsidian);
-  color: var(--paper);
+  color: var(--on-obsidian);
   border: 2px solid var(--tier-jackpot-bar);
   box-shadow:
     inset 0 0 0 4px var(--obsidian),
@@ -1003,7 +1077,7 @@ html[data-hurry] #clock {
 }
 
 #reveal[data-tier="jackpot"] #points {
-  color: var(--paper);
+  color: var(--on-obsidian);
   font-size: clamp(1.9rem, 7.5vw, 2.6rem);
 }
 
@@ -1243,11 +1317,11 @@ html[data-hurry] #clock {
 #words li::after {
   right: auto;
   width: calc((100% - 1.3rem) * min(var(--score, 0), 1));
-  background: #bdb6a8;
+  background: var(--quiet-bar);
   transform-origin: left center;
 }
 
-#words li[data-tier="bullseye"]::after { background: #91b5a9; }
+#words li[data-tier="bullseye"]::after { background: var(--quiet-bar-top); }
 
 /* Player's row highlight */
 #words li.yours {
@@ -1605,14 +1679,14 @@ html[data-hurry] #clock {
   color: var(--muted);
 }
 
-/* Under the mouse, a word fills up from its underline. The tier inks are dark enough for light text. */
+/* Under the mouse, a word fills up from its underline. --paper is readable on every tier ink. */
 .told-word {
   font-weight: 700;
   padding: 0 0.18em;
   cursor: default;
   background: linear-gradient(var(--fill, var(--ink)) 0 0) 0 100% / 100% 0 no-repeat var(--paper);
   transition: background-size 0.2s cubic-bezier(0.22, 1, 0.36, 1), color 0.12s ease;
-  border-bottom: 3px solid var(--told, #bdb6a8);
+  border-bottom: 3px solid var(--told, var(--quiet-bar));
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
 }
