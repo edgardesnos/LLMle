@@ -156,7 +156,6 @@ function setLanguage(code) {
   }
   $("languages").setAttribute("aria-label", text.language);
   $("dark").setAttribute("aria-label", text.dark);
-  $("dark").title = text.dark;
   for (const button of $("languages").children) {
     button.setAttribute("aria-pressed", button.dataset.language === code);
   }
