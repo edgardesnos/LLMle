@@ -636,9 +636,11 @@ function answerRow(round, rank, isYours) {
   return row;
 }
 
-/** Lengthen the list to `count` answers. The player's own comes last if it is further down. */
-function listAnswers(round, index, count) {
-  const list = $("words");
+/**
+ * Lengthen a list to `count` answers. The player's own comes last if it is further down.
+ * `button` asks for more, and goes once there are none.
+ */
+function listAnswers(list, button, round, index, count) {
   list.querySelector(".gap")?.remove();
   const ranks = [...round.answers.keys()].slice(list.children.length, count);
   const rows = ranks.map((rank) => answerRow(round, rank, rank === index));
@@ -651,24 +653,31 @@ function listAnswers(round, index, count) {
   list.append(...rows);
   // Ranks from 1000 on need a wider column, in every row so that the words line up.
   list.toggleAttribute("data-deep", Math.max(count, (index ?? 0) + 1) >= 1000);
-  $("more-words").hidden = count >= round.answers.length;
+  button.hidden = count >= round.answers.length;
 }
+
+/** How many answers a list shows, without the player's own if that is further down. */
+const shownIn = (list) => list.querySelectorAll("li:not(.gap)").length;
+
+const jackpotWord = (round) => [
+  `${text.jackpotWas} `,
+  element("b", [article(round, round.jackpot), curly(round.answers[round.jackpot][0])]),
+];
 
 function showMoreAnswers(event) {
   const played = results();
-  const count = $("words").querySelectorAll("li:not(.gap)").length + MORE;
+  const count = shownIn($("words")) + MORE;
   document.dispatchEvent(new CustomEvent("lengthen")); // effects.js notes where things are
-  listAnswers(puzzle.rounds[played.length - 1], played.at(-1).index, count);
+  listAnswers($("words"), $("more-words"), puzzle.rounds[played.length - 1], played.at(-1).index, count);
   document.dispatchEvent(new CustomEvent("lengthened"));
-  const shown = $("words").querySelectorAll("li:not(.gap)").length;
-  $("announce").textContent = text.nowShown(shown);
+  $("announce").textContent = text.nowShown(shownIn($("words")));
   // After a click, Enter should go on to the next sentence, not press this again.
   if (event.detail) event.currentTarget.blur();
   else if ($("more-words").hidden) $("next").focus(); // or the keyboard loses its place
 }
 
 function showReveal(round, result, timeUp) {
-  const { answers, jackpot } = round;
+  const { answers } = round;
   const { index, points, tier } = result;
   const done = results().length;
   const total = puzzle.rounds.length;
@@ -689,8 +698,8 @@ function showReveal(round, result, timeUp) {
   $("remark").textContent = remark(result, round, timeUp);
 
   $("words").replaceChildren();
-  listAnswers(round, index, TOP);
-  $("jackpot").replaceChildren(`${text.jackpotWas} `, element("b", [article(round, jackpot), curly(answers[jackpot][0])]));
+  listAnswers($("words"), $("more-words"), round, index, TOP);
+  $("jackpot").replaceChildren(...jackpotWord(round));
   $("total").replaceChildren(`${text.total} `, element("b", `${sum(results())}`));
   $("next").textContent = done < total ? text.next : text.finish;
 
@@ -707,26 +716,56 @@ function showReveal(round, result, timeUp) {
 const best = () => 100 * puzzle.rounds.length;
 const titleAt = (points) => text.titles[titleFor(points, best())];
 
-let version = "yours"; // whose words the story shows
+let version = "yours"; // whose words the story shows, or "answers" for both
 
-/** The ten sentences as one text, ending in the player's words or the AI's. */
+/** What the player typed, with its points. */
+function ownWord({ word, points, tier }) {
+  const seen = element("sup", `${points}\u00a0${text.pts(points)}`);
+  seen.setAttribute("aria-hidden", "true");
+  const heard = element("span", ` (${points} ${text.points(points)})`, "unseen");
+  const typed = element("span", curly(word || text.noWord), word ? "" : "none");
+  const node = element("span", [typed, seen, heard], "told-word");
+  node.dataset.tier = tier;
+  return node;
+}
+
+/** One sentence to look back on, which unfolds into the list from during the game. */
+function reviewRow(result, i) {
+  const round = puzzle.rounds[i];
+  const { index } = result;
+  const said = element("span", [`${curly(upTo(round, index))} `, element("span", [ownWord(result), "."], "keep")], "said");
+  const first = element("b", [article(round, 0), curly(round.answers[0][0])]);
+  const choice = index === 0 ? text.standing(1) : [`${text.firstChoice} `, first];
+  const list = element("ol", "", "words");
+  list.setAttribute("role", "list");
+  const button = element("button", text.moreWords, "more-words");
+  button.type = "button";
+  button.addEventListener("click", (event) => {
+    listAnswers(list, button, round, index, shownIn(list) + MORE);
+    $("announce").textContent = text.nowShown(shownIn(list));
+    if (event.detail) button.blur();
+  });
+  listAnswers(list, button, round, index, TOP);
+  const summary = element("summary", element("span", [said, element("span", choice, "first")]));
+  const row = element("details", [summary, list, button, element("p", jackpotWord(round), "jackpot-word")]);
+  row.style.setProperty("--i", i);
+  return row;
+}
+
+/** The ten sentences: as one text ending in the player's words or the AI's, or one by one. */
 function drawStory() {
   for (const button of $("versions").children) {
     button.setAttribute("aria-pressed", button.dataset.version === version);
   }
+  const isReview = version === "answers";
+  $("story").hidden = isReview;
+  $("review").hidden = !isReview;
+  $("review").replaceChildren(...(isReview ? results().map(reviewRow) : []));
   const parts = puzzle.intro ? [element("em", [curly(puzzle.intro), " "])] : [];
   results().forEach((result, i) => {
     const round = puzzle.rounds[i];
     let word = element("span", curly(round.answers[0][0]), "told-word");
-    if (version === "yours") {
-      const { points, tier } = result;
-      const seen = element("sup", `${points}\u00a0${text.pts(points)}`);
-      seen.setAttribute("aria-hidden", "true");
-      const heard = element("span", ` (${points} ${text.points(points)})`, "unseen");
-      const typed = element("span", curly(result.word || text.noWord), result.word ? "" : "none");
-      word = element("span", [typed, seen, heard], "told-word");
-      word.dataset.tier = tier;
-    }
+    if (version === "yours") word = ownWord(result);
     const index = version === "yours" ? result.index : 0;
     parts.push(element("span", [`${curly(upTo(round, index))} `, word, ". "]));
   });
