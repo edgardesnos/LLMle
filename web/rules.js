@@ -1,5 +1,5 @@
 // Game rules for the browser. Same as match(), points_for() and tier_for() in
-// game.py and normalise() and is_word() in languages.py. Change both together:
+// tools/game.py and normalise() and is_word() in tools/languages.py. Change both together:
 // tests/test_web_rules.py checks that they agree.
 
 export const JACKPOT_POINTS = 150;

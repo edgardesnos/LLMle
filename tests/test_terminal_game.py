@@ -5,7 +5,7 @@ import pytest
 if sys.platform != "win32":
     pytest.skip("the terminal version is Windows only", allow_module_level=True)
 
-import main
+import terminal_game
 from game import JACKPOT, MISS, add_inflections, merge_forms
 
 ANSWERS = add_inflections(
@@ -20,9 +20,9 @@ class FakeConsole:
         self.waiting = list(stale)
         self.keys = list(keys)
         self.now = 0.0
-        monkeypatch.setattr(main, "msvcrt", self)
-        monkeypatch.setattr(main.time, "monotonic", self.clock)
-        monkeypatch.setattr(main.time, "sleep", lambda _: None)
+        monkeypatch.setattr(terminal_game, "msvcrt", self)
+        monkeypatch.setattr(terminal_game.time, "monotonic", self.clock)
+        monkeypatch.setattr(terminal_game.time, "sleep", lambda _: None)
 
     def clock(self):
         self.now += 0.1
@@ -42,7 +42,7 @@ class FakeConsole:
 
 def ask(monkeypatch, keys, seconds=15, **kwargs):
     FakeConsole(monkeypatch, keys, **kwargs)
-    guess = main.ask(ANSWERS, len(ANSWERS) - 1, seconds)
+    guess = terminal_game.ask(ANSWERS, len(ANSWERS) - 1, seconds)
     return None if guess.index is None else ANSWERS[guess.index].word
 
 
@@ -83,7 +83,7 @@ def test_special_keys_and_typed_accents(monkeypatch):
     console = FakeConsole(monkeypatch, "", stale="a\xe0Kb\x00;c\xe0vd\xe0")
     keys = []
     while console.kbhit():
-        keys.append(main.read_key())
+        keys.append(terminal_game.read_key())
     assert keys == ["a", None, "b", None, "c", "\xe0", "v", "d", "\xe0"]
 
 
@@ -94,8 +94,8 @@ def test_timer_starts_at_the_full_time(monkeypatch, capsys):
 
 @pytest.mark.parametrize("seconds", ["0", "-5", "inf", "nan"])
 def test_bad_timer_is_refused(seconds):
-    with pytest.raises(main.argparse.ArgumentTypeError):
-        main.positive_seconds(seconds)
+    with pytest.raises(terminal_game.argparse.ArgumentTypeError):
+        terminal_game.positive_seconds(seconds)
 
 
 def test_ctrl_c_quits(monkeypatch):
@@ -104,6 +104,7 @@ def test_ctrl_c_quits(monkeypatch):
 
 
 def test_score():
-    assert main.score(main.match("text", ANSWERS), ANSWERS, 3)[0] == 100
-    assert main.score(main.match("pigeons", ANSWERS), ANSWERS, 3) == (150, JACKPOT)
-    assert main.score(main.match("boat", ANSWERS), ANSWERS, 3) == (0, MISS)
+    assert terminal_game.score(terminal_game.match("text", ANSWERS), ANSWERS, 3)[0] == 100
+    pigeons = terminal_game.match("pigeons", ANSWERS)
+    assert terminal_game.score(pigeons, ANSWERS, 3) == (150, JACKPOT)
+    assert terminal_game.score(terminal_game.match("boat", ANSWERS), ANSWERS, 3) == (0, MISS)

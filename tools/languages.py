@@ -10,9 +10,9 @@ from functools import cache
 from os.path import commonprefix
 from pathlib import Path
 
-WORDS = Path(__file__).parent / "web" / "words"  # made by make_words.py
+WORDS = Path(__file__).parents[1] / "web" / "words"  # made by make_words.py
 
-FEMININES = Path(__file__).parent / "data" / "feminines.txt"  # also made by make_words.py
+FEMININES = Path(__file__).parents[1] / "data" / "feminines.txt"  # also made by make_words.py
 
 # French short forms: "l'amour" and "amour" are the same answer.
 # web/rules.js has a copy of this; a test checks that they agree.

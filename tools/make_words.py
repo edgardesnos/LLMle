@@ -1,6 +1,6 @@
 """Write the list of real words the game knows in each language.
 
-    uv run make_words.py
+    uv run tools/make_words.py
 
 The game needs it to tell a real word that missed from a typing mistake. The
 sources are spelling dictionaries, which store stems plus rules for endings, so
@@ -15,7 +15,7 @@ from spylls.hunspell import Dictionary
 
 from languages import BRITISH, FEMININES, WORDS, normalise, pack, singulars, words
 
-DICTIONARIES = Path(__file__).parent / "data" / "dictionaries"
+DICTIONARIES = Path(__file__).parents[1] / "data" / "dictionaries"
 SOURCES = {
     "en": [
         Path(spylls.hunspell.__file__).parent / "data" / "en" / "en_US",
