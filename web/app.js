@@ -278,9 +278,11 @@ function finishedGames() {
 const ownSummary = (games) => summary(games.map((game) => game.results));
 
 /** Show the date and score of the bar under the mouse or finger, above the chart. */
-function pickBar({ clientX }) {
+function pickBar({ clientX, pointerType }) {
   const bars = [...$("scores").children];
-  const { left, width } = $("scores").getBoundingClientRect();
+  const { left, right, width } = $("scores").getBoundingClientRect();
+  // Beside the bars there are only numbers. A finger is less precise, so it gets the nearest bar.
+  if (pointerType === "mouse" && (clientX < left || clientX > right)) return unpickBar();
   const i = Math.floor(((clientX - left) / width) * bars.length);
   const bar = bars[Math.min(Math.max(i, 0), bars.length - 1)];
   if (bar.classList.contains("picked")) return;
@@ -1004,6 +1006,8 @@ for (const type of ["pointerdown", "pointermove"]) $("chart").addEventListener(t
 $("chart").addEventListener("pointerleave", (event) => {
   if (event.pointerType === "mouse") unpickBar(); // after a tap it stays, so that it can be read
 });
+$("chart").addEventListener("pointercancel", unpickBar); // the finger was scrolling the page
+new ResizeObserver(unpickBar).observe($("scores")); // the bars moved away from the label
 document.addEventListener("pointerdown", (event) => {
   if (!event.target.closest("#chart")) unpickBar();
 });

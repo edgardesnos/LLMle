@@ -2074,18 +2074,25 @@ footer {
 }
 
 /* Date and score of one bar, in a strip that is kept free so that it covers nothing */
+#trend {
+  /* Room for numbers of four digits beside the bars */
+  --before: 2.4rem;
+  --after: 2.4rem;
+}
+
 #chart {
   position: relative;
-  padding: 1.7rem 2rem 0 2.1rem; /* room for the numbers on both sides */
+  padding: 1.7rem var(--after) 0 var(--before);
   cursor: default;
   touch-action: pan-y;
+  -webkit-user-select: none;
   user-select: none;
 }
 
 #picked {
   position: absolute;
   top: 0;
-  left: 2.1rem;
+  left: var(--before);
   padding: 0.1rem 0.5rem;
   border-radius: 4px;
   background: var(--ink);
@@ -2117,7 +2124,7 @@ footer {
 /* How high the bars are: faint lines behind them, with small numbers on the left */
 #heights {
   position: absolute;
-  inset: 1.7rem 2rem 0 2.1rem;
+  inset: 1.7rem var(--after) 0 var(--before);
 }
 
 #heights p {
@@ -2165,7 +2172,7 @@ footer {
 #span {
   display: flex;
   justify-content: space-between;
-  margin-inline: 2.1rem 2rem;
+  margin-inline: var(--before) var(--after);
   gap: 1rem;
   margin-top: 0.35rem;
   font-size: 0.85rem;
