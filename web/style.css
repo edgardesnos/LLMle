@@ -2022,8 +2022,12 @@ footer {
 }
 
 #spread,
-#scores {
+#chart {
   margin-top: 0.5rem;
+}
+
+#spread,
+#scores {
   padding: 0;
   list-style: none;
 }
@@ -2065,16 +2069,91 @@ footer {
   display: flex;
   align-items: flex-end;
   gap: 3px;
-  height: 9.6rem;
+  height: 7.9rem;
   border-bottom: 1px solid var(--ink);
 }
 
-/* The average */
-#scores::after {
+/* Date and score of one bar, in a strip that is kept free so that it covers nothing */
+#trend {
+  /* Room for numbers of four digits beside the bars */
+  --before: 2.4rem;
+  --after: 2.4rem;
+}
+
+#chart {
+  position: relative;
+  padding: 1.7rem var(--after) 0 var(--before);
+  cursor: default;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+#picked {
+  position: absolute;
+  top: 0;
+  left: var(--before);
+  padding: 0.1rem 0.5rem;
+  border-radius: 4px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0.8rem;
+  line-height: 1.4;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+#picked b {
+  margin-left: 0.3rem;
+}
+
+#scores .picked .bar {
+  background: var(--ink);
+}
+
+/* A thin line from the label down to its bar */
+#scores .picked::before {
   content: "";
   position: absolute;
-  inset: auto 0 calc(var(--average) * 100%);
+  top: -0.35rem;
+  bottom: calc(var(--part) * 100%);
+  left: var(--middle);
+  border-left: 1px solid var(--ink);
+}
+
+/* How high the bars are: faint lines behind them, with small numbers on the left */
+#heights {
+  position: absolute;
+  inset: 1.7rem var(--after) 0 var(--before);
+}
+
+#heights p {
+  position: absolute;
+  inset: auto 0 calc(var(--part) * 100%);
+  border-top: 1px solid var(--rule-soft);
+}
+
+#heights span {
+  position: absolute;
+  right: calc(100% + 0.4rem);
+  translate: 0 -50%;
+  font-size: 0.72rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+/* The average, in front of the bars, with its number on the right */
+#heights .mean {
+  z-index: 1;
   border-top: 1.5px dashed var(--muted);
+}
+
+#heights .mean span {
+  right: auto;
+  left: calc(100% + 0.4rem);
+  font-weight: 700;
+  color: var(--ink);
 }
 
 #scores li {
@@ -2093,6 +2172,7 @@ footer {
 #span {
   display: flex;
   justify-content: space-between;
+  margin-inline: var(--before) var(--after);
   gap: 1rem;
   margin-top: 0.35rem;
   font-size: 0.85rem;
