@@ -1,0 +1,41 @@
+name = "Le dentiste louche"
+language = "fr"
+model = "unsloth/mistral-7b-v0.3-bnb-4bit"
+model_name = "Mistral 7B"
+intro = "Mon nouveau dentiste est vraiment très louche."
+
+[[sentence]]
+text = "Son cabinet se trouve dans {un/une}"
+
+[[sentence]]
+text = "Il porte autour du cou {un/une}"
+
+[[sentence]]
+text = "Pour m'endormir, il m'a fait respirer {du/de la}"
+
+[[sentence]]
+text = "Il travaille avec {un/une}"
+
+[[sentence]]
+text = "Dans ma bouche, il a découvert {un/une}"
+
+[[sentence]]
+text = "Il a remplacé ma dent par {un/une}"
+
+[[sentence]]
+text = "Avec les dents de ses clients, il fabrique des"
+
+[[sentence]]
+text = "Son assistante est une ancienne"
+
+[[sentence]]
+text = "Il conseille de se brosser les dents avec {du/de la}"
+
+[[sentence]]
+text = "Aux enfants sages, il offre des"
+
+[[sentence]]
+text = "Au plafond, il a accroché {un/une}"
+
+[[sentence]]
+text = "Maintenant, je souris comme {un/une}"

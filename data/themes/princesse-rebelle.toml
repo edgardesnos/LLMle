@@ -1,0 +1,41 @@
+name = "La princesse rebelle"
+language = "fr"
+model = "unsloth/mistral-7b-v0.3-bnb-4bit"
+model_name = "Mistral 7B"
+intro = "La princesse du royaume ne veut pas être sauvée."
+
+[[sentence]]
+text = "Elle a transformé sa tour en"
+
+[[sentence]]
+text = "Le dragon est {son/sa}"
+
+[[sentence]]
+text = "Elle a échangé sa couronne contre {un/une}"
+
+[[sentence]]
+text = "Elle repousse les princes avec {un/une}"
+
+[[sentence]]
+text = "Le premier prince est reparti déguisé en"
+
+[[sentence]]
+text = "Le deuxième est tombé dans {un/une}"
+
+[[sentence]]
+text = "Le troisième lui a offert {un/une}"
+
+[[sentence]]
+text = "Elle passe ses journées à élever des"
+
+[[sentence]]
+text = "Sous sa robe, elle cache {un/une}"
+
+[[sentence]]
+text = "Sa marraine la fée est une ancienne"
+
+[[sentence]]
+text = "Elle a transformé le roi en"
+
+[[sentence]]
+text = "À la fin, elle est partie vivre avec {un/une}"

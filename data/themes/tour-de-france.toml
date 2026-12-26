@@ -1,0 +1,41 @@
+name = "Le Tour de France"
+language = "fr"
+model = "unsloth/Meta-Llama-3.1-8B-bnb-4bit"
+model_name = "Llama 3.1 8B"
+intro = "J'ai participé au Tour de France sans aucun entraînement."
+
+[[sentence]]
+text = "Mon vélo était fait avec des"
+
+[[sentence]]
+text = "J'ai pris le départ déguisé en"
+
+[[sentence]]
+text = "Dans ma gourde, il y avait {du/de la}"
+
+[[sentence]]
+text = "Dans la première montée, j'ai été doublé par {un/une}"
+
+[[sentence]]
+text = "Un spectateur m'a lancé {un/une}"
+
+[[sentence]]
+text = "J'ai crevé à cause d'{un/une}"
+
+[[sentence]]
+text = "J'ai terminé une étape sur le dos d'{un/une}"
+
+[[sentence]]
+text = "Mon équipe était sponsorisée par une marque de"
+
+[[sentence]]
+text = "Le maillot jaune sentait {le/la}"
+
+[[sentence]]
+text = "Dans la descente, j'ai percuté {un/une}"
+
+[[sentence]]
+text = "J'ai franchi l'arrivée avec {un/une}"
+
+[[sentence]]
+text = "À la place de la coupe, j'ai gagné {un/une}"

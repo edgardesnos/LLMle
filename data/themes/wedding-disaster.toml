@@ -1,0 +1,40 @@
+name = "The wedding disaster"
+model = "unsloth/Qwen3-8B-Base-bnb-4bit"
+model_name = "Qwen3 8B"
+intro = "My cousin's wedding was a complete disaster."
+
+[[sentence]]
+text = "The groom arrived riding a"
+
+[[sentence]]
+text = "The bride was allergic to"
+
+[[sentence]]
+text = "The priest was secretly a"
+
+[[sentence]]
+text = "Instead of rings, they exchanged"
+
+[[sentence]]
+text = "The best man lost his"
+
+[[sentence]]
+text = "The cake was shaped like a"
+
+[[sentence]]
+text = "Someone had filled the champagne glasses with"
+
+[[sentence]]
+text = "The photographer only took pictures of the"
+
+[[sentence]]
+text = "My aunt started a fight over a"
+
+[[sentence]]
+text = "The band only knew songs about"
+
+[[sentence]]
+text = "The bride threw her bouquet at a"
+
+[[sentence]]
+text = "For their honeymoon, they are going to live in a"

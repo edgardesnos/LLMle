@@ -1,0 +1,41 @@
+name = "Le spectacle de l'école"
+language = "fr"
+model = "unsloth/Meta-Llama-3.1-8B-bnb-4bit"
+model_name = "Llama 3.1 8B"
+intro = "Le spectacle de fin d'année de l'école a viré au cauchemar."
+
+[[sentence]]
+text = "Mon frère jouait le rôle d'{un/une}"
+
+[[sentence]]
+text = "Son costume était fait de"
+
+[[sentence]]
+text = "Le décor représentait {un/une}"
+
+[[sentence]]
+text = "La maîtresse avait remplacé la musique par des"
+
+[[sentence]]
+text = "Le rideau s'est ouvert sur {un/une}"
+
+[[sentence]]
+text = "Un élève a vomi sur {le/la}"
+
+[[sentence]]
+text = "Dans le public, quelqu'un mangeait {un/une}"
+
+[[sentence]]
+text = "Le loup s'est enfui avec {le/la}"
+
+[[sentence]]
+text = "La directrice est entrée sur scène avec {un/une}"
+
+[[sentence]]
+text = "La sorcière a vraiment jeté un sort à {un/une}"
+
+[[sentence]]
+text = "À l'entracte, on vendait des"
+
+[[sentence]]
+text = "Le public a lancé des"

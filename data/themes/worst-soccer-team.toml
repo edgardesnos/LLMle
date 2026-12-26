@@ -1,0 +1,40 @@
+name = "The worst soccer team"
+model = "unsloth/Meta-Llama-3.1-8B-bnb-4bit"
+model_name = "Llama 3.1 8B"
+intro = "I play for the worst soccer team in the country."
+
+[[sentence]]
+text = "Our goalkeeper is afraid of the"
+
+[[sentence]]
+text = "Our mascot is a"
+
+[[sentence]]
+text = "Our coach used to train"
+
+[[sentence]]
+text = "Our jerseys were made from old"
+
+[[sentence]]
+text = "We lost a match against a team of"
+
+[[sentence]]
+text = "Our star player broke his leg on a"
+
+[[sentence]]
+text = "The field is shared with a herd of"
+
+[[sentence]]
+text = "At halftime, we eat"
+
+[[sentence]]
+text = "The referee showed me a"
+
+[[sentence]]
+text = "We scored our only goal with a"
+
+[[sentence]]
+text = "Our fans throw"
+
+[[sentence]]
+text = "We celebrated our first win with a"

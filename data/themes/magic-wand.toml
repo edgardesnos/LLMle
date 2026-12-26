@@ -1,0 +1,40 @@
+name = "The magic wand"
+model = "unsloth/mistral-7b-v0.3-bnb-4bit"
+model_name = "Mistral 7B"
+intro = "My brother bought a magic wand online, and it really works."
+
+[[sentence]]
+text = "He turned our cat into a"
+
+[[sentence]]
+text = "He made the neighbor's house disappear and left only a"
+
+[[sentence]]
+text = "He wished for a mountain of"
+
+[[sentence]]
+text = "Our teacher now has the head of a"
+
+[[sentence]]
+text = "Our bathtub is full of"
+
+[[sentence]]
+text = "He gave Dad the voice of a"
+
+[[sentence]]
+text = "Every time he sneezes, there is a new"
+
+[[sentence]]
+text = "The instructions were written in"
+
+[[sentence]]
+text = "He tried to fix it with"
+
+[[sentence]]
+text = "He turned himself into a"
+
+[[sentence]]
+text = "To undo the spell, we need the tears of a"
+
+[[sentence]]
+text = "He returned it and got a"

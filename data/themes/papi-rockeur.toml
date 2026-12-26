@@ -1,0 +1,41 @@
+name = "Papi fait du rock"
+language = "fr"
+model = "unsloth/Qwen3-8B-Base-bnb-4bit"
+model_name = "Qwen3 8B"
+intro = "Papi a monté un groupe de rock."
+
+[[sentence]]
+text = "Il joue de la guitare avec {un/une}"
+
+[[sentence]]
+text = "Le batteur est un ancien"
+
+[[sentence]]
+text = "Leur première chanson parle d'{un/une}"
+
+[[sentence]]
+text = "Sur scène, il porte {un/une}"
+
+[[sentence]]
+text = "Il s'est fait tatouer {un/une}"
+
+[[sentence]]
+text = "Ils répètent dans {un/une}"
+
+[[sentence]]
+text = "Ils voyagent dans un vieux"
+
+[[sentence]]
+text = "En plein concert, il a cassé {son/sa}"
+
+[[sentence]]
+text = "Le public leur lance des"
+
+[[sentence]]
+text = "Il a jeté son dentier dans {un/une}"
+
+[[sentence]]
+text = "Leur plus grande fan est une"
+
+[[sentence]]
+text = "Avec l'argent du disque, il s'est acheté {un/une}"

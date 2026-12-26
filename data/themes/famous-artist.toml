@@ -1,0 +1,40 @@
+name = "The accidental artist"
+model = "unsloth/Meta-Llama-3.1-8B-bnb-4bit"
+model_name = "Llama 3.1 8B"
+intro = "I became a famous artist by accident."
+
+[[sentence]]
+text = "It started when I spilled my coffee on a"
+
+[[sentence]]
+text = "My first masterpiece was a painting of a"
+
+[[sentence]]
+text = "I only paint with my"
+
+[[sentence]]
+text = "A museum paid a million dollars for my"
+
+[[sentence]]
+text = "The critics compared me to a"
+
+[[sentence]]
+text = "My second masterpiece was just a"
+
+[[sentence]]
+text = "I told a journalist that I was inspired by"
+
+[[sentence]]
+text = "My biggest fan sent me a"
+
+[[sentence]]
+text = "At my exhibition, someone ate a"
+
+[[sentence]]
+text = "A rich collector hung my painting in his"
+
+[[sentence]]
+text = "My rival makes sculptures out of"
+
+[[sentence]]
+text = "The most expensive work turned out to be a"

@@ -1,0 +1,41 @@
+name = "La météo est folle"
+language = "fr"
+model = "unsloth/Qwen3-8B-Base-bnb-4bit"
+model_name = "Qwen3 8B"
+intro = "Cette semaine, la météo est devenue folle."
+
+[[sentence]]
+text = "Lundi, il a plu des"
+
+[[sentence]]
+text = "Mardi, le vent a emporté notre"
+
+[[sentence]]
+text = "Le brouillard sentait {le/la}"
+
+[[sentence]]
+text = "La foudre est tombée sur {un/une}"
+
+[[sentence]]
+text = "La neige avait un goût de"
+
+[[sentence]]
+text = "La grêle était grosse comme des"
+
+[[sentence]]
+text = "Une tornade a déposé sur le toit {un/une}"
+
+[[sentence]]
+text = "Les gens sortaient avec sur la tête {un/une}"
+
+[[sentence]]
+text = "Au pied de l'arc-en-ciel, j'ai trouvé {un/une}"
+
+[[sentence]]
+text = "Les nuages avaient la forme d'{un/une}"
+
+[[sentence]]
+text = "Le présentateur météo s'est enfui avec {un/une}"
+
+[[sentence]]
+text = "Demain, on attend des averses de"

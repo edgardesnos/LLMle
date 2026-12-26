@@ -1,0 +1,41 @@
+name = "La prof qui voyage dans le temps"
+language = "fr"
+model = "unsloth/Meta-Llama-3.1-8B-bnb-4bit"
+model_name = "Llama 3.1 8B"
+intro = "Ma prof d'histoire a une vraie machine à voyager dans le temps."
+
+[[sentence]]
+text = "Sa machine ressemble à {un/une}"
+
+[[sentence]]
+text = "Elle la fait fonctionner avec {du/de la}"
+
+[[sentence]]
+text = "À Versailles, elle a volé {un/une}"
+
+[[sentence]]
+text = "Elle a appris à Napoléon à jouer aux"
+
+[[sentence]]
+text = "Jeanne d'Arc lui a prêté {son/sa}"
+
+[[sentence]]
+text = "Au Moyen Âge, elle a été poursuivie par {un/une}"
+
+[[sentence]]
+text = "Elle a offert à Cléopâtre {un/une}"
+
+[[sentence]]
+text = "Elle a ramené en classe {un/une}"
+
+[[sentence]]
+text = "Un homme préhistorique a mangé nos"
+
+[[sentence]]
+text = "Pour l'interro, on a dû combattre {un/une}"
+
+[[sentence]]
+text = "En l'an 3000, les gens mangent des"
+
+[[sentence]]
+text = "Depuis son dernier voyage, elle a {un/une}"

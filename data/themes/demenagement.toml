@@ -1,0 +1,41 @@
+name = "Le déménagement"
+language = "fr"
+model = "unsloth/Qwen3-8B-Base-bnb-4bit"
+model_name = "Qwen3 8B"
+intro = "Notre déménagement a tourné à la catastrophe."
+
+[[sentence]]
+text = "Les déménageurs sont arrivés avec {un/une}"
+
+[[sentence]]
+text = "Le camion était déjà rempli de"
+
+[[sentence]]
+text = "Dans l'escalier, ils ont coincé {un/une}"
+
+[[sentence]]
+text = "Papa portait sur son dos {un/une}"
+
+[[sentence]]
+text = "Ils ont oublié dans l'ancien appartement {mon/ma}"
+
+[[sentence]]
+text = "Un carton s'est ouvert et il en est sorti des"
+
+[[sentence]]
+text = "Le piano est tombé sur {un/une}"
+
+[[sentence]]
+text = "Sur l'autoroute, on a perdu {un/une}"
+
+[[sentence]]
+text = "Dans la nouvelle maison, il y avait déjà {un/une}"
+
+[[sentence]]
+text = "Les anciens propriétaires avaient laissé {un/une}"
+
+[[sentence]]
+text = "On a passé la première nuit dans {un/une}"
+
+[[sentence]]
+text = "Les nouveaux voisins nous ont offert {un/une}"

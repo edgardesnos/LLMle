@@ -1,0 +1,41 @@
+name = "La pire colo"
+language = "fr"
+model = "unsloth/mistral-7b-v0.3-bnb-4bit"
+model_name = "Mistral 7B"
+intro = "Mes parents m'ont envoyé dans la pire colonie de vacances de France."
+
+[[sentence]]
+text = "On dormait dans des"
+
+[[sentence]]
+text = "Le directeur était un ancien"
+
+[[sentence]]
+text = "Tous les matins, on nous réveillait avec {un/une}"
+
+[[sentence]]
+text = "Au petit déjeuner, on mangeait des"
+
+[[sentence]]
+text = "Dans le lac, il y avait des"
+
+[[sentence]]
+text = "Mon voisin de lit parlait à {son/sa}"
+
+[[sentence]]
+text = "On nous a appris à fabriquer des"
+
+[[sentence]]
+text = "Pendant la chasse au trésor, on a déterré {un/une}"
+
+[[sentence]]
+text = "Autour du feu, on chantait des chansons sur les"
+
+[[sentence]]
+text = "Un moniteur a été mordu par {un/une}"
+
+[[sentence]]
+text = "Pour nous punir, on nous faisait compter les"
+
+[[sentence]]
+text = "Je suis rentré à la maison avec {un/une}"

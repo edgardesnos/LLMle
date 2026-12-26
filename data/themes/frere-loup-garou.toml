@@ -1,0 +1,41 @@
+name = "Mon frère est un loup-garou"
+language = "fr"
+model = "unsloth/mistral-7b-v0.3-bnb-4bit"
+model_name = "Mistral 7B"
+intro = "Mon frère s'est transformé en loup-garou."
+
+[[sentence]]
+text = "Tout a commencé quand il a mangé {un/une}"
+
+[[sentence]]
+text = "À la pleine lune, il hurle sur {le/la}"
+
+[[sentence]]
+text = "Il a dévoré {mon/ma}"
+
+[[sentence]]
+text = "Il enterre dans le jardin des"
+
+[[sentence]]
+text = "Au lieu des moutons, il chasse les"
+
+[[sentence]]
+text = "Il est tombé amoureux d'une"
+
+[[sentence]]
+text = "Dans sa chambre, il a construit {un/une}"
+
+[[sentence]]
+text = "Le vétérinaire lui a prescrit des"
+
+[[sentence]]
+text = "Il est devenu allergique aux"
+
+[[sentence]]
+text = "À l'école, il a mordu {le/la}"
+
+[[sentence]]
+text = "Pour le calmer, on lui donne {un/une}"
+
+[[sentence]]
+text = "Maman lui a acheté {un/une}"

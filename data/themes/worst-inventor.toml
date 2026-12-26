@@ -1,0 +1,40 @@
+name = "The useless inventor"
+model = "unsloth/Qwen3-8B-Base-bnb-4bit"
+model_name = "Qwen3 8B"
+intro = "My neighbor invents things that nobody needs."
+
+[[sentence]]
+text = "His first invention was an umbrella made of"
+
+[[sentence]]
+text = "He built an alarm clock that throws"
+
+[[sentence]]
+text = "He put wheels on his"
+
+[[sentence]]
+text = "His flying car runs on"
+
+[[sentence]]
+text = "He invented a machine that peels"
+
+[[sentence]]
+text = "He tests everything on his"
+
+[[sentence]]
+text = "His robot can only make"
+
+[[sentence]]
+text = "He crossed a toaster with a"
+
+[[sentence]]
+text = "He blew up the"
+
+[[sentence]]
+text = "His glasses make everyone look like a"
+
+[[sentence]]
+text = "He won a prize for his electric"
+
+[[sentence]]
+text = "The army wants to buy his"

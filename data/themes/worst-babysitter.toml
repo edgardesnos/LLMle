@@ -1,0 +1,40 @@
+name = "The worst babysitter"
+model = "unsloth/mistral-7b-v0.3-bnb-4bit"
+model_name = "Mistral 7B"
+intro = "My parents hired the worst babysitter in the world."
+
+[[sentence]]
+text = "She showed up with a suitcase full of"
+
+[[sentence]]
+text = "For dinner, she cooked us a"
+
+[[sentence]]
+text = "She taught my little brother how to steal a"
+
+[[sentence]]
+text = "She told us a bedtime story about a"
+
+[[sentence]]
+text = "She traded our TV for a"
+
+[[sentence]]
+text = "She let the baby play with a"
+
+[[sentence]]
+text = "She painted the living room with"
+
+[[sentence]]
+text = "She invited over her friend, who was a"
+
+[[sentence]]
+text = "We played hide and seek, and she hid in the"
+
+[[sentence]]
+text = "At midnight, she started digging a hole for her"
+
+[[sentence]]
+text = "When my parents came home, she was wrestling a"
+
+[[sentence]]
+text = "As payment, she asked for a"

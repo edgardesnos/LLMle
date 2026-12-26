@@ -1,0 +1,41 @@
+name = "Le bonhomme de neige"
+language = "fr"
+model = "unsloth/mistral-7b-v0.3-bnb-4bit"
+model_name = "Mistral 7B"
+intro = "Notre bonhomme de neige est devenu vivant."
+
+[[sentence]]
+text = "À la place du nez, il a {un/une}"
+
+[[sentence]]
+text = "Il passe ses journées à parler aux"
+
+[[sentence]]
+text = "Il se nourrit uniquement de"
+
+[[sentence]]
+text = "Il a très peur des"
+
+[[sentence]]
+text = "Il est tombé amoureux d'{un/une}"
+
+[[sentence]]
+text = "Il a volé à papa {son/sa}"
+
+[[sentence]]
+text = "Il se bat tous les jours avec {le/la}"
+
+[[sentence]]
+text = "Il dort dans {le/la}"
+
+[[sentence]]
+text = "Il rêve de devenir"
+
+[[sentence]]
+text = "Ma sœur lui a tricoté {un/une}"
+
+[[sentence]]
+text = "Au printemps, on l'a caché dans {un/une}"
+
+[[sentence]]
+text = "Il nous a laissé en souvenir {un/une}"

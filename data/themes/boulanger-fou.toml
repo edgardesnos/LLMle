@@ -1,0 +1,41 @@
+name = "Le boulanger fou"
+language = "fr"
+model = "unsloth/mistral-7b-v0.3-bnb-4bit"
+model_name = "Mistral 7B"
+intro = "Le nouveau boulanger du village est complètement fou."
+
+[[sentence]]
+text = "Ses croissants ont un goût de"
+
+[[sentence]]
+text = "Dans sa farine, il met des"
+
+[[sentence]]
+text = "Il pétrit la pâte avec {un/une}"
+
+[[sentence]]
+text = "Ses baguettes sont dures comme des"
+
+[[sentence]]
+text = "Il a sculpté en pain {un/une}"
+
+[[sentence]]
+text = "Dans ma brioche, j'ai trouvé {un/une}"
+
+[[sentence]]
+text = "Il fait cuire ses tartes dans {un/une}"
+
+[[sentence]]
+text = "Il ne parle qu'à {son/sa}"
+
+[[sentence]]
+text = "Au lieu de la monnaie, il rend des"
+
+[[sentence]]
+text = "Le dimanche, il vend des"
+
+[[sentence]]
+text = "Il est fâché à mort avec {le/la}"
+
+[[sentence]]
+text = "Il a gagné la médaille du meilleur"

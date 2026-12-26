@@ -1,0 +1,41 @@
+name = "Le permis de conduire"
+language = "fr"
+model = "unsloth/Meta-Llama-3.1-8B-bnb-4bit"
+model_name = "Llama 3.1 8B"
+intro = "J'ai passé mon permis avec un inspecteur très bizarre."
+
+[[sentence]]
+text = "À la place du volant, il y avait {un/une}"
+
+[[sentence]]
+text = "L'inspecteur portait {un/une}"
+
+[[sentence]]
+text = "Sur la banquette arrière, il y avait {un/une}"
+
+[[sentence]]
+text = "Il m'a demandé de suivre {un/une}"
+
+[[sentence]]
+text = "J'ai dû me garer entre deux"
+
+[[sentence]]
+text = "Au rond-point, j'ai évité {un/une}"
+
+[[sentence]]
+text = "Le GPS avait la voix d'{un/une}"
+
+[[sentence]]
+text = "Dans la boîte à gants, j'ai trouvé {un/une}"
+
+[[sentence]]
+text = "Il m'a fait klaxonner devant {un/une}"
+
+[[sentence]]
+text = "J'ai fini ma course dans {un/une}"
+
+[[sentence]]
+text = "Le policier a confisqué {mon/ma}"
+
+[[sentence]]
+text = "À la place du permis, il m'a donné {un/une}"

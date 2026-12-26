@@ -1,0 +1,40 @@
+name = "The worst news channel"
+model = "unsloth/mistral-7b-v0.3-bnb-4bit"
+model_name = "Mistral 7B"
+intro = "I work for the worst news channel in the country."
+
+[[sentence]]
+text = "Our news anchor is a"
+
+[[sentence]]
+text = "Our top story today was about a missing"
+
+[[sentence]]
+text = "Our helicopter is really just a"
+
+[[sentence]]
+text = "We interviewed a man who married a"
+
+[[sentence]]
+text = "The weather report is done by a"
+
+[[sentence]]
+text = "Our studio is in a former"
+
+[[sentence]]
+text = "We only cover wars between"
+
+[[sentence]]
+text = "Our sports expert has never seen a"
+
+[[sentence]]
+text = "Live on air, somebody threw a"
+
+[[sentence]]
+text = "We accidentally announced the death of the"
+
+[[sentence]]
+text = "Our only viewer is a"
+
+[[sentence]]
+text = "Tonight, we have an exclusive interview with a"

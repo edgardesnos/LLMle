@@ -1,0 +1,40 @@
+name = "The living snowman"
+model = "unsloth/mistral-7b-v0.3-bnb-4bit"
+model_name = "Mistral 7B"
+intro = "The snowman in our garden came to life."
+
+[[sentence]]
+text = "Instead of a carrot, his nose is a"
+
+[[sentence]]
+text = "He told us he was a"
+
+[[sentence]]
+text = "He is terrified of"
+
+[[sentence]]
+text = "The first thing he asked for was a"
+
+[[sentence]]
+text = "He moved into our"
+
+[[sentence]]
+text = "He eats nothing but"
+
+[[sentence]]
+text = "He got into a fight with a"
+
+[[sentence]]
+text = "He proposed to the"
+
+[[sentence]]
+text = "My sister taught him to play the"
+
+[[sentence]]
+text = "He borrowed my dad's"
+
+[[sentence]]
+text = "In April, we had to hide him in a"
+
+[[sentence]]
+text = "All he left behind was a"

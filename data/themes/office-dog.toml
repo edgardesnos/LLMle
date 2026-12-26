@@ -1,0 +1,40 @@
+name = "The dog with a job"
+model = "unsloth/Meta-Llama-3.1-8B-bnb-4bit"
+model_name = "Llama 3.1 8B"
+intro = "My dog got a job at a big company."
+
+[[sentence]]
+text = "At the interview, he shook hands with the"
+
+[[sentence]]
+text = "He goes to work wearing a"
+
+[[sentence]]
+text = "His boss is a"
+
+[[sentence]]
+text = "He buried the reports under the"
+
+[[sentence]]
+text = "In meetings, he always barks at the"
+
+[[sentence]]
+text = "He keeps a photo of a"
+
+[[sentence]]
+text = "He bit the"
+
+[[sentence]]
+text = "He gets paid in"
+
+[[sentence]]
+text = "He was promoted after he caught a"
+
+[[sentence]]
+text = "He shares his office with a"
+
+[[sentence]]
+text = "At the office party, he drank the"
+
+[[sentence]]
+text = "Now he drives a"

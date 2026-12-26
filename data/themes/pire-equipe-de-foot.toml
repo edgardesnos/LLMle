@@ -1,0 +1,41 @@
+name = "La pire équipe de foot"
+language = "fr"
+model = "unsloth/Qwen3-8B-Base-bnb-4bit"
+model_name = "Qwen3 8B"
+intro = "Je joue dans la pire équipe de foot de France."
+
+[[sentence]]
+text = "Notre gardien a peur des"
+
+[[sentence]]
+text = "Notre entraîneur est un ancien"
+
+[[sentence]]
+text = "Notre mascotte est {un/une}"
+
+[[sentence]]
+text = "On s'entraîne dans {un/une}"
+
+[[sentence]]
+text = "Nos maillots ont été cousus par {un/une}"
+
+[[sentence]]
+text = "On a perdu contre une équipe de"
+
+[[sentence]]
+text = "Notre meilleur joueur s'est blessé avec {un/une}"
+
+[[sentence]]
+text = "À la mi-temps, on mange des"
+
+[[sentence]]
+text = "Sur le terrain, il y a toujours {un/une}"
+
+[[sentence]]
+text = "L'arbitre m'a donné un coup de"
+
+[[sentence]]
+text = "On a marqué notre seul but grâce à {un/une}"
+
+[[sentence]]
+text = "Pour fêter ça, on a mangé {un/une}"

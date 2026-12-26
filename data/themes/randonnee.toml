@@ -1,0 +1,41 @@
+name = "La randonnée"
+language = "fr"
+model = "unsloth/Qwen3-8B-Base-bnb-4bit"
+model_name = "Qwen3 8B"
+intro = "Notre randonnée en montagne a très mal tourné."
+
+[[sentence]]
+text = "Notre guide était un ancien"
+
+[[sentence]]
+text = "Papa avait mis dans son sac {un/une}"
+
+[[sentence]]
+text = "À la place de la carte, on avait {un/une}"
+
+[[sentence]]
+text = "On a suivi les traces d'{un/une}"
+
+[[sentence]]
+text = "Pour traverser la rivière, on a utilisé {un/une}"
+
+[[sentence]]
+text = "Une marmotte a volé notre"
+
+[[sentence]]
+text = "Au sommet, il y avait {un/une}"
+
+[[sentence]]
+text = "On a pique-niqué avec des"
+
+[[sentence]]
+text = "Mon frère est tombé dans {un/une}"
+
+[[sentence]]
+text = "On a dormi dans la grotte d'{un/une}"
+
+[[sentence]]
+text = "Les secours sont arrivés en"
+
+[[sentence]]
+text = "Au refuge, on nous a servi {du/de la}"

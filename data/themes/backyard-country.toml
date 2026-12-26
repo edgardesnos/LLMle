@@ -1,0 +1,40 @@
+name = "Our own country"
+model = "unsloth/mistral-7b-v0.3-bnb-4bit"
+model_name = "Mistral 7B"
+intro = "We started our own country in the backyard."
+
+[[sentence]]
+text = "On our flag, there is a"
+
+[[sentence]]
+text = "Our king is a"
+
+[[sentence]]
+text = "Our national dish is"
+
+[[sentence]]
+text = "Our currency is"
+
+[[sentence]]
+text = "Our army has one tank and a"
+
+[[sentence]]
+text = "The border is guarded by a"
+
+[[sentence]]
+text = "Everyone has to wear a"
+
+[[sentence]]
+text = "We declared war on the"
+
+[[sentence]]
+text = "Our first law forbids"
+
+[[sentence]]
+text = "Our spies stole the neighbor's"
+
+[[sentence]]
+text = "Our national anthem is played on a"
+
+[[sentence]]
+text = "In the end, we were invaded by"

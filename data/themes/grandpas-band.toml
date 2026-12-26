@@ -1,0 +1,40 @@
+name = "Grandpa's metal band"
+model = "unsloth/Qwen3-8B-Base-bnb-4bit"
+model_name = "Qwen3 8B"
+intro = "Grandpa started a heavy metal band."
+
+[[sentence]]
+text = "The drummer is his"
+
+[[sentence]]
+text = "He plays guitar with his"
+
+[[sentence]]
+text = "Their first song was about"
+
+[[sentence]]
+text = "On stage, he wears a leather"
+
+[[sentence]]
+text = "He got a tattoo of a"
+
+[[sentence]]
+text = "They travel in an old"
+
+[[sentence]]
+text = "During the concert, he smashed his"
+
+[[sentence]]
+text = "He bit the head off a"
+
+[[sentence]]
+text = "Their biggest fan is a"
+
+[[sentence]]
+text = "He threw his false teeth into the"
+
+[[sentence]]
+text = "The hotel banned them because of a"
+
+[[sentence]]
+text = "For their album cover, they posed with a"

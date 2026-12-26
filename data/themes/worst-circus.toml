@@ -1,0 +1,40 @@
+name = "The worst circus"
+model = "unsloth/Meta-Llama-3.1-8B-bnb-4bit"
+model_name = "Llama 3.1 8B"
+intro = "The worst circus in the world came to town."
+
+[[sentence]]
+text = "Instead of lions, they had"
+
+[[sentence]]
+text = "The clown was crying about his"
+
+[[sentence]]
+text = "The strongest man in the world couldn't lift a"
+
+[[sentence]]
+text = "The magician made my watch turn into a"
+
+[[sentence]]
+text = "The acrobat fell into a"
+
+[[sentence]]
+text = "The human cannonball landed in the"
+
+[[sentence]]
+text = "The elephant was just two men in a"
+
+[[sentence]]
+text = "The juggler threw a"
+
+[[sentence]]
+text = "The bearded lady got engaged to a"
+
+[[sentence]]
+text = "At intermission, they sold us"
+
+[[sentence]]
+text = "The trapeze was held together with"
+
+[[sentence]]
+text = "For the grand finale, they set fire to a"

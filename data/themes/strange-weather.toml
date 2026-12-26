@@ -1,0 +1,40 @@
+name = "The strangest weather"
+model = "unsloth/mistral-7b-v0.3-bnb-4bit"
+model_name = "Mistral 7B"
+intro = "The weather has been very strange this week."
+
+[[sentence]]
+text = "On Monday, the sky was full of"
+
+[[sentence]]
+text = "On Tuesday, the wind blew away our"
+
+[[sentence]]
+text = "The fog smelled like"
+
+[[sentence]]
+text = "Lightning struck my neighbor's"
+
+[[sentence]]
+text = "The snow tasted like"
+
+[[sentence]]
+text = "The clouds were shaped like"
+
+[[sentence]]
+text = "A tornado dropped a cow on the"
+
+[[sentence]]
+text = "Everyone went to work with a giant"
+
+[[sentence]]
+text = "The weatherman was replaced by a"
+
+[[sentence]]
+text = "The hail was the size of a"
+
+[[sentence]]
+text = "The rainbow ended in our"
+
+[[sentence]]
+text = "Tomorrow, they expect showers of"

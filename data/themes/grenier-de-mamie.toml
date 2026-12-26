@@ -1,0 +1,41 @@
+name = "Le grenier de mamie"
+language = "fr"
+model = "unsloth/Qwen3-8B-Base-bnb-4bit"
+model_name = "Qwen3 8B"
+intro = "On a trouvé des choses étranges dans le grenier de mamie."
+
+[[sentence]]
+text = "La porte était gardée par {un/une}"
+
+[[sentence]]
+text = "Dans la première malle, il y avait {un/une}"
+
+[[sentence]]
+text = "Mamie y cachait sa collection de"
+
+[[sentence]]
+text = "Sur une vieille photo, elle embrassait {un/une}"
+
+[[sentence]]
+text = "Au plafond pendait {un/une}"
+
+[[sentence]]
+text = "Dans un bocal flottait {un/une}"
+
+[[sentence]]
+text = "Une famille de souris vivait dans {un/une}"
+
+[[sentence]]
+text = "Papi y fabriquait en secret des"
+
+[[sentence]]
+text = "Le vieux miroir montrait {un/une}"
+
+[[sentence]]
+text = "Un squelette portait encore {son/sa}"
+
+[[sentence]]
+text = "Au fond, on a découvert le plan d'{un/une}"
+
+[[sentence]]
+text = "Mamie nous a interdit de toucher à {son/sa}"

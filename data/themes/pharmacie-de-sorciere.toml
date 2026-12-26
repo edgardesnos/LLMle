@@ -1,0 +1,41 @@
+name = "La pharmacie de la sorcière"
+language = "fr"
+model = "unsloth/Qwen3-8B-Base-bnb-4bit"
+model_name = "Qwen3 8B"
+intro = "Une sorcière a ouvert une pharmacie dans ma rue."
+
+[[sentence]]
+text = "Contre le rhume, elle conseille de manger {un/une}"
+
+[[sentence]]
+text = "Ses sirops ont un goût de"
+
+[[sentence]]
+text = "Son assistant est {un/une}"
+
+[[sentence]]
+text = "Pour mon mal de dos, elle m'a donné {un/une}"
+
+[[sentence]]
+text = "Sur le comptoir dort {un/une}"
+
+[[sentence]]
+text = "Son dentifrice fait pousser des"
+
+[[sentence]]
+text = "Elle a transformé le facteur en"
+
+[[sentence]]
+text = "Ses pansements sont faits avec des"
+
+[[sentence]]
+text = "Elle prend la température avec {un/une}"
+
+[[sentence]]
+text = "Un client est reparti avec la voix d'{un/une}"
+
+[[sentence]]
+text = "Elle livre les médicaments à dos de"
+
+[[sentence]]
+text = "Elle range les ordonnances dans {un/une}"

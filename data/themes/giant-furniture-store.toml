@@ -1,0 +1,40 @@
+name = "Lost in the furniture store"
+model = "unsloth/Meta-Llama-3.1-8B-bnb-4bit"
+model_name = "Llama 3.1 8B"
+intro = "We got lost in the biggest furniture store in the world."
+
+[[sentence]]
+text = "We only went there to buy a"
+
+[[sentence]]
+text = "After three hours, we found a family living in a"
+
+[[sentence]]
+text = "We asked for directions, but the salesman was a"
+
+[[sentence]]
+text = "To find our way back, we left a trail of"
+
+[[sentence]]
+text = "We slept in a"
+
+[[sentence]]
+text = "For dinner, we had to eat our"
+
+[[sentence]]
+text = "A tribe of lost customers worshipped a"
+
+[[sentence]]
+text = "Dad tried to build a boat out of"
+
+[[sentence]]
+text = "We were attacked by a"
+
+[[sentence]]
+text = "The way out was hidden behind a"
+
+[[sentence]]
+text = "At the checkout, they charged us for a"
+
+[[sentence]]
+text = "When we got home, one piece was missing from the"

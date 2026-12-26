@@ -1,0 +1,40 @@
+name = "The strange garage sale"
+model = "unsloth/mistral-7b-v0.3-bnb-4bit"
+model_name = "Mistral 7B"
+intro = "My neighbors held a very strange garage sale."
+
+[[sentence]]
+text = "On the first table, there was a stuffed"
+
+[[sentence]]
+text = "They were selling their own"
+
+[[sentence]]
+text = "An old lady bought a box full of"
+
+[[sentence]]
+text = "For one dollar, I got a slightly used"
+
+[[sentence]]
+text = "Inside an old piano, there was a"
+
+[[sentence]]
+text = "Two old men were arm wrestling for a"
+
+[[sentence]]
+text = "They swore that the lamp contained a"
+
+[[sentence]]
+text = "Grandpa's ashes were next to the"
+
+[[sentence]]
+text = "A child traded his sister for a"
+
+[[sentence]]
+text = "The painting was hiding a"
+
+[[sentence]]
+text = "I went home with a"
+
+[[sentence]]
+text = "At the bottom of the box, I found my own"

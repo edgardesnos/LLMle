@@ -1,0 +1,40 @@
+name = "The retired supervillain"
+model = "unsloth/Qwen3-8B-Base-bnb-4bit"
+model_name = "Qwen3 8B"
+intro = "My new neighbor used to be a supervillain."
+
+[[sentence]]
+text = "He once tried to steal the"
+
+[[sentence]]
+text = "His garage is guarded by a"
+
+[[sentence]]
+text = "He waters his plants with"
+
+[[sentence]]
+text = "He still wears his old"
+
+[[sentence]]
+text = "His evil laugh scares the"
+
+[[sentence]]
+text = "He built a death ray to kill the"
+
+[[sentence]]
+text = "His old partner in crime was a"
+
+[[sentence]]
+text = "He lost his left hand to a"
+
+[[sentence]]
+text = "He invited us over for tea and"
+
+[[sentence]]
+text = "Now his only enemy is the"
+
+[[sentence]]
+text = "He keeps a secret button under his"
+
+[[sentence]]
+text = "On Sundays, he takes over the"

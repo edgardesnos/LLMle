@@ -1,0 +1,41 @@
+name = "Le parrain est un poisson rouge"
+language = "fr"
+model = "unsloth/mistral-7b-v0.3-bnb-4bit"
+model_name = "Mistral 7B"
+intro = "Mon poisson rouge dirige une organisation criminelle."
+
+[[sentence]]
+text = "Son bras droit est {un/une}"
+
+[[sentence]]
+text = "Il cache son argent dans {un/une}"
+
+[[sentence]]
+text = "Il communique avec ses hommes grâce à {un/une}"
+
+[[sentence]]
+text = "Il fume des"
+
+[[sentence]]
+text = "Il a fait disparaître le chat {du/de la}"
+
+[[sentence]]
+text = "Il fait du trafic de"
+
+[[sentence]]
+text = "Son pire ennemi est {un/une}"
+
+[[sentence]]
+text = "La police a caché un micro dans {un/une}"
+
+[[sentence]]
+text = "Son bocal est protégé par {un/une}"
+
+[[sentence]]
+text = "Pour mon anniversaire, il a fait voler {un/une}"
+
+[[sentence]]
+text = "Un témoin a été retrouvé dans {un/une}"
+
+[[sentence]]
+text = "S'il va en prison, il emportera {son/sa}"

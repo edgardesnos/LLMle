@@ -1,0 +1,40 @@
+name = "The clumsy knight"
+model = "unsloth/mistral-7b-v0.3-bnb-4bit"
+model_name = "Mistral 7B"
+intro = "The clumsiest knight in the kingdom is off to save a princess."
+
+[[sentence]]
+text = "He forgot his sword, so he fights with a"
+
+[[sentence]]
+text = "His horse is actually a"
+
+[[sentence]]
+text = "His armor is made of"
+
+[[sentence]]
+text = "On his shield, there is a picture of a"
+
+[[sentence]]
+text = "He got lost and ended up in a"
+
+[[sentence]]
+text = "He bravely attacked a"
+
+[[sentence]]
+text = "The old wizard turned him into a"
+
+[[sentence]]
+text = "The dragon was guarding a"
+
+[[sentence]]
+text = "He defeated the dragon with a"
+
+[[sentence]]
+text = "He climbed the tower with a rope made of"
+
+[[sentence]]
+text = "The princess hit him with a"
+
+[[sentence]]
+text = "In the end, she ran off with a"

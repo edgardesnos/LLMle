@@ -1,0 +1,40 @@
+name = "The pigeon gang"
+model = "unsloth/Qwen3-8B-Base-bnb-4bit"
+model_name = "Qwen3 8B"
+intro = "The pigeons in our city have formed a gang."
+
+[[sentence]]
+text = "Their leader is a"
+
+[[sentence]]
+text = "They wear tiny"
+
+[[sentence]]
+text = "Their headquarters is in an old"
+
+[[sentence]]
+text = "They robbed a"
+
+[[sentence]]
+text = "They only accept payment in"
+
+[[sentence]]
+text = "They kidnapped the mayor's"
+
+[[sentence]]
+text = "Their worst enemies are the"
+
+[[sentence]]
+text = "They left a dead fish on my"
+
+[[sentence]]
+text = "The police tried to catch them with a"
+
+[[sentence]]
+text = "They have a tattoo of a"
+
+[[sentence]]
+text = "A swan betrayed them for a"
+
+[[sentence]]
+text = "To get my bike back, I had to give them a"

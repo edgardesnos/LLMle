@@ -1,0 +1,40 @@
+name = "The school trip"
+model = "unsloth/Qwen3-8B-Base-bnb-4bit"
+model_name = "Qwen3 8B"
+intro = "Our school trip went wrong before we even left."
+
+[[sentence]]
+text = "Our bus driver was a"
+
+[[sentence]]
+text = "Our teacher had only packed a"
+
+[[sentence]]
+text = "By noon, we had already lost a"
+
+[[sentence]]
+text = "We stopped to have lunch in a"
+
+[[sentence]]
+text = "One of the boys brought his pet"
+
+[[sentence]]
+text = "The museum guide kept talking about his"
+
+[[sentence]]
+text = "Someone put chewing gum on a priceless"
+
+[[sentence]]
+text = "Emma got her head stuck in a"
+
+[[sentence]]
+text = "The gift shop only sold"
+
+[[sentence]]
+text = "Our teacher ran away with a"
+
+[[sentence]]
+text = "On the way back, we were chased by a"
+
+[[sentence]]
+text = "Next year, they are taking us to a"

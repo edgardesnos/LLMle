@@ -1,0 +1,40 @@
+name = "The family reunion"
+model = "unsloth/Qwen3-8B-Base-bnb-4bit"
+model_name = "Qwen3 8B"
+intro = "Our family reunion gets worse every year."
+
+[[sentence]]
+text = "Uncle Bob brought his new"
+
+[[sentence]]
+text = "Grandpa fell asleep in the"
+
+[[sentence]]
+text = "My cousin announced that she is marrying a"
+
+[[sentence]]
+text = "Aunt Linda's famous salad was made of"
+
+[[sentence]]
+text = "The twins had buried Grandma's"
+
+[[sentence]]
+text = "We played baseball with a"
+
+[[sentence]]
+text = "The family photo was ruined by a"
+
+[[sentence]]
+text = "Dad burned the"
+
+[[sentence]]
+text = "Somebody had invited a"
+
+[[sentence]]
+text = "My uncle still believes in"
+
+[[sentence]]
+text = "We found out that we are all descended from a"
+
+[[sentence]]
+text = "Next year, we are meeting in a"

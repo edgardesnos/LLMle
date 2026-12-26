@@ -1,0 +1,41 @@
+name = "Le pire coiffeur"
+language = "fr"
+model = "unsloth/Qwen3-8B-Base-bnb-4bit"
+model_name = "Qwen3 8B"
+intro = "Je suis allé chez le pire coiffeur de la ville."
+
+[[sentence]]
+text = "Il coupe les cheveux avec {un/une}"
+
+[[sentence]]
+text = "Dans la salle d'attente, il y avait {un/une}"
+
+[[sentence]]
+text = "Ses ciseaux sentaient {le/la}"
+
+[[sentence]]
+text = "Il m'a lavé les cheveux avec {du/de la}"
+
+[[sentence]]
+text = "Il m'a raconté la vie de {son/sa}"
+
+[[sentence]]
+text = "Dans mes cheveux, il a trouvé {un/une}"
+
+[[sentence]]
+text = "La cliente d'à côté ressemblait à {un/une}"
+
+[[sentence]]
+text = "Sur le mur, il avait accroché le portrait d'{un/une}"
+
+[[sentence]]
+text = "Pour cacher les dégâts, il m'a mis {un/une}"
+
+[[sentence]]
+text = "Maintenant, j'ai la tête d'{un/une}"
+
+[[sentence]]
+text = "En partant, il m'a offert {un/une}"
+
+[[sentence]]
+text = "Avec mes cheveux, il va fabriquer {un/une}"

@@ -1,0 +1,40 @@
+name = "The fishing trip"
+model = "unsloth/Meta-Llama-3.1-8B-bnb-4bit"
+model_name = "Llama 3.1 8B"
+intro = "Dad took us on the worst fishing trip ever."
+
+[[sentence]]
+text = "He had forgotten the fishing rods, so we used"
+
+[[sentence]]
+text = "Our boat used to be a"
+
+[[sentence]]
+text = "Our bait was a piece of"
+
+[[sentence]]
+text = "The first thing I caught was a"
+
+[[sentence]]
+text = "Dad got into a staring contest with a"
+
+[[sentence]]
+text = "A seagull flew off with my"
+
+[[sentence]]
+text = "In the belly of the fish, there was a"
+
+[[sentence]]
+text = "We rowed back to shore with a"
+
+[[sentence]]
+text = "The lake monster turned out to be a"
+
+[[sentence]]
+text = "My sister pushed the anchor through the"
+
+[[sentence]]
+text = "We ate nothing all day but"
+
+[[sentence]]
+text = "Dad still tells everyone that he caught a"

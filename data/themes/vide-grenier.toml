@@ -1,0 +1,41 @@
+name = "Le vide-grenier"
+language = "fr"
+model = "unsloth/mistral-7b-v0.3-bnb-4bit"
+model_name = "Mistral 7B"
+intro = "Au vide-grenier du village, on trouve vraiment n'importe quoi."
+
+[[sentence]]
+text = "Une dame vendait une boîte pleine de"
+
+[[sentence]]
+text = "Pour un euro, j'ai acheté {un/une}"
+
+[[sentence]]
+text = "Dans une boîte à chaussures, il y avait {un/une}"
+
+[[sentence]]
+text = "Le maire essayait de vendre {son/sa}"
+
+[[sentence]]
+text = "Deux mamies se battaient pour {un/une}"
+
+[[sentence]]
+text = "Un enfant a échangé sa sœur contre {un/une}"
+
+[[sentence]]
+text = "Dans la vieille armoire vivait {un/une}"
+
+[[sentence]]
+text = "Le vase contenait encore les"
+
+[[sentence]]
+text = "Un monsieur m'a juré que c'était la vraie moustache d'{un/une}"
+
+[[sentence]]
+text = "Derrière le tableau, j'ai découvert {un/une}"
+
+[[sentence]]
+text = "Papa est reparti avec {un/une}"
+
+[[sentence]]
+text = "Le soir, il ne restait plus que des"

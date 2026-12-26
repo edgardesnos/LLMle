@@ -1,0 +1,41 @@
+name = "La nuit au supermarché"
+language = "fr"
+model = "unsloth/mistral-7b-v0.3-bnb-4bit"
+model_name = "Mistral 7B"
+intro = "Je me suis retrouvé enfermé toute une nuit dans un supermarché."
+
+[[sentence]]
+text = "J'étais seulement venu acheter {un/une}"
+
+[[sentence]]
+text = "J'ai dormi sur un tas de"
+
+[[sentence]]
+text = "Au rayon poissonnerie, il restait {un/une}"
+
+[[sentence]]
+text = "Le vigile était amoureux d'{un/une}"
+
+[[sentence]]
+text = "J'ai construit une cabane avec des"
+
+[[sentence]]
+text = "À minuit, j'ai entendu {un/une}"
+
+[[sentence]]
+text = "J'ai fait la course en caddie contre {un/une}"
+
+[[sentence]]
+text = "Pour le dîner, j'ai ouvert une boîte de"
+
+[[sentence]]
+text = "Dans le congélateur, il y avait {un/une}"
+
+[[sentence]]
+text = "Je me suis battu avec {un/une}"
+
+[[sentence]]
+text = "Au matin, on m'a retrouvé déguisé en"
+
+[[sentence]]
+text = "À la caisse, on m'a fait payer {un/une}"

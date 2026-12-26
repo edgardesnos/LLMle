@@ -1,0 +1,40 @@
+name = "The talking toaster"
+model = "unsloth/Meta-Llama-3.1-8B-bnb-4bit"
+model_name = "Llama 3.1 8B"
+intro = "My toaster has started talking to me."
+
+[[sentence]]
+text = "It says that it used to be a"
+
+[[sentence]]
+text = "It refuses to toast anything but"
+
+[[sentence]]
+text = "It is in love with the"
+
+[[sentence]]
+text = "It is afraid of the"
+
+[[sentence]]
+text = "It calls me its"
+
+[[sentence]]
+text = "Every morning, it sings about"
+
+[[sentence]]
+text = "It told my mother that I am a"
+
+[[sentence]]
+text = "It started a union with the"
+
+[[sentence]]
+text = "It wants to become a famous"
+
+[[sentence]]
+text = "It ordered itself a"
+
+[[sentence]]
+text = "Last night, it set fire to the"
+
+[[sentence]]
+text = "I tried to replace it with a"

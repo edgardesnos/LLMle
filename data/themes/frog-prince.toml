@@ -1,0 +1,40 @@
+name = "The frog prince"
+model = "unsloth/Qwen3-8B-Base-bnb-4bit"
+model_name = "Qwen3 8B"
+intro = "I kissed a frog, and it was a mistake."
+
+[[sentence]]
+text = "Instead of a prince, he turned into a"
+
+[[sentence]]
+text = "He hides dead flies in my"
+
+[[sentence]]
+text = "His castle was just a"
+
+[[sentence]]
+text = "He introduced me to his mother, a"
+
+[[sentence]]
+text = "He sleeps in the"
+
+[[sentence]]
+text = "He proposed with a ring made of"
+
+[[sentence]]
+text = "Our first dance was interrupted by a"
+
+[[sentence]]
+text = "He spent all my money on"
+
+[[sentence]]
+text = "His evil stepmother cursed my"
+
+[[sentence]]
+text = "He is jealous of the"
+
+[[sentence]]
+text = "I tried to turn him back with a"
+
+[[sentence]]
+text = "Next time, I will kiss a"

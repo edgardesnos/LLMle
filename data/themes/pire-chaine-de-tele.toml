@@ -1,0 +1,41 @@
+name = "La pire chaîne de télé"
+language = "fr"
+model = "unsloth/Meta-Llama-3.1-8B-bnb-4bit"
+model_name = "Llama 3.1 8B"
+intro = "Je travaille pour la pire chaîne de télé du pays."
+
+[[sentence]]
+text = "Notre présentateur vedette est {un/une}"
+
+[[sentence]]
+text = "Nos studios sont installés dans {un/une}"
+
+[[sentence]]
+text = "La météo est présentée par {un/une}"
+
+[[sentence]]
+text = "Hier, on a interviewé {un/une}"
+
+[[sentence]]
+text = "Notre jeu le plus célèbre fait gagner {un/une}"
+
+[[sentence]]
+text = "En direct, un invité a avalé {un/une}"
+
+[[sentence]]
+text = "Notre caméra est en fait {un/une}"
+
+[[sentence]]
+text = "Notre série raconte l'amour entre un boucher et {un/une}"
+
+[[sentence]]
+text = "Dans notre émission de cuisine, on prépare des"
+
+[[sentence]]
+text = "Toutes nos publicités vendent des"
+
+[[sentence]]
+text = "Notre seul téléspectateur est {un/une}"
+
+[[sentence]]
+text = "Le patron nous paie en"

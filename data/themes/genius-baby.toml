@@ -1,0 +1,40 @@
+name = "The genius baby"
+model = "unsloth/Qwen3-8B-Base-bnb-4bit"
+model_name = "Qwen3 8B"
+intro = "My baby brother is secretly a genius."
+
+[[sentence]]
+text = "His first word was"
+
+[[sentence]]
+text = "In his crib, he is building a"
+
+[[sentence]]
+text = "He plays chess against the"
+
+[[sentence]]
+text = "He writes letters to the"
+
+[[sentence]]
+text = "He turned his stroller into a"
+
+[[sentence]]
+text = "He fired his"
+
+[[sentence]]
+text = "He hides his plans in his"
+
+[[sentence]]
+text = "He drinks his milk from a"
+
+[[sentence]]
+text = "He sold our house to a"
+
+[[sentence]]
+text = "At daycare, he leads an army of"
+
+[[sentence]]
+text = "His teddy bear is actually a"
+
+[[sentence]]
+text = "By next year, he wants to own a"

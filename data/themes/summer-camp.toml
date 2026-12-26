@@ -1,0 +1,40 @@
+name = "The worst summer camp"
+model = "unsloth/mistral-7b-v0.3-bnb-4bit"
+model_name = "Mistral 7B"
+intro = "My parents sent me to the worst summer camp in the country."
+
+[[sentence]]
+text = "Our cabin was built out of"
+
+[[sentence]]
+text = "I shared my bunk bed with a"
+
+[[sentence]]
+text = "Every meal was a different kind of"
+
+[[sentence]]
+text = "The lake was full of"
+
+[[sentence]]
+text = "The camp counselor used to be a"
+
+[[sentence]]
+text = "In arts and crafts, we made our own"
+
+[[sentence]]
+text = "At night, we could hear a"
+
+[[sentence]]
+text = "We sang songs about"
+
+[[sentence]]
+text = "The nurse treated everything with"
+
+[[sentence]]
+text = "For the treasure hunt, we had to find a"
+
+[[sentence]]
+text = "A bear came and stole our"
+
+[[sentence]]
+text = "I won a medal for my"

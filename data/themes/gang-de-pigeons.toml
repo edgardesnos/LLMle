@@ -1,0 +1,41 @@
+name = "Le gang des pigeons"
+language = "fr"
+model = "unsloth/Meta-Llama-3.1-8B-bnb-4bit"
+model_name = "Llama 3.1 8B"
+intro = "Les pigeons de Paris ont formé un gang."
+
+[[sentence]]
+text = "Leur chef est un ancien"
+
+[[sentence]]
+text = "Leur quartier général est caché dans {un/une}"
+
+[[sentence]]
+text = "Ils portent tous {un/une}"
+
+[[sentence]]
+text = "Ils ont cambriolé {un/une}"
+
+[[sentence]]
+text = "Aux touristes, ils volent les"
+
+[[sentence]]
+text = "Ils se font payer en"
+
+[[sentence]]
+text = "Ils ont enlevé le chien d'{un/une}"
+
+[[sentence]]
+text = "Leurs pires ennemis sont les"
+
+[[sentence]]
+text = "Sur la tour Eiffel, ils ont accroché {un/une}"
+
+[[sentence]]
+text = "La police a essayé de les attraper avec {un/une}"
+
+[[sentence]]
+text = "Un moineau les a trahis pour {un/une}"
+
+[[sentence]]
+text = "Ils contrôlent maintenant tout le trafic de"

@@ -1,0 +1,40 @@
+name = "The driving test"
+model = "unsloth/Meta-Llama-3.1-8B-bnb-4bit"
+model_name = "Llama 3.1 8B"
+intro = "I took my driving test with a very strange examiner."
+
+[[sentence]]
+text = "The car was painted to look like a"
+
+[[sentence]]
+text = "The examiner was wearing a"
+
+[[sentence]]
+text = "In the back seat, there was a"
+
+[[sentence]]
+text = "Instead of a steering wheel, there was a"
+
+[[sentence]]
+text = "He told me to turn left at the"
+
+[[sentence]]
+text = "I had to parallel park between two"
+
+[[sentence]]
+text = "I almost ran over a"
+
+[[sentence]]
+text = "He asked me to follow a"
+
+[[sentence]]
+text = "The GPS had the voice of a"
+
+[[sentence]]
+text = "I drove straight into a"
+
+[[sentence]]
+text = "The police pulled us over because of the"
+
+[[sentence]]
+text = "Instead of a license, he gave me a"

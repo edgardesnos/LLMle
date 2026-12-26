@@ -1,0 +1,41 @@
+name = "La croisière"
+language = "fr"
+model = "unsloth/Meta-Llama-3.1-8B-bnb-4bit"
+model_name = "Llama 3.1 8B"
+intro = "On a gagné une croisière, et c'était un piège."
+
+[[sentence]]
+text = "Le bateau était en fait un vieux"
+
+[[sentence]]
+text = "Le capitaine parlait à {un/une}"
+
+[[sentence]]
+text = "Dans notre cabine, il y avait déjà {un/une}"
+
+[[sentence]]
+text = "La piscine était remplie de"
+
+[[sentence]]
+text = "Au buffet, on servait des"
+
+[[sentence]]
+text = "L'animateur nous a forcés à danser avec {un/une}"
+
+[[sentence]]
+text = "Un passager a jeté à la mer {son/sa}"
+
+[[sentence]]
+text = "Notre première escale était {un/une}"
+
+[[sentence]]
+text = "On a été attaqués par des"
+
+[[sentence]]
+text = "Le bateau a percuté {un/une}"
+
+[[sentence]]
+text = "Dans le canot de sauvetage, on a trouvé {un/une}"
+
+[[sentence]]
+text = "On est rentrés à la nage avec {un/une}"

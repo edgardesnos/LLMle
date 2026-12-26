@@ -1,0 +1,41 @@
+name = "Le baby-sitting"
+language = "fr"
+model = "unsloth/Qwen3-8B-Base-bnb-4bit"
+model_name = "Qwen3 8B"
+intro = "J'ai gardé les enfants les plus terribles du quartier."
+
+[[sentence]]
+text = "Ils m'ont accueilli avec {un/une}"
+
+[[sentence]]
+text = "Le petit s'était déguisé en"
+
+[[sentence]]
+text = "La grande élève dans sa chambre des"
+
+[[sentence]]
+text = "Au dîner, ils n'ont voulu manger que des"
+
+[[sentence]]
+text = "Dans le four, ils avaient mis {un/une}"
+
+[[sentence]]
+text = "Ils ont repeint le chien en"
+
+[[sentence]]
+text = "Ils m'ont attaché à {un/une}"
+
+[[sentence]]
+text = "Dans la baignoire, ils avaient versé {du/de la}"
+
+[[sentence]]
+text = "Le bébé jouait avec {un/une}"
+
+[[sentence]]
+text = "Pour les endormir, j'ai dû imiter {un/une}"
+
+[[sentence]]
+text = "Ils ont vendu sur internet {le/la}"
+
+[[sentence]]
+text = "Leurs parents m'ont payé en"

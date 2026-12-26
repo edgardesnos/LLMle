@@ -1,0 +1,41 @@
+name = "Le métro étrange"
+language = "fr"
+model = "unsloth/Meta-Llama-3.1-8B-bnb-4bit"
+model_name = "Llama 3.1 8B"
+intro = "Ce matin, il s'est passé des choses étranges dans le métro."
+
+[[sentence]]
+text = "Le conducteur était {un/une}"
+
+[[sentence]]
+text = "À côté de moi, une dame tricotait {un/une}"
+
+[[sentence]]
+text = "Un homme en costume promenait {son/sa}"
+
+[[sentence]]
+text = "Tous les sièges étaient couverts de"
+
+[[sentence]]
+text = "Un musicien jouait de la musique avec {un/une}"
+
+[[sentence]]
+text = "Le contrôleur m'a demandé {mon/ma}"
+
+[[sentence]]
+text = "Un pigeon a volé {le/la}"
+
+[[sentence]]
+text = "Le métro s'est arrêté à cause d'{un/une}"
+
+[[sentence]]
+text = "Dans le tunnel, on a aperçu {un/une}"
+
+[[sentence]]
+text = "Quelqu'un avait oublié un sac plein de"
+
+[[sentence]]
+text = "Les portes se sont refermées sur {un/une}"
+
+[[sentence]]
+text = "Je suis arrivé au travail à dos de"
