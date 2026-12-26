@@ -100,13 +100,6 @@
               <p id="simplified"><b data-text="aiSimplified"></b></p>
               <p id="really"></p>
             </details>
-            <details id="counts">
-              <summary data-text="counts"></summary>
-              <p data-text="countsWhat"></p>
-              <p data-text="countsHow"></p>
-              <p id="counted" role="status"></p>
-              <button type="button" id="count-me"></button>
-            </details>
           </div>
         </section>
 
@@ -298,6 +291,19 @@
           <button type="button" id="retry" class="main-action" data-text="retry" hidden></button>
         </section>
       </main>
+
+      <footer>
+        <button type="button" id="privacy-link" data-text="privacy"></button>
+      </footer>
+      <dialog id="privacy" aria-labelledby="privacy-title" closedby="any">
+        <h2 id="privacy-title" data-text="privacy"></h2>
+        <p data-text="privacyNote"></p>
+        <p id="counted" role="status"></p>
+        <div class="choices">
+          <button type="button" id="count-me"></button>
+          <form method="dialog"><button data-text="close" autofocus></button></form>
+        </div>
+      </dialog>
     </div>
   </body>
 </html>
