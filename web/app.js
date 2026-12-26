@@ -277,6 +277,30 @@ function finishedGames() {
 
 const ownSummary = (games) => summary(games.map((game) => game.results));
 
+/** Show the date and score of the bar under the mouse or finger, above the chart. */
+function pickBar({ clientX }) {
+  const bars = [...$("scores").children];
+  const { left, width } = $("scores").getBoundingClientRect();
+  const i = Math.floor(((clientX - left) / width) * bars.length);
+  const bar = bars[Math.min(Math.max(i, 0), bars.length - 1)];
+  if (bar.classList.contains("picked")) return;
+  unpickBar();
+  bar.classList.add("picked");
+  const label = $("picked");
+  label.firstElementChild.textContent = bar.dataset.date;
+  label.lastElementChild.textContent = bar.dataset.score;
+  label.hidden = false;
+  const middle = bar.offsetLeft + bar.offsetWidth / 2;
+  const start = Math.min(Math.max(middle - label.offsetWidth / 2, 0), width - label.offsetWidth);
+  label.style.translate = `${start}px 0`;
+  $("scores").style.setProperty("--middle", `${middle}px`);
+}
+
+function unpickBar() {
+  $("scores").querySelector(".picked")?.classList.remove("picked");
+  $("picked").hidden = true;
+}
+
 function drawStats(games) {
   const { played, average, best, scores, tiers } = ownSummary(games);
   const longest = longestStreak(saved.streak);
@@ -315,14 +339,16 @@ function drawStats(games) {
     ...scores.slice(-MAX_BARS).map((points, i) => {
       const words = `${dates[i]}, ${points} ${text.points(points)}`;
       const shape = element("span", "", "bar");
-      shape.title = words; // for a mouse
       shape.setAttribute("aria-hidden", "true");
       const bar = element("li", [element("span", words, "unseen"), shape]);
       bar.style.setProperty("--part", points / top);
+      bar.dataset.date = dates[i]; // for pickBar()
+      bar.dataset.score = `${points} ${text.pts(points)}`;
       return bar;
     }),
   );
   $("scores").style.setProperty("--average", average / top);
+  unpickBar();
   $("span").firstElementChild.textContent = dates[0];
   $("span").lastElementChild.textContent = dates.at(-1);
 }
@@ -969,6 +995,13 @@ document.addEventListener("visibilitychange", () => {
   if (idle) loadNewDay(); // never during a game
 });
 $("share").addEventListener("click", share);
+for (const type of ["pointerdown", "pointermove"]) $("chart").addEventListener(type, pickBar);
+$("chart").addEventListener("pointerleave", (event) => {
+  if (event.pointerType === "mouse") unpickBar(); // after a tap it stays, so that it can be read
+});
+document.addEventListener("pointerdown", (event) => {
+  if (!event.target.closest("#chart")) unpickBar();
+});
 $("privacy-link").addEventListener("click", () => {
   drawCounted(); // another tab may have changed it
   $("privacy").showModal();

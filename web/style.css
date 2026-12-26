@@ -2022,8 +2022,12 @@ footer {
 }
 
 #spread,
-#scores {
+#chart {
   margin-top: 0.5rem;
+}
+
+#spread,
+#scores {
   padding: 0;
   list-style: none;
 }
@@ -2065,8 +2069,49 @@ footer {
   display: flex;
   align-items: flex-end;
   gap: 3px;
-  height: 9.6rem;
+  height: 7.9rem;
   border-bottom: 1px solid var(--ink);
+}
+
+/* Date and score of one bar, in a strip that is kept free so that it covers nothing */
+#chart {
+  position: relative;
+  padding-top: 1.7rem;
+  cursor: default;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+#picked {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 0.1rem 0.5rem;
+  border-radius: 4px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0.8rem;
+  line-height: 1.4;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+#picked b {
+  margin-left: 0.3rem;
+}
+
+#scores .picked .bar {
+  background: var(--ink);
+}
+
+/* A thin line from the label down to its bar */
+#scores .picked::before {
+  content: "";
+  position: absolute;
+  top: -0.35rem;
+  bottom: calc(var(--part) * 100%);
+  left: var(--middle);
+  border-left: 1px solid var(--ink);
 }
 
 /* The average */
