@@ -1,5 +1,11 @@
 // A player's own numbers, from the games their browser remembers.
 
+/** Round heights to mark beside a chart that goes up to `top`: 0 and at most three more. */
+export function heights(top) {
+  const step = [10, 25, 50, 100, 200, 250, 500].find((size) => top / size < 4) ?? 1000;
+  return Array.from({ length: Math.floor(top / step) + 1 }, (_, i) => i * step);
+}
+
 export const TIER_ORDER = ["jackpot", "bullseye", "great", "good", "close", "longshot", "miss"];
 
 /** `games` holds the results of each finished game, oldest puzzle first. */

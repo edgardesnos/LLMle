@@ -208,6 +208,16 @@ def test_stats():
     assert run_node(script) == [totals, 1, 2, 0, 0]
 
 
+def test_heights_beside_the_score_chart():
+    script = """
+        import { heights } from "./web/stats.js";
+        console.log(JSON.stringify([1, 90, 400, 680, 965, 1500].map(heights)));
+    """
+    assert run_node(script) == [
+        [0], [0, 25, 50, 75], [0, 200, 400], [0, 200, 400, 600], [0, 250, 500, 750], [0, 500, 1000, 1500],
+    ]  # fmt: skip
+
+
 def test_countdown_and_months():
     script = """
     import { calendarDay, monthText, untilTomorrow } from "./web/schedule.js";

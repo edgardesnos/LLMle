@@ -100,13 +100,6 @@
               <p id="simplified"><b data-text="aiSimplified"></b></p>
               <p id="really"></p>
             </details>
-            <details id="counts">
-              <summary data-text="counts"></summary>
-              <p data-text="countsWhat"></p>
-              <p data-text="countsHow"></p>
-              <p id="counted" role="status"></p>
-              <button type="button" id="count-me"></button>
-            </details>
           </div>
         </section>
 
@@ -286,7 +279,11 @@
               </div>
               <div id="trend">
                 <h2><span data-text="scores"></span> <span class="key" data-text="average" aria-hidden="true"></span></h2>
-                <ol id="scores" role="list"></ol>
+                <div id="chart">
+                  <p id="picked" aria-hidden="true" hidden><span></span> <b></b></p>
+                  <div id="heights" aria-hidden="true"></div>
+                  <ol id="scores" role="list"></ol>
+                </div>
                 <p id="span" aria-hidden="true"><span></span><span></span></p>
               </div>
             </div>
@@ -300,6 +297,19 @@
           <button type="button" id="retry" class="main-action" data-text="retry" hidden></button>
         </section>
       </main>
+
+      <footer>
+        <button type="button" id="privacy-link" data-text="privacy"></button>
+      </footer>
+      <dialog id="privacy" aria-labelledby="privacy-title" closedby="any">
+        <h2 id="privacy-title" data-text="privacy"></h2>
+        <p data-text="privacyNote"></p>
+        <p id="counted" role="status"></p>
+        <div class="choices">
+          <button type="button" id="count-me"></button>
+          <form method="dialog"><button data-text="close" autofocus></button></form>
+        </div>
+      </dialog>
     </div>
   </body>
 </html>
