@@ -518,7 +518,7 @@ main > section {
   border-top: 1px solid var(--rule);
 }
 
-#start details.folding {
+details.folding {
   overflow: hidden;
 }
 
@@ -530,7 +530,8 @@ main > section {
   margin-top: 1.4rem;
 }
 
-#start summary {
+#start summary,
+#review summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -540,15 +541,16 @@ main > section {
   list-style: none;
 }
 
-#start summary::-webkit-details-marker {
+:is(#start, #review) summary::-webkit-details-marker {
   display: none;
 }
 
 /* An arrow that turns over when the text is open */
-#start summary::after {
+:is(#start, #review) summary::after {
   content: "";
   width: 0.55rem;
   height: 0.55rem;
+  flex: none;
   margin-inline: 0.25rem;
   border: solid var(--ink);
   border-width: 0 2px 2px 0;
@@ -557,7 +559,7 @@ main > section {
   transition: rotate 0.3s ease, translate 0.3s ease;
 }
 
-#start details[open]:not(.closing) summary::after {
+:is(#start, #review) details[open]:not(.closing) summary::after {
   rotate: 225deg;
   translate: 0 0.125rem;
 }
@@ -1283,13 +1285,13 @@ html[data-hurry] #clock {
   display: none;
 }
 
-/* ---- AI's Top 5 Ranking Landscape (#words) ------------------------------- */
+/* ---- AI's Top 5 Ranking Landscape, during the game and again at the end -- */
 
 .answers {
   margin-top: 1.6rem;
 }
 
-#words li {
+.words li {
   position: relative;
   display: grid;
   grid-template-columns: var(--rank, 1.85rem) minmax(0, 1fr) 3.1rem 2.8rem;
@@ -1301,13 +1303,13 @@ html[data-hurry] #clock {
 }
 
 /* Room for a rank of four digits */
-#words[data-deep] {
+.words[data-deep] {
   --rank: 2.35rem;
 }
 
 /* Full hairline baseline + proportional score bar underneath each answer */
-#words li::before,
-#words li::after {
+.words li::before,
+.words li::after {
   content: "";
   position: absolute;
   left: 0.65rem;
@@ -1317,51 +1319,51 @@ html[data-hurry] #clock {
   border-radius: 2px;
 }
 
-#words li::before {
+.words li::before {
   background: var(--rule-soft);
 }
 
-#words li::after {
+.words li::after {
   right: auto;
   width: calc((100% - 1.3rem) * min(var(--score, 0), 1));
   background: var(--quiet-bar);
   transform-origin: left center;
 }
 
-#words li[data-tier="bullseye"]::after { background: var(--quiet-bar-top); }
+.words li[data-tier="bullseye"]::after { background: var(--quiet-bar-top); }
 
 /* Player's row highlight */
-#words li.yours {
+.words li.yours {
   background: var(--paper);
   border-radius: 0 4px 4px 0;
   box-shadow: inset 3.5px 0 0 var(--row-accent, var(--ink));
 }
 
-#words li.yours[data-tier="longshot"] { --row-accent: var(--tier-longshot-bar); }
-#words li.yours[data-tier="close"]    { --row-accent: var(--tier-close-bar); }
-#words li.yours[data-tier="good"]     { --row-accent: var(--tier-good-bar); }
-#words li.yours[data-tier="great"]    { --row-accent: var(--tier-great-bar); }
-#words li.yours[data-tier="bullseye"] { --row-accent: var(--tier-bullseye); }
-#words li.yours[data-tier="jackpot"]  { --row-accent: var(--tier-jackpot-bar); }
+.words li.yours[data-tier="longshot"] { --row-accent: var(--tier-longshot-bar); }
+.words li.yours[data-tier="close"]    { --row-accent: var(--tier-close-bar); }
+.words li.yours[data-tier="good"]     { --row-accent: var(--tier-good-bar); }
+.words li.yours[data-tier="great"]    { --row-accent: var(--tier-great-bar); }
+.words li.yours[data-tier="bullseye"] { --row-accent: var(--tier-bullseye); }
+.words li.yours[data-tier="jackpot"]  { --row-accent: var(--tier-jackpot-bar); }
 
-#words li.yours::after {
+.words li.yours::after {
   background: var(--row-accent, var(--ink));
   height: 3.5px;
 }
 
-#words li.yours .rank {
+.words li.yours .rank {
   color: var(--ink);
   font-weight: 800;
 }
 
-#words li.gap {
+.words li.gap {
   margin-top: 0.75rem;
   padding-top: 0.8rem;
   border-top: 1px dashed var(--rule);
   border-radius: 0 0 4px 4px;
 }
 
-#words .rank {
+.words .rank {
   white-space: nowrap;
   font-size: 0.88rem;
   font-weight: 600;
@@ -1369,7 +1371,7 @@ html[data-hurry] #clock {
   font-variant-numeric: tabular-nums;
 }
 
-#words .word {
+.words .word {
   font-family: var(--serif);
   font-weight: 700;
   font-size: clamp(1.06rem, 3.6vw, 1.24rem);
@@ -1379,7 +1381,7 @@ html[data-hurry] #clock {
   min-width: 0;
 }
 
-#words .you {
+.words .you {
   display: inline-block;
   padding: 0.12em 0.5em;
   border-radius: 1em;
@@ -1406,7 +1408,7 @@ html[data-hurry] #clock {
   grid-column: 2;
 }
 
-#words .chance {
+.words .chance {
   text-align: right;
   font-size: 0.88rem;
   color: var(--muted);
@@ -1414,7 +1416,7 @@ html[data-hurry] #clock {
   white-space: nowrap;
 }
 
-#words .worth {
+.words .worth {
   font-size: 0.96rem;
   font-weight: 700;
   color: var(--ink);
@@ -1423,15 +1425,15 @@ html[data-hurry] #clock {
   white-space: nowrap;
 }
 
-#words li[data-tier="jackpot"]::after { background: var(--tier-jackpot-bar); }
+.words li[data-tier="jackpot"]::after { background: var(--tier-jackpot-bar); }
 
-#more-words {
+.more-words {
   margin-top: 0.5rem;
   font-size: 0.94rem;
 }
 
 /* Jackpot reveal strip below Top 5 */
-#jackpot {
+.jackpot-word {
   display: flex;
   align-items: baseline;
   justify-content: flex-start;
@@ -1447,13 +1449,13 @@ html[data-hurry] #clock {
   font-weight: 600;
 }
 
-#jackpot::before {
+.jackpot-word::before {
   content: "◆";
   color: var(--tier-jackpot-bar);
   font-size: 0.8em;
 }
 
-#jackpot b {
+.jackpot-word b {
   font-family: var(--serif);
   font-size: 1.28rem;
   font-weight: 800;
@@ -1709,16 +1711,16 @@ html[data-hurry] #clock {
 
 /* Not on phones, where a tapped word would stay filled */
 @media (hover: hover) {
-  .told-word:hover {
+  #story .told-word:hover {
     background-size: 100% 100%;
     color: var(--paper);
   }
 
-  .told-word:hover sup {
+  #story .told-word:hover sup {
     color: inherit;
   }
 
-  .told-word[data-tier="jackpot"]:hover {
+  #story .told-word[data-tier="jackpot"]:hover {
     color: var(--obsidian);
   }
 }
@@ -1743,6 +1745,59 @@ html[data-hurry] #clock {
 
 .told-word[data-tier="jackpot"] sup {
   color: inherit;
+}
+
+/* Every sentence with the player's word, which unfolds into the AI's answers */
+#review {
+  max-width: 34rem;
+}
+
+#review details {
+  border-bottom: 1px solid var(--rule);
+}
+
+#review summary {
+  gap: 1rem;
+  padding: 0.75rem 0;
+  font-weight: 500;
+}
+
+#review summary > span {
+  min-width: 0;
+}
+
+#review summary .said {
+  font-family: var(--serif);
+  font-size: 1.08rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+#review summary .said,
+#review summary .first {
+  display: block;
+}
+
+#review summary .first {
+  margin-top: 0.15rem;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+#review summary .first b {
+  color: var(--ink);
+}
+
+#review .told-word {
+  cursor: inherit;
+}
+
+#review .words {
+  margin-inline: 0.65rem;
+}
+
+#review .jackpot-word {
+  margin-block: 0.75rem 1.1rem;
 }
 
 #onwards {

@@ -170,31 +170,30 @@ function stopFolding(details) {
 }
 
 /** Browsers show and hide the text of a <details> at once. This moves its height. */
-for (const details of document.querySelectorAll("#start details")) {
-  const summary = details.querySelector("summary");
-  summary.addEventListener("click", (event) => {
-    if (reducedMotion.matches) return;
-    event.preventDefault();
-    const from = details.offsetHeight; // halfway, if it is still moving
-    const opening = !details.open || details.classList.contains("closing");
-    if (!opening && details.id === "ai") stopDraw();
-    stopFolding(details);
-    details.classList.toggle("closing", !opening);
-    details.open = true; // its text must stay visible until it is folded
-    const folded = summary.offsetHeight + details.offsetHeight - details.clientHeight;
-    const to = opening ? details.offsetHeight : folded;
-    details.classList.add("folding");
-    const fold = details.animate([{ height: `${from}px` }, { height: `${to}px` }], {
-      duration: 320,
-      easing: "cubic-bezier(0.22, 1, 0.36, 1)",
-    });
-    folds.set(details, fold);
-    fold.onfinish = () => {
-      details.open = opening;
-      stopFolding(details);
-    };
+document.addEventListener("click", (event) => {
+  const summary = event.target.closest("summary");
+  if (!summary || reducedMotion.matches) return;
+  const details = summary.parentElement;
+  event.preventDefault();
+  const from = details.offsetHeight; // halfway, if it is still moving
+  const opening = !details.open || details.classList.contains("closing");
+  if (!opening && details.id === "ai") stopDraw();
+  stopFolding(details);
+  details.classList.toggle("closing", !opening);
+  details.open = true; // its text must stay visible until it is folded
+  const folded = summary.offsetHeight + details.offsetHeight - details.clientHeight;
+  const to = opening ? details.offsetHeight : folded;
+  details.classList.add("folding");
+  const fold = details.animate([{ height: `${from}px` }, { height: `${to}px` }], {
+    duration: 320,
+    easing: "cubic-bezier(0.22, 1, 0.36, 1)",
   });
-}
+  folds.set(details, fold);
+  fold.onfinish = () => {
+    details.open = opening;
+    stopFolding(details);
+  };
+});
 
 // ---- The AI picks a word ---------------------------------------------------
 
@@ -469,6 +468,6 @@ const observer = new MutationObserver(() => {
   if (screen !== "reveal") stopEffects();
   if (screen !== "end") stopClimb();
   if (screen !== "start") stopDraw();
-  if (screen !== "start") for (const details of [...folds.keys()]) stopFolding(details);
+  for (const details of [...folds.keys()]) stopFolding(details);
 });
 observer.observe(document.body, { attributes: true, attributeFilter: ["data-screen"] });

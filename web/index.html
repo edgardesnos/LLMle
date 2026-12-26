@@ -205,9 +205,9 @@
             <p id="columns" aria-hidden="true">
               <span data-text="chance"></span><span data-text="worth"></span>
             </p>
-            <ol id="words" role="list"></ol>
-            <button type="button" id="more-words" data-text="moreWords"></button>
-            <p id="jackpot"></p>
+            <ol id="words" class="words" role="list"></ol>
+            <button type="button" id="more-words" class="more-words" data-text="moreWords"></button>
+            <p id="jackpot" class="jackpot-word"></p>
           </div>
 
           <div class="onward">
@@ -241,8 +241,10 @@
             <div id="versions" class="tabs" role="group">
               <button type="button" data-version="yours" data-text="yourStory"></button>
               <button type="button" data-version="machines" data-text="machineStory"></button>
+              <button type="button" data-version="answers" data-text="answers"></button>
             </div>
             <p id="story"></p>
+            <div id="review" hidden></div>
             <div id="onwards">
               <p>
                 <span id="countdown"><span data-text="nextIn"></span> <b id="until"></b></span>
