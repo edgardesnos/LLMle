@@ -703,7 +703,8 @@ function showMoreAnswers(event) {
   const played = results();
   const count = shownIn($("words")) + MORE;
   document.dispatchEvent(new CustomEvent("lengthen")); // effects.js notes where things are
-  listAnswers($("words"), $("more-words"), puzzle.rounds[played.length - 1], played.at(-1).index, count);
+  const round = puzzle.rounds[played.length - 1];
+  listAnswers($("words"), $("more-words"), round, played.at(-1).index, count);
   document.dispatchEvent(new CustomEvent("lengthened"));
   $("announce").textContent = text.nowShown(shownIn($("words")));
   // After a click, Enter should go on to the next sentence, not press this again.
@@ -768,7 +769,8 @@ function ownWord({ word, points, tier }) {
 function reviewRow(result, i) {
   const round = puzzle.rounds[i];
   const { index } = result;
-  const said = element("span", [`${curly(upTo(round, index))} `, element("span", [ownWord(result), "."], "keep")], "said");
+  const ending = element("span", [ownWord(result), "."], "keep");
+  const said = element("span", [`${curly(upTo(round, index))} `, ending], "said");
   const first = element("b", [article(round, 0), curly(round.answers[0][0])]);
   const choice = index === 0 ? text.standing(1) : [`${text.firstChoice} `, first];
   const list = element("ol", "", "words");
