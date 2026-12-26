@@ -7,7 +7,7 @@ import {
   allDays, askedNumber, calendarDay, dateText, dayNumber, dayText, extendStreak, longestStreak,
   midnightHere, monthText, streakDays, todaysNumber, untilTomorrow,
 } from "./schedule.js"; // prettier-ignore
-import { TIER_ORDER, summary } from "./stats.js";
+import { TIER_ORDER, heights, summary } from "./stats.js";
 import { TEXT } from "./text.js";
 
 const $ = (id) => document.getElementById(id);
@@ -347,7 +347,12 @@ function drawStats(games) {
       return bar;
     }),
   );
-  $("scores").style.setProperty("--average", average / top);
+  const line = (points, className) => {
+    const node = element("p", element("span", `${points}`), className);
+    node.style.setProperty("--part", points / top);
+    return node;
+  };
+  $("heights").replaceChildren(...heights(top).map((h) => line(h)), line(average, "mean"));
   unpickBar();
   $("span").firstElementChild.textContent = dates[0];
   $("span").lastElementChild.textContent = dates.at(-1);
