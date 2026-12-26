@@ -60,7 +60,7 @@ export const TEXT = {
     tokens: ["marsh", "mallow"], // how Llama 3.1 really splits it
     aiReally: (tokens) => ["In reality, AIs pick tokens, sometimes just pieces of words (", tokens, "). They often work out several at a time, and there are many other ways to choose."],
     privacy: "Privacy",
-    privacyNote: "LLMle counts visits, games and scores as anonymous totals, kept by Cloudflare, which hosts the site. There are no cookies, and the words you type stay on your device. Your browser remembers the days of your first and last visit for up to 13 months, to show how many people come back.",
+    privacyNote: "LLMle counts visits, games, scores and shares as anonymous totals, kept by Cloudflare, which hosts the site. There are no cookies, and the words you type stay on your device. Your browser remembers the days of your first and last visit for up to 13 months, to show how many people come back.",
     close: "Close",
     dontCount: "Don’t count me",
     doCount: "Count me again",
@@ -204,7 +204,7 @@ export const TEXT = {
     tokens: ["cro", "issant"],
     aiReally: (tokens) => ["En réalité, les IA choisissent des tokens, parfois de simples bouts de mots (", tokens, "). Elles en calculent souvent plusieurs à la fois, et il existe bien d’autres façons de choisir."],
     privacy: "Confidentialité",
-    privacyNote: "LLMle compte les visites, les parties et les scores sous forme de totaux anonymes, conservés chez Cloudflare, qui héberge le site. Il n’y a pas de cookies, et les mots que tu tapes restent sur ton appareil. Ton navigateur retient les jours de ta première et de ta dernière visite pendant 13 mois au plus, pour savoir combien de personnes reviennent.",
+    privacyNote: "LLMle compte les visites, les parties, les scores et les partages sous forme de totaux anonymes, conservés chez Cloudflare, qui héberge le site. Il n’y a pas de cookies, et les mots que tu tapes restent sur ton appareil. Ton navigateur retient les jours de ta première et de ta dernière visite pendant 13 mois au plus, pour qu’on sache combien de personnes reviennent.",
     close: "Fermer",
     dontCount: "Ne pas me compter",
     doCount: "Me compter à nouveau",

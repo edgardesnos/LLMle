@@ -1788,7 +1788,7 @@ html[data-hurry] #clock {
 /* Not during a game */
 footer {
   display: none;
-  padding-bottom: 0.9rem;
+  padding-bottom: max(0.9rem, env(safe-area-inset-bottom));
 }
 
 [data-screen="start"] footer,
@@ -1831,12 +1831,15 @@ footer {
   margin-top: 0.5rem;
 }
 
-#counted:empty {
-  display: none;
+/* Still there, or screen readers would miss the text that appears */
+#privacy #counted:empty {
+  margin-top: 0;
 }
 
 .choices {
   display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
   justify-content: space-between;
   margin-top: 0.7rem;
 }

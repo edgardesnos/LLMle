@@ -96,6 +96,7 @@ function element(tag, content = "", className = "") {
 }
 
 function show(screen) {
+  $("privacy").close(); // the back button may lead here
   clearInterval(countdown);
   document.body.dataset.screen = screen;
   for (const section of document.querySelectorAll("main > section")) {
