@@ -155,6 +155,13 @@ ol {
   width: min(100%, var(--max));
   margin-inline: auto;
   padding-inline: var(--edge);
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
 }
 
 #celebration {
@@ -1774,6 +1781,72 @@ html[data-hurry] #clock {
 
 .link:hover {
   text-decoration-thickness: 2.5px;
+}
+
+/* ---- Privacy note -------------------------------------------------------- */
+
+/* Not during a game */
+footer {
+  display: none;
+  padding-bottom: max(0.9rem, env(safe-area-inset-bottom));
+}
+
+[data-screen="start"] footer,
+[data-screen="end"] footer,
+[data-screen="past"] footer {
+  display: block;
+}
+
+#privacy-link {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+#privacy-link:hover {
+  text-decoration: underline;
+}
+
+#privacy {
+  width: min(27rem, 100vw - 2 * var(--edge));
+  margin: auto;
+  padding: 1.3rem 1.4rem 1rem;
+  color: var(--ink);
+  background: var(--ground);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  font-size: 0.92rem;
+}
+
+#privacy::backdrop {
+  background: rgb(0 0 0 / 0.35);
+}
+
+#privacy h2 {
+  font-weight: 700;
+}
+
+#privacy p {
+  margin-top: 0.5rem;
+}
+
+/* Still there, or screen readers would miss the text that appears */
+#privacy #counted:empty {
+  margin-top: 0;
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  justify-content: space-between;
+  margin-top: 0.7rem;
+}
+
+#count-me {
+  font-weight: 500;
+  color: var(--muted);
 }
 
 /* ---- Past Puzzles -------------------------------------------------------- */

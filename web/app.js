@@ -96,6 +96,7 @@ function element(tag, content = "", className = "") {
 }
 
 function show(screen) {
+  $("privacy").close(); // the back button may lead here
   clearInterval(countdown);
   document.body.dataset.screen = screen;
   for (const section of document.querySelectorAll("main > section")) {
@@ -968,6 +969,10 @@ document.addEventListener("visibilitychange", () => {
   if (idle) loadNewDay(); // never during a game
 });
 $("share").addEventListener("click", share);
+$("privacy-link").addEventListener("click", () => {
+  drawCounted(); // another tab may have changed it
+  $("privacy").showModal();
+});
 $("count-me").addEventListener("click", () => {
   setCounted(!isCounted());
   drawCounted();
