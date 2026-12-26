@@ -468,6 +468,6 @@ const observer = new MutationObserver(() => {
   if (screen !== "reveal") stopEffects();
   if (screen !== "end") stopClimb();
   if (screen !== "start") stopDraw();
-  if (screen !== "start") for (const details of [...folds.keys()]) stopFolding(details);
+  for (const details of [...folds.keys()]) stopFolding(details);
 });
 observer.observe(document.body, { attributes: true, attributeFilter: ["data-screen"] });

@@ -541,12 +541,12 @@ details.folding {
   list-style: none;
 }
 
-summary::-webkit-details-marker {
+:is(#start, #review) summary::-webkit-details-marker {
   display: none;
 }
 
 /* An arrow that turns over when the text is open */
-summary::after {
+:is(#start, #review) summary::after {
   content: "";
   width: 0.55rem;
   height: 0.55rem;
@@ -559,7 +559,7 @@ summary::after {
   transition: rotate 0.3s ease, translate 0.3s ease;
 }
 
-details[open]:not(.closing) summary::after {
+:is(#start, #review) details[open]:not(.closing) summary::after {
   rotate: 225deg;
   translate: 0 0.125rem;
 }
@@ -1711,16 +1711,16 @@ html[data-hurry] #clock {
 
 /* Not on phones, where a tapped word would stay filled */
 @media (hover: hover) {
-  .told-word:hover {
+  #story .told-word:hover {
     background-size: 100% 100%;
     color: var(--paper);
   }
 
-  .told-word:hover sup {
+  #story .told-word:hover sup {
     color: inherit;
   }
 
-  .told-word[data-tier="jackpot"]:hover {
+  #story .told-word[data-tier="jackpot"]:hover {
     color: var(--obsidian);
   }
 }
@@ -1762,6 +1762,10 @@ html[data-hurry] #clock {
   font-weight: 500;
 }
 
+#review summary > span {
+  min-width: 0;
+}
+
 #review summary .said {
   font-family: var(--serif);
   font-size: 1.08rem;
@@ -1782,6 +1786,10 @@ html[data-hurry] #clock {
 
 #review summary .first b {
   color: var(--ink);
+}
+
+#review .told-word {
+  cursor: inherit;
 }
 
 #review .words {

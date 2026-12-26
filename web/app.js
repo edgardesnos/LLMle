@@ -127,6 +127,12 @@ function drawSteps(current = -1) {
   );
 }
 
+/** For screen readers. Emptied first, or the same words twice would only be read once. */
+function announce(words) {
+  $("announce").textContent = "";
+  requestAnimationFrame(() => ($("announce").textContent = words));
+}
+
 const curly = (words) => words.replaceAll("'", "’");
 
 function percent(prob) {
@@ -765,27 +771,34 @@ function ownWord({ word, points, tier }) {
   return node;
 }
 
+/** Where the player's word is in the list. The list may have changed since they played. */
+function placeOf({ word, index }, round) {
+  if (index === null || round.answers[index]?.[0] === word) return index;
+  const now = round.answers.findIndex(([answer]) => answer === word);
+  return now < 0 ? null : now;
+}
+
 /** One sentence to look back on, which unfolds into the list from during the game. */
 function reviewRow(result, i) {
   const round = puzzle.rounds[i];
-  const { index } = result;
-  const ending = element("span", [ownWord(result), "."], "keep");
-  const said = element("span", [`${curly(upTo(round, index))} `, ending], "said");
+  const index = placeOf(result, round);
+  const said = element("span", [`${curly(upTo(round, index))} `, ownWord(result), ". "], "said");
   const first = element("b", [article(round, 0), curly(round.answers[0][0])]);
   const choice = index === 0 ? text.standing(1) : [`${text.firstChoice} `, first];
   const list = element("ol", "", "words");
   list.setAttribute("role", "list");
   const button = element("button", text.moreWords, "more-words");
   button.type = "button";
-  button.addEventListener("click", (event) => {
+  button.addEventListener("click", () => {
     listAnswers(list, button, round, index, shownIn(list) + MORE);
-    $("announce").textContent = text.nowShown(shownIn(list));
-    if (event.detail) button.blur();
+    announce(text.nowShown(shownIn(list)));
+    if (button.hidden) summary.focus(); // or the keyboard loses its place
   });
   listAnswers(list, button, round, index, TOP);
   const summary = element("summary", element("span", [said, element("span", choice, "first")]));
-  const row = element("details", [summary, list, button, element("p", jackpotWord(round), "jackpot-word")]);
-  row.style.setProperty("--i", i);
+  const row = element("details", [summary, list, button]);
+  // Whoever found the jackpot already sees it in their own row.
+  if (result.tier !== "jackpot") row.append(element("p", jackpotWord(round), "jackpot-word"));
   return row;
 }
 
@@ -798,12 +811,13 @@ function drawStory() {
   $("story").hidden = isReview;
   $("review").hidden = !isReview;
   $("review").replaceChildren(...(isReview ? results().map(reviewRow) : []));
+  if (isReview) return;
   const parts = puzzle.intro ? [element("em", [curly(puzzle.intro), " "])] : [];
   results().forEach((result, i) => {
     const round = puzzle.rounds[i];
     let word = element("span", curly(round.answers[0][0]), "told-word");
     if (version === "yours") word = ownWord(result);
-    const index = version === "yours" ? result.index : 0;
+    const index = version === "yours" ? placeOf(result, round) : 0;
     parts.push(element("span", [`${curly(upTo(round, index))} `, word, ". "]));
   });
   parts.forEach((part, i) => part.style.setProperty("--i", i));
@@ -1013,10 +1027,7 @@ $("modes").addEventListener("click", ({ target }) => {
   drawSquares();
 });
 $("draw").addEventListener("click", () => {
-  // For screen readers. Emptied first, or the same word twice would only be read once.
-  $("announce").textContent = "";
-  const drawn = drawWord();
-  requestAnimationFrame(() => ($("announce").textContent = drawn));
+  announce(drawWord());
 });
 // The first word comes by itself, to show what the button does.
 $("ai").addEventListener("toggle", () => {
