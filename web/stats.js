@@ -6,6 +6,16 @@ export function heights(top) {
   return Array.from({ length: Math.floor(top / step) + 1 }, (_, i) => i * step);
 }
 
+/**
+ * Where a finished game is saved: under `key` ("fr/ski@c5c2f1"), or else under the latest
+ * older edition of the puzzle. The first games were saved without an edition ("fr/ski").
+ */
+export function savedGame(finished, key) {
+  if (finished[key]) return key;
+  const puzzle = (id) => id.split("@")[0];
+  return Object.keys(finished).findLast((id) => puzzle(id) === puzzle(key));
+}
+
 export const TIER_ORDER = ["jackpot", "bullseye", "great", "good", "close", "longshot", "miss"];
 
 /** `games` holds the results of each finished game, oldest puzzle first. */

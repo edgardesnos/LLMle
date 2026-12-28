@@ -2224,9 +2224,20 @@ footer {
   background: var(--quiet-bar);
 }
 
+/* Where the next bars will go, while there are only a few */
+#scores .room {
+  height: 100%;
+  border-radius: 2px 2px 0 0;
+  background: var(--rule-soft);
+  opacity: 0.55;
+}
+
+/* As wide as the bars, so that the last date is below the last one */
 #span {
   display: flex;
   justify-content: space-between;
+  width: calc((100% - var(--before) - var(--after)) * var(--filled));
+  min-width: max-content;
   margin-inline: var(--before) var(--after);
   gap: 1rem;
   margin-top: 0.35rem;
