@@ -366,10 +366,12 @@ function drawStats(games) {
   };
   $("heights").replaceChildren(...heights(top).map((h) => line(h)), line(average, "mean"));
   unpickBar();
-  // Below only two bars there is no room for two dates apart
-  const ends = dates.length > 2 ? [dates[0], dates.at(-1)] : [dates.join(" – "), ""];
-  $("span").firstElementChild.textContent = ends[0];
-  $("span").lastElementChild.textContent = ends[1];
+  // Below three bars or fewer there is no room for two dates apart
+  const ends = [...new Set([dates[0], dates.at(-1)])];
+  const [first, last = ""] = dates.length > 3 ? ends : [ends.join(" – ")];
+  $("span").firstElementChild.textContent = first;
+  $("span").lastElementChild.textContent = last;
+  $("span").lastElementChild.hidden = !last;
   $("span").style.setProperty("--filled", Math.min(1, shown.length / MIN_BARS));
 }
 

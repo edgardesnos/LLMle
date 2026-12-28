@@ -2130,6 +2130,7 @@ footer {
 
 /* Date and score of one bar, in a strip that is kept free so that it covers nothing */
 #trend {
+  min-width: 0;
   /* Room for numbers of four digits beside the bars */
   --before: 2.4rem;
   --after: 2.4rem;
@@ -2236,8 +2237,10 @@ footer {
 #span {
   display: flex;
   justify-content: space-between;
-  width: calc((100% - var(--before) - var(--after)) * var(--filled));
-  min-width: max-content;
+  --room: calc(100% - var(--before) - var(--after));
+  width: fit-content;
+  min-width: calc(var(--room) * var(--filled));
+  max-width: var(--room);
   margin-inline: var(--before) var(--after);
   gap: 1rem;
   margin-top: 0.35rem;
