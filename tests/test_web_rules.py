@@ -208,6 +208,18 @@ def test_stats():
     assert run_node(script) == [totals, 1, 2, 0, 0]
 
 
+def test_stats_find_older_games():
+    script = """
+    import { savedGame } from "./web/stats.js";
+    const find = (...ids) => savedGame(Object.fromEntries(ids.map((id) => [id, true])), "fr/ski@c");
+    console.log(JSON.stringify([
+      find("fr/ski@c", "fr/ski@b"), find("fr/ski@a", "fr/ski@b"), find("fr/ski", "fr/ski@b"),
+      find("fr/ski"), find("en/ski", "fr/ski-club@a") ?? null,
+    ]));
+    """
+    assert run_node(script) == ["fr/ski@c", "fr/ski@b", "fr/ski@b", "fr/ski", None]
+
+
 def test_heights_beside_the_score_chart():
     script = """
         import { heights } from "./web/stats.js";

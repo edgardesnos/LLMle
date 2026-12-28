@@ -7,7 +7,7 @@ import {
   allDays, askedNumber, calendarDay, dateText, dayNumber, dayText, extendStreak, longestStreak,
   midnightHere, monthText, streakDays, todaysNumber, untilTomorrow,
 } from "./schedule.js"; // prettier-ignore
-import { TIER_ORDER, heights, summary } from "./stats.js";
+import { TIER_ORDER, heights, savedGame, summary } from "./stats.js";
 import { TEXT } from "./text.js";
 
 const $ = (id) => document.getElementById(id);
@@ -262,7 +262,7 @@ function pastRow(n) {
 
 // ---- Personal stats, above the past puzzles -------------------------------
 
-const MIN_BARS = 5; // with fewer there is little to compare
+const MIN_BARS = 5; // with fewer, the chart shows where the next ones will go
 const MAX_BARS = 30; // more get too thin on a phone
 
 /**
@@ -270,12 +270,10 @@ const MAX_BARS = 30; // more get too thin on a phone
  * remade since counts as not played, but the old game stays in the stats.
  */
 function finishedGames() {
-  const done = Object.keys(saved.finished);
   const games = [];
   for (let n = 1; n <= today(); n++) {
     if (!schedule[language][n - 1]) continue; // a gap, when trying a special day early
-    const older = `${language}/${name(n)}@`;
-    const id = saved.finished[key(n)] ? key(n) : done.findLast((k) => k.startsWith(older));
+    const id = savedGame(saved.finished, key(n));
     if (saved.results[id]?.length) games.push({ n, results: saved.results[id] });
   }
   return games;
@@ -285,11 +283,13 @@ const ownSummary = (games) => summary(games.map((game) => game.results));
 
 /** Show the date and score of the bar under the mouse or finger, above the chart. */
 function pickBar({ clientX, pointerType }) {
-  const bars = [...$("scores").children];
+  const places = $("scores").children;
+  const bars = [...places].filter((place) => !place.classList.contains("room"));
   const { left, right, width } = $("scores").getBoundingClientRect();
   // Beside the bars there are only numbers. A finger is less precise, so it gets the nearest bar.
   if (pointerType === "mouse" && (clientX < left || clientX > right)) return unpickBar();
-  const i = Math.floor(((clientX - left) / width) * bars.length);
+  const i = Math.floor(((clientX - left) / width) * places.length);
+  if (pointerType === "mouse" && i >= bars.length) return unpickBar(); // no game there yet
   const bar = bars[Math.min(Math.max(i, 0), bars.length - 1)];
   if (bar.classList.contains("picked")) return;
   unpickBar();
@@ -342,7 +342,6 @@ function drawStats(games) {
   const shown = games.slice(-MAX_BARS);
   const dates = shown.map(({ n }) => dateText(schedule.start, n, text.locale, { year: false }));
   const top = Math.max(1, best);
-  $("trend").hidden = shown.length < MIN_BARS;
   $("scores").replaceChildren(
     ...scores.slice(-MAX_BARS).map((points, i) => {
       const words = `${dates[i]}, ${points} ${text.points(points)}`;
@@ -354,6 +353,11 @@ function drawStats(games) {
       bar.dataset.score = `${points} ${text.pts(points)}`;
       return bar;
     }),
+    ...Array.from({ length: MIN_BARS - shown.length }, () => {
+      const room = element("li", "", "room");
+      room.setAttribute("aria-hidden", "true");
+      return room;
+    }),
   );
   const line = (points, className) => {
     const node = element("p", element("span", `${points}`), className);
@@ -362,8 +366,13 @@ function drawStats(games) {
   };
   $("heights").replaceChildren(...heights(top).map((h) => line(h)), line(average, "mean"));
   unpickBar();
-  $("span").firstElementChild.textContent = dates[0];
-  $("span").lastElementChild.textContent = dates.at(-1);
+  // Below three bars or fewer there is no room for two dates apart
+  const ends = [...new Set([dates[0], dates.at(-1)])];
+  const [first, last = ""] = dates.length > 3 ? ends : [ends.join(" – ")];
+  $("span").firstElementChild.textContent = first;
+  $("span").lastElementChild.textContent = last;
+  $("span").lastElementChild.hidden = !last;
+  $("span").style.setProperty("--filled", Math.min(1, shown.length / MIN_BARS));
 }
 
 /** Two views of one page. Each has its own address, so the browser's back button works. */

@@ -2130,6 +2130,7 @@ footer {
 
 /* Date and score of one bar, in a strip that is kept free so that it covers nothing */
 #trend {
+  min-width: 0;
   /* Room for numbers of four digits beside the bars */
   --before: 2.4rem;
   --after: 2.4rem;
@@ -2224,9 +2225,22 @@ footer {
   background: var(--quiet-bar);
 }
 
+/* Where the next bars will go, while there are only a few */
+#scores .room {
+  height: 100%;
+  border-radius: 2px 2px 0 0;
+  background: var(--rule-soft);
+  opacity: 0.55;
+}
+
+/* As wide as the bars, so that the last date is below the last one */
 #span {
   display: flex;
   justify-content: space-between;
+  --room: calc(100% - var(--before) - var(--after));
+  width: fit-content;
+  min-width: calc(var(--room) * var(--filled));
+  max-width: var(--room);
   margin-inline: var(--before) var(--after);
   gap: 1rem;
   margin-top: 0.35rem;
