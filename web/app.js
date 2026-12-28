@@ -313,10 +313,16 @@ function unpickBar() {
 function drawStats(games) {
   const { played, average, best, scores, tiers } = ownSummary(games);
   const longest = longestStreak(saved.streak);
+  const noGames = () => element("span", text.noGames, "unseen"); // for screen readers
+  const none = () => {
+    const dash = element("span", "–");
+    dash.setAttribute("aria-hidden", "true");
+    return [dash, noGames()];
+  };
   const figures = [
     [text.played, played],
-    [text.average, played ? average : "–"],
-    [text.best, played ? best : "–"],
+    [text.average, played ? average : none()],
+    [text.best, played ? best : none()],
     [text.jackpots, tiers.jackpot],
     [text.longest, longest, text.days(longest)],
   ];
@@ -324,7 +330,7 @@ function drawStats(games) {
     ...figures.map(([label, value, unit]) =>
       element("div", [
         element("dt", label),
-        element("dd", unit ? [`${value} `, element("small", unit)] : `${value}`),
+        element("dd", unit ? [`${value} `, element("small", unit)] : value),
       ]),
     ),
   );
@@ -354,9 +360,10 @@ function drawStats(games) {
       bar.dataset.score = `${points} ${text.pts(points)}`;
       return bar;
     }),
-    ...Array.from({ length: MIN_BARS - shown.length }, () => {
-      const room = element("li", "", "room");
-      room.setAttribute("aria-hidden", "true");
+    ...Array.from({ length: MIN_BARS - shown.length }, (_, i) => {
+      const spoken = !played && i === 0; // or the list would be empty
+      const room = element("li", spoken ? noGames() : "", "room");
+      if (!spoken) room.setAttribute("aria-hidden", "true");
       return room;
     }),
   );
@@ -367,6 +374,7 @@ function drawStats(games) {
   };
   $("heights").replaceChildren(...heights(top).map((h) => line(h)));
   if (played) $("heights").append(line(average, "mean"));
+  $("trend").querySelector(".key").hidden = !played; // it explains that line
   unpickBar();
   // Below three bars or fewer there is no room for two dates apart
   const ends = [...new Set([dates[0], dates.at(-1)])];
