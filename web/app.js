@@ -285,6 +285,7 @@ const ownSummary = (games) => summary(games.map((game) => game.results));
 function pickBar({ clientX, pointerType }) {
   const places = $("scores").children;
   const bars = [...places].filter((place) => !place.classList.contains("room"));
+  if (!bars.length) return; // no games yet
   const { left, right, width } = $("scores").getBoundingClientRect();
   // Beside the bars there are only numbers. A finger is less precise, so it gets the nearest bar.
   if (pointerType === "mouse" && (clientX < left || clientX > right)) return unpickBar();
@@ -312,10 +313,16 @@ function unpickBar() {
 function drawStats(games) {
   const { played, average, best, scores, tiers } = ownSummary(games);
   const longest = longestStreak(saved.streak);
+  const noGames = () => element("span", text.noGames, "unseen"); // for screen readers
+  const none = () => {
+    const dash = element("span", "–");
+    dash.setAttribute("aria-hidden", "true");
+    return [dash, noGames()];
+  };
   const figures = [
     [text.played, played],
-    [text.average, average],
-    [text.best, best],
+    [text.average, played ? average : none()],
+    [text.best, played ? best : none()],
     [text.jackpots, tiers.jackpot],
     [text.longest, longest, text.days(longest)],
   ];
@@ -323,12 +330,12 @@ function drawStats(games) {
     ...figures.map(([label, value, unit]) =>
       element("div", [
         element("dt", label),
-        element("dd", unit ? [`${value} `, element("small", unit)] : `${value}`),
+        element("dd", unit ? [`${value} `, element("small", unit)] : value),
       ]),
     ),
   );
 
-  const most = Math.max(...Object.values(tiers));
+  const most = Math.max(1, ...Object.values(tiers));
   $("spread").replaceChildren(
     ...TIER_ORDER.map((tier) => {
       const label = element("span", [text.tiers[tier], element("span", ", ", "unseen")]);
@@ -353,9 +360,10 @@ function drawStats(games) {
       bar.dataset.score = `${points} ${text.pts(points)}`;
       return bar;
     }),
-    ...Array.from({ length: MIN_BARS - shown.length }, () => {
-      const room = element("li", "", "room");
-      room.setAttribute("aria-hidden", "true");
+    ...Array.from({ length: MIN_BARS - shown.length }, (_, i) => {
+      const spoken = !played && i === 0; // or the list would be empty
+      const room = element("li", spoken ? noGames() : "", "room");
+      if (!spoken) room.setAttribute("aria-hidden", "true");
       return room;
     }),
   );
@@ -364,7 +372,9 @@ function drawStats(games) {
     node.style.setProperty("--part", points / top);
     return node;
   };
-  $("heights").replaceChildren(...heights(top).map((h) => line(h)), line(average, "mean"));
+  $("heights").replaceChildren(...heights(top).map((h) => line(h)));
+  if (played) $("heights").append(line(average, "mean"));
+  $("trend").querySelector(".key").hidden = !played; // it explains that line
   unpickBar();
   // Below three bars or fewer there is no room for two dates apart
   const ends = [...new Set([dates[0], dates.at(-1)])];
@@ -395,13 +405,10 @@ function showPast() {
       return [element("h2", month), list];
     }),
   );
-  const games = finishedGames();
-  if (!games.length) history.replaceState(null, "", "#past-puzzles"); // no stats yet
   const stats = location.hash === "#your-stats";
-  if (stats) drawStats(games);
+  if (stats) drawStats(finishedGames());
   $("stats").hidden = !stats;
   $("months").hidden = $("past-note").hidden = stats;
-  $("views").hidden = !games.length;
   $("views").setAttribute("aria-label", `${text.archive}, ${text.stats}`);
   for (const button of $("views").children) {
     button.setAttribute("aria-pressed", (button.dataset.view === "#your-stats") === stats);
