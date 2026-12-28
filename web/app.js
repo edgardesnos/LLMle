@@ -267,15 +267,16 @@ const MAX_BARS = 30; // more get too thin on a phone
 
 /**
  * Finished games in this language, oldest puzzle first, with today's. A puzzle that was
- * remade since counts as not played, but the old game stays in the stats.
+ * remade since counts as not played, but the old game stays in the stats. The first games
+ * were saved without an edition.
  */
 function finishedGames() {
   const done = Object.keys(saved.finished);
   const games = [];
   for (let n = 1; n <= today(); n++) {
     if (!schedule[language][n - 1]) continue; // a gap, when trying a special day early
-    const older = `${language}/${name(n)}@`;
-    const id = saved.finished[key(n)] ? key(n) : done.findLast((k) => k.startsWith(older));
+    const any = `${language}/${name(n)}`;
+    const id = saved.finished[key(n)] ? key(n) : done.findLast((k) => k.split("@")[0] === any);
     if (saved.results[id]?.length) games.push({ n, results: saved.results[id] });
   }
   return games;
