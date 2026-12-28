@@ -285,6 +285,7 @@ const ownSummary = (games) => summary(games.map((game) => game.results));
 function pickBar({ clientX, pointerType }) {
   const places = $("scores").children;
   const bars = [...places].filter((place) => !place.classList.contains("room"));
+  if (!bars.length) return; // no games yet
   const { left, right, width } = $("scores").getBoundingClientRect();
   // Beside the bars there are only numbers. A finger is less precise, so it gets the nearest bar.
   if (pointerType === "mouse" && (clientX < left || clientX > right)) return unpickBar();
@@ -314,8 +315,8 @@ function drawStats(games) {
   const longest = longestStreak(saved.streak);
   const figures = [
     [text.played, played],
-    [text.average, average],
-    [text.best, best],
+    [text.average, played ? average : "–"],
+    [text.best, played ? best : "–"],
     [text.jackpots, tiers.jackpot],
     [text.longest, longest, text.days(longest)],
   ];
@@ -328,7 +329,7 @@ function drawStats(games) {
     ),
   );
 
-  const most = Math.max(...Object.values(tiers));
+  const most = Math.max(1, ...Object.values(tiers));
   $("spread").replaceChildren(
     ...TIER_ORDER.map((tier) => {
       const label = element("span", [text.tiers[tier], element("span", ", ", "unseen")]);
@@ -364,7 +365,8 @@ function drawStats(games) {
     node.style.setProperty("--part", points / top);
     return node;
   };
-  $("heights").replaceChildren(...heights(top).map((h) => line(h)), line(average, "mean"));
+  $("heights").replaceChildren(...heights(top).map((h) => line(h)));
+  if (played) $("heights").append(line(average, "mean"));
   unpickBar();
   // Below three bars or fewer there is no room for two dates apart
   const ends = [...new Set([dates[0], dates.at(-1)])];
@@ -395,13 +397,10 @@ function showPast() {
       return [element("h2", month), list];
     }),
   );
-  const games = finishedGames();
-  if (!games.length) history.replaceState(null, "", "#past-puzzles"); // no stats yet
   const stats = location.hash === "#your-stats";
-  if (stats) drawStats(games);
+  if (stats) drawStats(finishedGames());
   $("stats").hidden = !stats;
   $("months").hidden = $("past-note").hidden = stats;
-  $("views").hidden = !games.length;
   $("views").setAttribute("aria-label", `${text.archive}, ${text.stats}`);
   for (const button of $("views").children) {
     button.setAttribute("aria-pressed", (button.dataset.view === "#your-stats") === stats);
